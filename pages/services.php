@@ -13,12 +13,24 @@
     <?php
         $search = $_GET['search'] ?? null;
         $category = $_GET['category'] ?? null;
+
+        if ($category) {
+          $stmt = $db->prepare("SELECT * FROM Services WHERE category_id = :category");
+          $stmt->execute(['category' => $category]);
+      } elseif ($search) {
+          $stmt = $db->prepare("SELECT * FROM Services WHERE title LIKE :search");
+          $stmt->execute(['search' => "%$search%"]);
+      } else {
+          $stmt = $db->query("SELECT * FROM Services");
+      }
+      
+      $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
     ?>
 
     <!-- : for the openning bracket -->
     <?php if ($category): ?>
         <!-- like using echo -->
-        <h2><?= $category ?></h2>   
+        <h2><?= htmlspecialchars($category) ?></h2>   
     <!-- : for the closing bracket -->
     <?php endif; ?> 
 
