@@ -1,0 +1,72 @@
+/* Reset basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f7f7f7;
+    padding: 20px;
+}
+
+/* Container for the edit profile form */
+.edit-profile-container {
+    background-color: white;
+    padding: 30px;
+    width: 60%;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Form label styling */
+.edit-profile-container label {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Form input and textarea styling */
+.edit-profile-container input[type="text"],
+.edit-profile-container input[type="file"],
+.edit-profile-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+/* Textarea specific styling */
+.edit-profile-container textarea {
+    resize: vertical;
+    height: 100px;
+}
+
+/* Submit button styling */
+.edit-profile-container input[type="submit"] {
+    background-color: #2e77bb; /* Green */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Submit button hover effect */
+.edit-profile-container input[type="submit"]:hover {
+    background-color: #265a8b;
+}
+
+/* Optional: Input focus effect */
+.edit-profile-container input:focus,
+.edit-profile-container textarea:focus {
+    border-color: #2e77bb;
+    outline: none;
+}

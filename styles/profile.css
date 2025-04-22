@@ -1,0 +1,75 @@
+/* Reset basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f7f7f7;
+    padding: 20px;
+}
+
+/* Container for profile content */
+.profile-container {
+    display: flex;
+    flex-direction: row; /* Place profile image and text side by side */
+    justify-content: flex-start; /* Align to the left */
+    align-items: center;
+    background-color: white; /* White background for the profile box */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    margin: 0 auto; /* Center the profile */
+    gap: 30px; /* Space between the image and the text */
+}
+
+/* Profile image on the left */
+.profile-picture img {
+    width: 150px; /* Size of the profile picture */
+    height: 150px;
+    border-radius: 50%; /* Circular shape */
+    object-fit: cover; /* Ensures the image fits within the circle */
+    border: 2px solid #ddd; /* Add a subtle border around the profile picture */
+}
+
+/* Profile information (Name and Bio) */
+.profile-info {
+    flex: 1; /* Take up remaining space */
+}
+
+.profile-info h2 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.profile-info p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Edit profile button style */
+.edit-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #2e77bb; /* Green background */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.edit-button:hover {
+    background-color: #265a8b; /* Darker green on hover */
+}
+
+.edit-button:focus {
+    outline: 2px solid #2e77bb;
+}

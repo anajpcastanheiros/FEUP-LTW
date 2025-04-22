@@ -1,4 +1,4 @@
-<?php include("../includes/header.php"); ?>
+<?php include("includes/header.php"); ?>
 
 <section class="hero">
     <div class="hero-left"> 
@@ -23,4 +23,4 @@
 </section>
 
 
-<?php include("../includes/footer.php"); ?>
+<?php include("includes/footer.php"); ?>

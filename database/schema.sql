@@ -85,3 +85,15 @@ CREATE TABLE Notifications (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(id)
 );
+
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, "Web Chrome", "We will build or rebuild your website...", "freelancer1.png", 1, 98.00, 7),
+(1, "Argon Media", "Professional WordPress design services", "freelancer2.png", 1, 176.00, 5),
+(1, "CopyCraft", "Compelling copywriting that sells", "freelancer3.png", 2, 75.00, 3),
+(1, "VideoKing", "High-quality video editing", "freelancer4.png", 3, 120.00, 4);
+
+INSERT INTO Categories (name) VALUES ("Web Development");
+
+INSERT INTO Users (username, name, email, password, bio, profile_picture, overall_rating)
+VALUES ("bro", "Bro Dev", "bro@example.com", "1234", "Full-stack dev agency", "freelancer1.png", 5);
