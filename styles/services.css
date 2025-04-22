@@ -20,7 +20,40 @@
 
 .service-card:hover {
     transform: translateY(-5px);
-  }  
+  } 
+
+  .service-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .service-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  
+  .service-title i {
+    font-size: 1rem;
+    color: #007bff;
+  }
+  
+  .title-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #222;
+    line-height: 1;
+  }
+  
+
+.rating {
+  margin: 0.25rem 0 0 1.75rem; /* aligns under title with left indent */
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+  
 
 .service-card-middle {
     display: flex;
@@ -40,6 +73,17 @@
     font-size: 1rem;
 
   }
+
+  .skills-list {
+    list-style-type: disc;
+    padding-left: 20px; /* Adds space for bullets */
+    color: #333;
+  }
+  
+  .skills-list li {
+    margin-bottom: 0.5rem; /* Adds space between each skill */
+  }
+  
 
 .service-card-header h3 {
   margin-bottom: 0.5rem;
