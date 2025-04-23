@@ -23,9 +23,7 @@
             <div class="logo">Freelancehub</div>
         </div>
         <div class="nav-right">
-            <a href="freelancer.php" class="nav-link">Become a Freelancer</a>
-            <a href="client.php" class="nav-slide_down">Hire</a>
-            <a href="pages/login.php" class="nav-link">Sign up</a>
+            <a href="pages/login.php" class="nav-link">Login</a>
             <a href="pages/register.php" class="nav-button">Join</a>
         </div>
     </nav>
