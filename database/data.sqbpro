@@ -1,16 +1,45 @@
-<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="/home/anacastanheiros/Desktop/leic/LTW/ltw-project-ltw01g01/database/data.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2788"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,8:mainServices"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Admins" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="51"/><column index="2" value="75"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Services" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="41"/><column index="2" value="51"/><column index="3" value="87"/><column index="4" value="248"/><column index="5" value="104"/><column index="6" value="79"/><column index="7" value="41"/><column index="8" value="127"/><column index="9" value="131"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Users" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="41"/><column index="2" value="70"/><column index="3" value="55"/><column index="4" value="122"/><column index="5" value="66"/><column index="6" value="136"/><column index="7" value="104"/><column index="8" value="131"/><column index="9" value="94"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1">UPDATE Services
-SET skills = &quot;React, Node.js, MongoDB, Express&quot;
-WHERE id = 1;
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="/home/anacastanheiros/Desktop/leic/LTW/ltw-project-ltw01g01/database/data.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2788"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,8:mainServices"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Admins" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="51"/><column index="2" value="75"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Categories" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="41"/><column index="2" value="120"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Reviews" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="41"/><column index="2" value="57"/><column index="3" value="44"/><column index="4" value="67"/><column index="5" value="73"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Services" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="41"/><column index="2" value="51"/><column index="3" value="177"/><column index="4" value="300"/><column index="5" value="112"/><column index="6" value="79"/><column index="7" value="41"/><column index="8" value="127"/><column index="9" value="131"/><column index="10" value="260"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1">-- Insert additional categories into Categories table
+INSERT INTO Categories (name) VALUES (&quot;Writing&quot;);
+INSERT INTO Categories (name) VALUES (&quot;Video Editing&quot;);
+INSERT INTO Categories (name) VALUES (&quot;Graphic Design&quot;);
+INSERT INTO Categories (name) VALUES (&quot;Photography&quot;);
+INSERT INTO Categories (name) VALUES (&quot;SEO Services&quot;);
+INSERT INTO Categories (name) VALUES (&quot;Social Media Marketing&quot;);
 
-UPDATE Services
-SET skills = &quot;PHP, MySQL, WordPress, WooCommerce&quot;
-WHERE id = 2;
 
-UPDATE Services
-SET skills = &quot;HTML, CSS, JavaScript, Responsive Design&quot;
-WHERE id = 3;
 
-UPDATE Services
-SET skills = &quot;Vue.js, Laravel, API Integration, Firebase&quot;
-WHERE id = 4;
-</sql><current_tab id="0"/></tab_sql></sqlb_project>
+-- Writing services
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, &quot;SEO Blog Writing&quot;, &quot;Create high-quality SEO-optimized blog posts to boost your site traffic.&quot;, &quot;freelancer3.png&quot;, 2, 80.00, 5),
+(1, &quot;Copywriting for Ads&quot;, &quot;Compelling and creative copywriting for your advertising campaigns.&quot;, &quot;freelancer4.png&quot;, 2, 95.00, 3);
+
+-- Video Editing services
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, &quot;Corporate Video Editing&quot;, &quot;Edit your business videos for professional presentation.&quot;, &quot;freelancer5.png&quot;, 3, 150.00, 7),
+(1, &quot;YouTube Video Editing&quot;, &quot;Edit and enhance your YouTube videos with a professional touch.&quot;, &quot;freelancer6.png&quot;, 3, 100.00, 4);
+
+-- Graphic Design services
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, &quot;Logo Design&quot;, &quot;Custom logo design tailored to your brand identity.&quot;, &quot;freelancer7.png&quot;, 4, 120.00, 6),
+(1, &quot;Business Card Design&quot;, &quot;Design eye-catching and professional business cards.&quot;, &quot;freelancer8.png&quot;, 4, 60.00, 3);
+
+-- Photography services
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, &quot;Event Photography&quot;, &quot;Capture your event memories with high-quality photos.&quot;, &quot;freelancer9.png&quot;, 5, 300.00, 10),
+(1, &quot;Product Photography&quot;, &quot;Professional photography for your product catalog or online store.&quot;, &quot;freelancer10.png&quot;, 5, 150.00, 7);
+
+-- SEO services
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, &quot;SEO Website Audit&quot;, &quot;Comprehensive SEO audit for your website to improve rankings.&quot;, &quot;freelancer11.png&quot;, 6, 200.00, 5),
+(1, &quot;SEO Content Strategy&quot;, &quot;Develop an SEO-driven content strategy for your blog or website.&quot;, &quot;freelancer12.png&quot;, 6, 180.00, 7);
+
+-- Social Media Marketing services
+INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days)
+VALUES
+(1, &quot;Instagram Marketing&quot;, &quot;Grow your Instagram followers with engaging content and ads.&quot;, &quot;freelancer13.png&quot;, 7, 100.00, 4),
+(1, &quot;Facebook Ads Management&quot;, &quot;Create and manage Facebook ads campaigns for your business.&quot;, &quot;freelancer14.png&quot;, 7, 120.00, 5);</sql><current_tab id="0"/></tab_sql></sqlb_project>

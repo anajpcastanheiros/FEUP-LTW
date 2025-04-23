@@ -8,37 +8,44 @@
 <?php include("../includes/header.php"); ?>
 
 
-<section class="services">
-    <h1>Explore Services</h1>
-    <?php
-        $search = $_GET['search'] ?? null;
-        $category = $_GET['category'] ?? null;
+  <section class="services">
+      <h1>Explore Services</h1>
 
-        if ($category) {
-          $stmt = $db->prepare("SELECT * FROM Services WHERE category_id = :category");
-          $stmt->execute(['category' => $category]);
-      } elseif ($search) {
-          $stmt = $db->prepare("SELECT * FROM Services WHERE title LIKE :search");
-          $stmt->execute(['search' => "%$search%"]);
-      } else {
-          $stmt = $db->query("SELECT * FROM Services");
-      }
-      
-      $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    ?>
+      <?php
+          $search = $_GET['search'] ?? null;
+          $category = $_GET['category'] ?? null;
 
-    <!-- : for the openning bracket -->
-    <?php if ($category): ?>
-        <!-- like using echo -->
-        <h2><?= htmlspecialchars($category) ?></h2>   
-    <!-- : for the closing bracket -->
-    <?php endif; ?> 
+          if ($category) {
+              // Fetch services based on category_id and include category_name
+              $stmt = $db->prepare("SELECT s.*, c.name AS category_name FROM Services s
+                                    LEFT JOIN Categories c ON s.category_id = c.id
+                                    WHERE s.category_id = :category");
+              $stmt->execute(['category' => $category]);
+          } elseif ($search) {
+              // Fetch services based on search and include category_name
+              $stmt = $db->prepare("SELECT s.*, c.name AS category_name FROM Services s
+                                    LEFT JOIN Categories c ON s.category_id = c.id
+                                    WHERE s.title LIKE :search");
+              $stmt->execute(['search' => "%$search%"]);
+          } else {
+              // Fetch all services and include category_name
+              $stmt = $db->query("SELECT s.*, c.name AS category_name FROM Services s
+                                  LEFT JOIN Categories c ON s.category_id = c.id");
+          }
+          
+          $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
+      ?>
 
-    <?php if ($search): ?>
+      <?php if ($category): ?>
+          <!-- Display category name if filtered by category -->
+          <h2>Category: <?= htmlspecialchars($services[0]['category_name']) ?></h2>
+      <?php endif; ?>
 
-        <p>Showing results for "<?= $search ?>"</p>   
+      <?php if ($search): ?>
+          <p>Showing results for "<?= htmlspecialchars($search) ?>"</p>
+      <?php endif; ?>
+  </section>
 
-    <?php endif; ?> 
 
 
     <div class="services-grid">
