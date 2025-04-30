@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['username'] = $user['username'];
 
         // Redirect to the dashboard or home page
-        header('Location: dashboard.php'); // Or your home page
+        header('Location: homepage2.php'); // Or your home page
         exit();
     } else {
         // Invalid username or password

@@ -11,11 +11,11 @@
             <button type="submit">Search</button>
         </form>
         <div class="categories-buttons">
-            <a href="services.php?category=1" class="tag-link">Plumbing</a>
-            <a href="services.php?category=2" class="tag-link">Electrical</a>
-            <a href="services.php?category=3" class="tag-link">Painting</a>
-            <a href="services.php?category=4" class="tag-link">Carpentry</a>
-            <a href="services.php?category=5" class="tag-link">Landscaping</a>
+            <a href="pages/services.php?category=1" class="tag-link">Plumbing</a>
+            <a href="pages/services.php?category=2" class="tag-link">Electrical</a>
+            <a href="pages/services.php?category=3" class="tag-link">Painting</a>
+            <a href="pages/services.php?category=4" class="tag-link">Carpentry</a>
+            <a href="pages/services.php?category=5" class="tag-link">Landscaping</a>
 
         </div>
 
@@ -28,6 +28,6 @@
 
 </section>
 
-<script src="../script/index.js"></script>
+<script src="../scripts/fade-images.js"></script>
 
 <?php include("includes/footer.php"); ?>
