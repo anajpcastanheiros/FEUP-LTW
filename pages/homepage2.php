@@ -1,4 +1,4 @@
-<?php include("../includes/header.php"); ?>
+<?php include("../includes/header2.php"); ?>
 
 <?php
     // Assuming you have a connection to your database
@@ -7,6 +7,8 @@
 
     // Fetch 6 random services from the database
     $query = "SELECT * FROM services ORDER BY RANDOM()"; // Adjust the query as needed
+    $stmt = $db->query($query);
+    $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <section class="nav-section">
