@@ -2,7 +2,7 @@
 
 <section class="hero">
     <div class="hero-left"> 
-        <h1>Find your next expert in <span class="changing-text">Design</span></h1>
+        <h1>Find your next expert in <span class="changing-text">Plumbing</span></h1>
         <h2>“Hire trusted freelancers at the distance of your fingertips”</h2>
 
         <form action="services.php" method="get" class="search-bar">
@@ -11,20 +11,18 @@
             <button type="submit">Search</button>
         </form>
         <div class="categories-buttons">
-            <a href="services.php?category=1" class="tag-link">Web Development</a>
-            <a href="services.php?category=2" class="tag-link">Writing</a>
-            <a href="services.php?category=3" class="tag-link">Video Editing</a>
-            <a href="services.php?category=4" class="tag-link">Graphic Design</a>
-            <a href="services.php?category=5" class="tag-link">Photography</a>
-            <a href="services.php?category=6" class="tag-link">SEO Services</a>
-            <a href="services.php?category=7" class="tag-link">Social Media Marketing</a>
+            <a href="services.php?category=1" class="tag-link">Plumbing</a>
+            <a href="services.php?category=2" class="tag-link">Electrical</a>
+            <a href="services.php?category=3" class="tag-link">Painting</a>
+            <a href="services.php?category=4" class="tag-link">Carpentry</a>
+            <a href="services.php?category=5" class="tag-link">Landscaping</a>
 
         </div>
 
 
     </div>
     <div class="hero-right">
-        <img src="../images/designer.jpg" alt="Designer working">
+        <img src="../images/plumbing_1.jpg" alt="Designer working">
     </div>
 </section>
 

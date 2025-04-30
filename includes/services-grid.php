@@ -1,15 +1,3 @@
-<?php
-    $db = new PDO('sqlite:../database/data.db'); // Adjust path as necessary
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
-    // If no query is provided, use a default one (random services)
-    $query = isset($query) ? $query : "SELECT * FROM services ORDER BY RANDOM() LIMIT 6";
-    
-    // Execute the query
-    $stmt = $db->query($query);
-    $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
-
 
 <div class="services-grid">
       <?php foreach ($services as $service): ?>
@@ -19,16 +7,28 @@
               <?php
               switch (strtolower($service['category_id'])) {
                 case 1:
-                  echo '<i class="fas fa-code"></i>';
+                  // Plumbing
+                  echo '<i class="fas fa-wrench"></i>';  // Icon for plumbing
                   break;
-                case 2:
-                  echo '<i class="fas fa-pen-nib"></i>';
+              case 2:
+                  // Electrical
+                  echo '<i class="fas fa-bolt"></i>';  // Icon for electrical
                   break;
-                case 3:
-                  echo '<i class="fas fa-bullhorn"></i>';
+              case 3:
+                  // Painting
+                  echo '<i class="fas fa-paint-roller"></i>';  // Icon for painting
                   break;
-                default:
-                  echo '<i class="fas fa-cube"></i>';
+              case 4:
+                  // Carpentry
+                  echo '<i class="fas fa-hammer"></i>';  // Icon for carpentry
+                  break;
+              case 5:
+                  // Landscaping
+                  echo '<i class="fas fa-leaf"></i>';  // Icon for landscaping
+                  break;
+              default:
+                  echo '<i class="fas fa-cogs"></i>';  // Default icon
+          
               }
               ?>
               <span class="title-text"><?= htmlspecialchars($service['title']) ?></span>

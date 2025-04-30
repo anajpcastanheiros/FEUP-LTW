@@ -88,6 +88,8 @@
 }
 
 .tag-link {
+  flex: 1 1 30%;
+  max-width: 200px;
   color: #333;
   text-decoration: none;
   background-color: #f5f5f5;
