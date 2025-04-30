@@ -2,7 +2,7 @@
 
 <section class="hero">
     <div class="hero-left"> 
-        <h1>Find your next expert in <span class="changing-text">Plumbing</span></h1>
+        <h1>Find your next expert in <span class="changing-text" id="category-name">Plumbing</span></h1>
         <h2>“Hire trusted freelancers at the distance of your fingertips”</h2>
 
         <form action="services.php" method="get" class="search-bar">
@@ -22,10 +22,12 @@
 
     </div>
     <div class="hero-right">
-        <img src="../images/plumbing_1.jpg" alt="Designer working">
+        <img id="category-img-1" class="category-img visible" src="../images/plumbing_1.jpg" alt="Category image">
+        <img id="category-img-2" class="category-img" src="../images/plumbing_1.jpg" alt="Category image">
     </div>
+
 </section>
 
-
+<script src="../script/index.js"></script>
 
 <?php include("../includes/footer.php"); ?>
