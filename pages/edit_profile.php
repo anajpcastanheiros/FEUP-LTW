@@ -4,6 +4,8 @@ session_start();
 
 // Include the database connection file
 include('db_connection.php');
+include('../includes/header2.php');
+
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
@@ -69,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile</title>
-    <link rel="stylesheet" href="../styles/edit_profile.css"> <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="../styles/profile.css"> <!-- Link to your CSS file -->
 </head>
 <body>
 

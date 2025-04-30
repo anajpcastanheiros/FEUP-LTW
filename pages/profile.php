@@ -4,6 +4,8 @@ session_start();
 
 // Include the database connection file
 include('db_connection.php');
+include('../includes/header2.php');
+
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
@@ -50,6 +52,7 @@ if (empty($profile_picture)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Profile</title>
     <link rel="stylesheet" href="../styles/profile.css"> <!-- Link to CSS file for styling -->
+
 </head>
 <body>
 

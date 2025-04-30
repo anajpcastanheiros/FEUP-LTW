@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Freelancehub</title>
-    <link rel="stylesheet" href="../styles/header.css"/>
+    <link rel="stylesheet" href="../styles/header2.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
@@ -23,7 +23,7 @@
                 <button class="close-btn" onclick="toggleDrawer()">x</button>
                 <nav>
                     <ul>
-                        <li><a href="#">Home</a></li>
+                        <li><a href="dashboard.php">Home</a></li>
                         <li><a href="#">About</a></li>
                         <li><a href="#">Services</a></li>
                         <li><a href="#">Contact</a></li>
