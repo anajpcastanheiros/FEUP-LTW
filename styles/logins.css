@@ -16,23 +16,22 @@ body {
 .login-container h2 {
     text-align: center;
 }
-.login-container input[type="text"],
-.login-container input[type="password"],
-.login-container input[type="email"] {
-    width: 100%;
+.login-container input{
+    all: unset;
+    width:92%;
     padding: 10px;
-    margin: 8px 0;
+    margin: 8px 0; 
     border: 1px solid #ccc;
     border-radius: 5px;
 }
 .login-container input[type="submit"] {
-    width: 100%;
     background-color: #2e77bb;
     color: white;
     padding: 10px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    text-align: center;
 }
 .login-container input[type="submit"]:hover {
     background-color: #265a8b;

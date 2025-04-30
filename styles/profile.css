@@ -58,7 +58,7 @@ body {
     display: inline-block;
     margin-top: 20px;
     padding: 10px 20px;
-    background-color: #2e77bb; /* Green background */
+    background-color: #2e77bb;
     color: white;
     text-decoration: none;
     border-radius: 5px;
@@ -67,7 +67,7 @@ body {
 }
 
 .edit-button:hover {
-    background-color: #265a8b; /* Darker green on hover */
+    background-color: #265a8b;
 }
 
 .edit-button:focus {
