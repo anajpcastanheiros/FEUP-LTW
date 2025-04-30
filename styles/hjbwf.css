@@ -1,0 +1,18 @@
+.explore-section {
+    padding: 2rem;
+    background-color: #f8f8f8;
+    margin-top: 2rem;
+    border-radius: 10px;
+}
+
+.explore-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+#explore-services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+    gap: 2rem;
+}
