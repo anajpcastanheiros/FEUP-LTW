@@ -97,4 +97,3 @@ INSERT INTO Categories (name) VALUES ("Web Development");
 
 INSERT INTO Users (username, name, email, password, bio, profile_picture, overall_rating)
 VALUES ("bro", "Bro Dev", "bro@example.com", "1234", "Full-stack dev agency", "freelancer1.png", 5);
-
