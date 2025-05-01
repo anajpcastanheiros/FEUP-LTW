@@ -1,0 +1,248 @@
+/* General styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Service detail container */
+  .service-detail {
+    max-width: 1200px;
+    margin: 2rem auto;
+    background-color: #fff;
+    padding: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+  
+  /* Two-column layout */
+  .detail-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .detail-left {
+    flex: 0 0 60%;
+  }
+  .detail-right {
+    flex: 0 0 40%;
+  }
+  .detail-right .pricing-panel {
+    position: sticky;
+    top: 20px;
+  }
+  
+  /* Service header */
+  .service-header-left .service-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+  }
+  
+  /* Service title and seller info */
+  .service-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem 0;
+  }
+  .user-avatar {
+    flex-shrink: 0;
+  }
+  .user-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+  }
+  .user-details {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .user-details p:first-child {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1rem;
+    margin: 0;
+    gap: 0.5rem;
+  }
+  .user-details p:nth-child(2),
+  .user-details p:nth-child(3) {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0.25rem 0 0 0;
+  }
+  
+  /* Section headings */
+  .service-detail h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 1rem;
+  }
+  .service-detail h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #007bff;
+    margin-bottom: 1rem;
+  }
+  
+  /* Content sections */
+  .service-description,
+  .service-requirements,
+  .service-comments {
+    margin-bottom: 2rem;
+  }
+  .service-description p,
+  .service-requirements p,
+  .service-comments p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+  }
+  
+  /* Skills list */
+  .feature-list,
+  .service-skills ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+  }
+  .feature-list li,
+  .service-skills li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .feature-list li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    color: #007bff;
+    font-weight: bold;
+  }
+  .service-skills li::before {
+    content: '\2022';
+    font-size: 1.5rem;
+    color: #007bff;
+  }
+  
+  /* Buttons */
+  .service-button,
+  .contact-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+  .service-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    margin-right: 1rem;
+  }
+  .service-button:hover {
+    background-color: #0056b3;
+  }
+  .contact-button {
+    background-color: #fff;
+    color: #007bff;
+    border: 2px solid #007bff;
+  }
+  .contact-button:hover {
+    background-color: #007bff;
+    color: #fff;
+  }
+  
+  /* Pricing panel */
+  .pricing-panel {
+    background-color: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-right: 2rem;
+    margin-top: 121px;
+  }
+  .package-tabs {
+  
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #ddd;
+  }
+  .package-tabs li {
+  
+    display: inline-block;
+    margin-right: 1.5rem;
+    padding: 0.5rem 0;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+  }
+  .package-tabs li.active {
+    color: #000;
+    border-bottom: 3px solid #007bff;
+  }
+  .package-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+  .package-header h3 {
+    margin: 0;
+  }
+  
+  /* Reviews */
+  .service-comments {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  .service-comments h2 {
+    margin-top: 0;
+  }
+  .review {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  }
+  .review p {
+    margin: 0.5rem 0;
+  }
+  .review p strong {
+    color: #007bff;
+  }
+  
+  /* Footer */
+  footer {
+    background-color: #222;
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    margin-top: 3rem;
+  }
+  footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
