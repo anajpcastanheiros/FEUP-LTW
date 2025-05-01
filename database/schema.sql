@@ -5,17 +5,11 @@ CREATE TABLE Users (
     name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
-    -- role TEXT CHECK(role IN ('client', 'freelancer')) NOT NULL,
     bio TEXT,
     profile_picture TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     overall_rating INTEGER CHECK(rating BETWEEN 1 AND 5) NOT NULL,
-);
-
-CREATE TABLE Admins (
-    user_id INTEGER PRIMARY KEY, -- FK to Users
-    granted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES Users(id) ON DELETE CASCADE,
+    role TEXT CHECK(role IN ('admin', 'user')) NOT NULL DEFAULT 'user',  -- Role column to distinguish user types
 );
 
 -- CATEGORIES: For organizing services

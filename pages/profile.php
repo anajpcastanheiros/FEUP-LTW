@@ -26,6 +26,8 @@ $stmt = $conn->prepare($query);
 $stmt->bindParam(':user_id', $profile_id);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
+$isAdmin = ($user && $user['role'] === 'admin');
+
 
 // Check if user data is found
 if (!$user) {
@@ -50,7 +52,7 @@ if (empty($profile_picture)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile</title>
+    <title>User Profile</title> 
     <link rel="stylesheet" href="../styles/profile.css"> <!-- Link to CSS file for styling -->
 
 </head>

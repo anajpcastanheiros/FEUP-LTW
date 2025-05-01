@@ -3,7 +3,7 @@
 session_start();
 
 // Include the database connection file
-include('db_connection.php');
+include('../database/db_connection.php');
 include('../includes/header2.php');
 
 // Handle search form submission

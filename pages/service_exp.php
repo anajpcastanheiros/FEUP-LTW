@@ -36,6 +36,18 @@ $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 ?>
 
 <?php include("../includes/header.php"); ?>
+
+<?php
+session_start();  // Make sure the session is started
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    // If not logged in, redirect to login page
+    header('Location: authentication/login.php');
+    exit();
+}
+?>
+
 <link rel="stylesheet" href="../styles/services_exp.css">
 
 <section class="service-detail">
