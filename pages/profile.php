@@ -10,7 +10,7 @@ include('../includes/header2.php');
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
     // If not logged in, redirect to login page
-    header('Location: login.php');
+    header('Location: authentication/login.php');
     exit();
 }
 
@@ -73,6 +73,14 @@ if (empty($profile_picture)) {
         <?php if ($user_id == $profile_id): ?>
             <a href="edit_profile.php" class="edit-button">&#9998; Edit Profile</a>
         <?php endif; ?>
+
+        <!-- Logout Button (Only shown if logged in) -->
+        <?php if (isset($_SESSION['user_id'])): ?>
+            <form action="authentication/logout.php" method="post">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        <?php endif; ?>
+
     </div>
 
 </body>

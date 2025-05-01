@@ -10,7 +10,7 @@ include('../includes/header2.php');
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
     // If not logged in, redirect to login page
-    header('Location: login.php');
+    header('Location: authentication/login.php');
     exit();
 }
 

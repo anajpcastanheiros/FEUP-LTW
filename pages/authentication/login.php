@@ -3,7 +3,7 @@
 session_start();
 
 // Include the database connection file
-include('db_connection.php');
+include('../db_connection.php');
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['username'] = $user['username'];
 
         // Redirect to the dashboard or home page
-        header('Location: homepage2.php'); // Or your home page
+        header('Location: ../homepage2.php'); // Or your home page
         exit();
     } else {
         // Invalid username or password
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
   <meta charset="UTF-8">
   <title>Login Page</title>
-  <link rel="stylesheet" href="../styles/logins.css">
+  <link rel="stylesheet" href="../../styles/logins.css">
 </head>
 <body>
 

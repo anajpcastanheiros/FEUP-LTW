@@ -28,7 +28,19 @@
     $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<?php include("../includes/header.php"); ?>
+<?php
+session_start(); // Start the session
+
+$isLoggedIn = isset($_SESSION['username']); // Replace with your actual session variable for logged-in users
+
+if ($isLoggedIn) {
+    // Include header for logged-in users
+    include('../includes/header2.php');
+} else {
+    // Include header for non-logged-in users
+    include('../includes/header.php');
+}
+?>
 
 <section class="services">
     <h1>Explore Services</h1>

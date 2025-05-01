@@ -1,5 +1,5 @@
 body {
-    font-family: 'Roboto';
+    font-family: 'Montserrat', sans-serif;
     background-color: lightgray;
 }
 
@@ -9,7 +9,8 @@ nav {
     align-items: center;
     padding: 1em 2em;
     background-color: white;
-    font-family: 'Roboto';
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
 }
 
 .nav-left {
@@ -219,14 +220,14 @@ nav {
 }
 
 .drawer nav ul li a {
-    color: blueviolet;
+    color: #2e77bb;
     text-decoration: none;
     font-size: 18px;
     transition: 0.3s;
 }
 
 .drawer nav ul li a:hover {
-    color: rgb(162, 104, 217);
+    color: #265a8b;
     padding-left: 10px;
     /* background-color: #575757; */
 }
@@ -252,7 +253,7 @@ body.drawer-open {
 .dropdown-btn {
     font-weight: bold; /* Make the text bold */
     background-color: transparent;
-    color: blueviolet;
+    color: #2e77bb;
     border: none;
     font-size: 18px;
     cursor: pointer;

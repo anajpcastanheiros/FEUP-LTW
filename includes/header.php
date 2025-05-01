@@ -25,8 +25,8 @@
             <div class="logo">Freelancehub</div>
         </div>
         <div class="nav-right">
-            <a href="pages/login.php" class="nav-link">Login</a>
-            <a href="pages/register.php" class="nav-button">Join</a>
+            <a href="../pages/authentication/login.php" class="nav-link">Login</a>
+            <a href="../pages/authentication/register.php" class="nav-button">Join</a>
         </div>
     </nav>
     
