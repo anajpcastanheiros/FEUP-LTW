@@ -5,7 +5,14 @@
     $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<?php include("../includes/header.php"); ?>
+<?php
+session_start();
+if (isset($_SESSION['user_id'])) {
+    include("../includes/header2.php");
+} else {
+    include("../includes/header.php");
+}
+?>
 
 
 <section class="services">

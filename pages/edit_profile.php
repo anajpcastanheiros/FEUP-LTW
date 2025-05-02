@@ -1,67 +1,84 @@
 <?php
-// Start the session to track user login
 session_start();
 
-// Include the database connection file
 include('db_connection.php');
 include('../includes/header2.php');
 
 
-// Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    // If not logged in, redirect to login page
     header('Location: authentication/login.php');
     exit();
 }
 
-// Get the current user's ID from the session
-$user_id = $_SESSION['user_id'];
 
-// Fetch current user data from the database
+$user_id = $_SESSION['user_id'];
+$error_message = '';
+
 $query = "SELECT * FROM Users WHERE id = :user_id";
 $stmt = $conn->prepare($query);
 $stmt->bindParam(':user_id', $user_id);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Handle form submission for profile update
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = $_POST['name'];
-    $bio = $_POST['bio'];
-    
-    // Default profile picture is set to the current one
-    $profile_picture = $user['profile_picture'];  // Keep the existing profile picture by default
+$username = $_POST['username'];
+$email = $_POST['email'];
+$bio = $_POST['bio'];
+$password = $_POST['password'];
+$confirm_password = $_POST['confirm_password'];
 
-    // Check if a new profile picture is uploaded
-    if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] == 0) {
-        // Define the upload directory
-        $upload_dir = '../images/';
-        $profile_picture = $upload_dir . basename($_FILES['profile_picture']['name']);
+$profile_picture = $user['profile_picture'];
 
-        // Move the uploaded file to the uploads directory
-        if (move_uploaded_file($_FILES['profile_picture']['tmp_name'], $profile_picture)) {
-            // If file upload is successful, update the profile picture path
-            echo "Profile picture uploaded successfully.";
+if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] == 0) {
+    $upload_dir = '../images/';
+    $profile_picture = $upload_dir . basename($_FILES['profile_picture']['name']);
+    if (!move_uploaded_file($_FILES['profile_picture']['tmp_name'], $profile_picture)) {
+        $error_message = "There was an error uploading the profile picture.";
+    }
+}
+
+// Only proceed with update if no error
+if (empty($error_message)) {
+    $updatePassword = false;
+
+    if (!empty($password)) {
+        if ($password === $confirm_password) {
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $updatePassword = true;
         } else {
-            echo "There was an error uploading the profile picture.";
+            $error_message = "Passwords do not match.";
         }
     }
 
-    // Update user info in the database
-    $updateQuery = "UPDATE Users SET name = :name, bio = :bio, profile_picture = :profile_picture WHERE id = :user_id";
-    $updateStmt = $conn->prepare($updateQuery);
-    $updateStmt->bindParam(':name', $name);
-    $updateStmt->bindParam(':bio', $bio);
-    $updateStmt->bindParam(':profile_picture', $profile_picture);  // Save file path to DB
-    $updateStmt->bindParam(':user_id', $user_id);
+    // Proceed with DB update if still no error
+    if (empty($error_message)) {
+        $updateQuery = "UPDATE Users SET username = :username, email = :email, name = :name, bio = :bio, profile_picture = :profile_picture";
+        if ($updatePassword) {
+            $updateQuery .= ", password = :password";
+        }
+        $updateQuery .= " WHERE id = :user_id";
 
-    if ($updateStmt->execute()) {
-        // Redirect to the profile page after successful update
-        header('Location: profile.php');
-        exit();
-    } else {
-        echo "Something went wrong. Please try again.";
+        $updateStmt = $conn->prepare($updateQuery);
+        $updateStmt->bindParam(':username', $username);
+        $updateStmt->bindParam(':email', $email);
+        $updateStmt->bindParam(':name', $name);
+        $updateStmt->bindParam(':bio', $bio);
+        $updateStmt->bindParam(':profile_picture', $profile_picture);
+        if ($updatePassword) {
+            $updateStmt->bindParam(':password', $hashed_password);
+        }
+        $updateStmt->bindParam(':user_id', $user_id);
+
+        if ($updateStmt->execute()) {
+            header('Location: profile.php');
+            exit();
+        } else {
+            $error_message = "Something went wrong. Please try again.";
+        }
     }
+}
+
 }
 ?>
 
@@ -80,18 +97,48 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         <!-- Edit profile form -->
         <form action="edit_profile.php" method="POST" enctype="multipart/form-data">
-            <label for="name">Name</label>
-            <input type="text" name="name" value="<?php echo $user['name']; ?>" required>
-            
-            <label for="bio">Bio</label>
-            <textarea name="bio" required><?php echo $user['bio']; ?></textarea>
+        <label for="username">Username</label>
+        <input type="text" name="username" value="<?php echo $user['username']; ?>" required>
 
-            <label for="profile_picture">Profile Picture (Upload New or Provide URL)</label>
-            <input type="text" name="profile_picture" value="<?php echo $user['profile_picture']; ?>" placeholder="Enter image URL (optional)">
-            <input type="file" name="profile_picture">  <!-- Allow file upload -->
+        <label for="name">Full Name</label>
+        <input type="text" name="name" value="<?php echo $user['name']; ?>" required>
 
-            <input type="submit" value="Update Profile">
-        </form>
+        <label for="email">Email</label>
+        <input type="email" name="email" value="<?php echo $user['email']; ?>" required>
+
+        <label for="bio">Bio</label>
+        <textarea name="bio" required><?php echo $user['bio']; ?></textarea>
+
+        <label for="profile_picture">Profile Picture (Upload New or Provide URL)</label>
+
+        <?php if (!empty($user['profile_picture'])): ?>
+            <div class="current-profile-picture">
+                <p>Current Profile Picture:</p>
+                <img src="<?php echo $user['profile_picture']; ?>" alt="Profile Picture" style="max-width: 150px; border-radius: 8px;">
+            </div>
+        <?php endif; ?>
+
+        <input type="file" name="profile_picture">
+
+        <?php if (!empty($error_message)): ?>
+        <div class="error-message" style="color: red; margin-bottom: 15px;">
+        <?php echo $error_message; ?>
+        </div>
+        <?php endif; ?>
+
+        <label for="password">New Password</label>
+        <input type="password" name="password" placeholder="Leave blank to keep current password">
+
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Confirm new password">
+
+        <div class="form-buttons">
+        <input type="submit" value="Update Profile" class="btn-submit">
+        <a href="profile.php" class="btn-cancel">Cancel</a>
+        </div>
+
+
+    </form>
     </div>
 
 </body>

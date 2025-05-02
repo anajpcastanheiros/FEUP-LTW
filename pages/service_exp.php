@@ -35,7 +35,7 @@ $review_count = $stats['review_count'] ?? 0;
 $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 ?>
 
-<?php include("../includes/header.php"); ?>
+<?php include("../includes/header2.php"); ?>
 
 <?php
 session_start();  // Make sure the session is started
@@ -64,10 +64,14 @@ if (!isset($_SESSION['user_id'])) {
             <img src="../images/<?= htmlspecialchars($service['profile_picture']) ?>" alt="Seller Avatar">
           </div>
           <div class="user-details">
-            <p><?= htmlspecialchars($service['seller_name']) ?></p>
-            <p>Level 2 Freelancer</p>
-            <p><?= $average_rating ?> <span>(<?= $review_count ?> reviews)</span></p>
+          <a href="profile.php?id=<?= htmlspecialchars($service['user_id']) ?>"class="user-profile-link">
+
+          <p><?= htmlspecialchars($service['seller_name']) ?></p>
+          </a>
+          <p>Level 2 Freelancer</p>
+          <p><?= $average_rating ?> <span>(<?= $review_count ?> reviews)</span></p>
           </div>
+
         </div>
         <img src="../images/<?= htmlspecialchars($service['media_url']) ?>"
              alt="<?= htmlspecialchars($service['title']) ?>"

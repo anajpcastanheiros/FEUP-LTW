@@ -19,15 +19,19 @@ nav {
     margin-right: 1em;
 }
 
-.nav-left .logo {
-    font-size: 1.5em;
-    font-weight: bold;
-}
 
 .nav-center {
     display: flex;
     justify-content: center;
     flex: 1; /* Takes up remaining space */
+}
+
+.nav-center .logo {
+    text-decoration: none; /* Remove the underline */
+    color: inherit;        /* Inherit the color from the parent or set your own */
+    cursor: pointer;       /* Makes it behave like a clickable link */
+    font-size: 2em;
+    font-weight: bold;
 }
 
 .search-form {

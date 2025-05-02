@@ -25,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Correct password, store user info in the session
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
+        $_SESSION['role'] = $user['role'];
 
         // Redirect to the dashboard or home page
         header('Location: ../homepage2.php'); // Or your home page

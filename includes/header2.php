@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,28 +31,35 @@
                 <nav>
                     <ul>
                         <li><a href="../pages/homepage2.php">Home</a></li>
-                        <li><a href="#">About</a></li>
+                        <li><a href="../pages/inbox.php">Inbox</a></li>
                         <li><a href="../pages/services.php">Services</a></li>
-                        <li><a href="#">Help</a></li>
+                        <li><a href="../pages/ongoing_orders.php">My Orders</a></li>
                         <li>
                     <button class="dropdown-btn" onclick="toggleDropdown()">Categories</button>
                         <ul class="dropdown-list">
-                        <li><a href="#">Category 1</a></li>
-                        <li><a href="#">Category 2</a></li>
-                        <li><a href="#">Category 3</a></li>
+                        <li><a href="../pages/services.php?category=1" class="tag-link">Plumbing</a></li>
+                        <li><a href="../pages/services.php?category=2" class="tag-link">Electrical</a></li>
+                        <li><a href="../pages/services.php?category=3" class="tag-link">Painting</a></li>
+                        <li><a href="../pages/services.php?category=4" class="tag-link">Carpentry</a></li>
+                        <li><a href="../pages/services.php?category=5" class="tag-link">Landscaping</a></li>
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                            <li><a href="../pages/admin/add_category.php" class="tag-link">Add Category +</a></li>
+                            <?php endif; ?>
+
                 </ul>
             </li>
                     </ul>
                 </nav>
             </div>
-            <div class="logo">Freelancehub</div>
+            <!-- <div class="logo">Freelancehub</div> -->
         </div>
         <div class="nav-center">
+                <a href="../pages/homepage2.php" class="logo">Freelancehub</a>
             <!-- Search bar in the center -->
-            <form action="dashboard.php" method="GET" class="search-form">
+            <!-- <form action="dashboard.php" method="GET" class="search-form">
                 <input type="text" name="search" placeholder="Search for..." value="<?php echo isset($search_query) ? $search_query : ''; ?>" required>
                 <button type="submit">Search</button>
-            </form>
+            </form> -->
         </div>
         <div class="nav-right">
             <!-- Profile icon linked to profile page -->

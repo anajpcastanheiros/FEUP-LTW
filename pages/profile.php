@@ -71,17 +71,24 @@ if (empty($profile_picture)) {
             <p><strong>Bio:</strong> <?php echo $user['bio']; ?></p>
         </div>
 
-        <!-- Conditional Edit Profile Button -->
         <?php if ($user_id == $profile_id): ?>
+            <!-- Own Profile: Edit Profile and Logout -->
             <a href="edit_profile.php" class="edit-button">&#9998; Edit Profile</a>
+            <form action="authentication/logout.php" method="post">
+            <button type="submit" class="logout-button">Logout</button>
+            </form>
+            <?php else: ?>
+
+            <button class="contact-button">Contact</button>
+
+            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                <button class="report-button">Ban</button>
+            <?php else: ?>
+                <button class="report-button">Report</button>
+            <?php endif; ?>
         <?php endif; ?>
 
-        <!-- Logout Button (Only shown if logged in) -->
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <form action="authentication/logout.php" method="post">
-                <button type="submit" class="logout-button">Logout</button>
-            </form>
-        <?php endif; ?>
+
 
     </div>
 

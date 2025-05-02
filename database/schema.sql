@@ -84,7 +84,8 @@ CREATE TABLE Notifications (
 INSERT INTO Categories (name) VALUES ("Web Development");
 
 INSERT INTO Users (username, name, email, password, bio, profile_picture, overall_rating)
-VALUES ("bro", "Bro Dev", "bro@example.com", "1234", "Full-stack dev agency", "freelancer1.png", 5);
+VALUES ("bro", "Bro Dev", "bro@example.com", "1234", "Full-stack dev agency", "freelancer1.png", 5),
+("me", "meman", "meman@example.com", "meme", "bro", "../images/Screenshot from 2025-04-26 00-10-44.png", 5);
 
 
 INSERT INTO Services (user_id, title, description, media_url, category_id, price, delivery_time_days, skills) VALUES
@@ -138,3 +139,21 @@ INSERT INTO Services (user_id, title, description, media_url, category_id, price
 
 
 
+DROP TABLE IF EXISTS Users;
+
+CREATE TABLE Users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password TEXT NOT NULL,
+    bio TEXT,
+    profile_picture TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    overall_rating INTEGER CHECK(rating BETWEEN 1 AND 5) NOT NULL,
+    role TEXT CHECK(role IN ('admin', 'user')) NOT NULL DEFAULT 'user',  -- Role column to distinguish user types
+);
+
+INSERT INTO Users (username, name, email, password, bio, profile_picture, overall_rating)
+VALUES ("bro", "Bro Dev", "bro@example.com", "1234", "Full-stack dev agency", "freelancer1.png", 5),
+("me", "meman", "meman@example.com", "meme", "bro", "../images/Screenshot from 2025-04-26 00-10-44.png", 5);

@@ -11,6 +11,9 @@
     $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
+
+
+
 <section class="nav-section">
     <h1>Find your work</h1>
     <div class="search-container">
