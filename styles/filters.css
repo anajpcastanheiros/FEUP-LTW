@@ -1,0 +1,206 @@
+/* General Container for all filters */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Custom Dropdown wrapper */
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+
+/* Dropdown button with arrow on the right */
+.dropdown-toggle {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.5em 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between; /* Ensure text and arrow are spaced out */
+  width: auto;
+}
+
+.dropdown-toggle i {
+  margin-left: 8px;
+  font-size: 0.85em;
+  transition: transform 0.3s ease; /* <--- ensures smooth both ways */
+}
+
+.dropdown-toggle.open i {
+  transform: rotate(180deg);
+}
+
+
+/* Hover state for the button (optional, for better interactivity) */
+.dropdown-toggle:hover {
+  background-color: #f1f1f1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.price-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.dropdown-content .price-input-wrapper input {
+  width: 100%;
+  padding: 0.5em 1.5em 0.5em 2em;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.price-input-wrapper .currency {
+  position: absolute;
+  right: 0.5em;
+  color: #444;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+
+
+/* Price Dropdown */
+#price-dropdown {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1em;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 220px;
+}
+
+#price-dropdown.visible {
+  display: block;
+}
+
+#price-dropdown label {
+  display: block;
+  margin-bottom: 0.75em;
+  font-weight: 500;
+}
+
+#price-dropdown input[type="text"] {
+  padding: 0.5em 0.5em;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  margin-top: 0.3em;
+}
+
+.dropdown-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-top: 1em;
+}
+
+.dropdown-actions button {
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 0.45em 1em;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: white;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  flex: 1;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-actions button:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-actions button.apply-btn {
+  background-color: #007bff;
+  color: white;
+  border: 0.2px solid #007bff;
+  font-weight: 600;
+}
+
+.dropdown-actions .apply-btn:hover {
+  background-color: #0056b3;
+}
+
+
+
+/* Rating Dropdown */
+#rating-dropdown {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1em;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 150px;
+}
+
+#rating-dropdown.visible {
+  display: block;
+}
+
+.rating-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 0.6em;
+}
+
+.rating-option input[type="radio"] {
+  transform: scale(1.25);
+  accent-color: #007bff;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.rating-option span {
+  line-height: 1;
+}
+
+
+
+/* Category Dropdown */
+#category-dropdown {
+  padding: 0.5em 1em;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  background-color: #fff;
+  margin-top: 1em;
+}
+
+#category-dropdown:hover {
+  border-color: #888;
+}
+
+
+

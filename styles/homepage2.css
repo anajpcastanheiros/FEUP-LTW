@@ -105,6 +105,42 @@ background-color: #0056b3;
 }
 
 
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+    margin-right: 1em;
+  }
+  
+  .dropdown-toggle {
+    padding: 0.5em 1em;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 1em;
+    z-index: 10;
+    border-radius: 4px;
+  }
+  
+  .dropdown-content.visible {
+    display: block;
+  }
+  
+  .dropdown-content input[type=range] {
+    width: 200px;
+  }
+  
+
+
 
 .services-grid {
     display: grid;
