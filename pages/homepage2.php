@@ -1,13 +1,47 @@
-<?php include("../includes/header.php"); ?>
+<?php include("../includes/header2.php"); ?>
 
 <?php
     // Assuming you have a connection to your database
     $db = new PDO('sqlite:../database/data.db'); // Adjust path as necessary
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Fetch 6 random services from the database
-    $query = "SELECT * FROM services ORDER BY RANDOM()"; // Adjust the query as needed
-    $stmt = $db->query($query);
+    // Step 1: Retrieve filter parameters from the URL
+    $min_price = isset($_GET['min_price']) ? $_GET['min_price'] : 0;
+    $max_price = isset($_GET['max_price']) ? $_GET['max_price'] : 10000; // Default max value
+    $rating = isset($_GET['rating']) ? $_GET['rating'] : null;
+    $category = isset($_GET['category']) ? $_GET['category'] : null;
+
+    // Step 2: Build the SQL query with the filters
+    $query = "SELECT * FROM services WHERE price >= :min_price AND price <= :max_price";
+
+    // Add rating filter if provided
+    if (!empty($rating)) {
+        $query .= " AND rating >= :rating";
+    }
+
+    // Add category filter if provided
+    if (!empty($category)) {
+        $query .= " AND category = :category";
+    }
+
+    // Prepare and execute the query
+    $stmt = $db->prepare($query);
+    $params = [
+        ':min_price' => $min_price,
+        ':max_price' => $max_price
+    ];
+
+    if (!empty($rating)) {
+        $stmt->bindParam(':rating', $rating, PDO::PARAM_INT);
+    }
+
+    if (!empty($category)) {
+        $stmt->bindParam(':category', $category, PDO::PARAM_STR);
+    }
+
+    $stmt->execute($params);
+
+    // Step 3: Fetch the filtered services
     $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -32,7 +66,6 @@
     </div>
 </section>
 
-<!-- Include the services-grid.php and pass the query -->
 
 <section class="explore-section">
     <h1>Explore services</h1>

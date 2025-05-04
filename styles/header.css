@@ -1,5 +1,6 @@
 body {
     font-family: 'Montserrat';
+    background-color: lightgray;
 }
 
 nav {
@@ -8,20 +9,29 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 1em 2em;
-    background-color: white;
+    background-color: whitesmoke;
     font-family: 'Roboto';
+}
+
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    margin-right: 1em;
+}
+
+.nav-left .logo {
+    font-size: 1.5em;
+    font-weight: bold;
 }
 
 .nav-right {
     /*needed to keep the elements alligned in a row*/
   display: flex;
   align-items: center;
-}
-
-.nav-right a {
   margin-left: 1em;
-}
 
+}
 
 .nav-link {
     color:black;
@@ -30,7 +40,7 @@ nav {
 }
 
 .nav-link:hover {
-    color: rgb(126, 3, 3)
+    color: rgb(126, 3, 3)5px
 }
 
 .nav-button {
@@ -62,9 +72,3 @@ nav {
   outline: 2px solid;
   outline-offset: 2px;
 }
-
-
-body {
-    background-color: lightgray;
-  }
-  

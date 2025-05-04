@@ -4,7 +4,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 
 <div class="filters-bar">
-    <form method="get" action="">
+    <form method="get" action="homepage2.php">
         <!-- 💸 Price Range Inputs -->
         <div class="custom-dropdown">
 
@@ -15,7 +15,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <label>
                     Min price:
                 <div class="price-input-wrapper">
-                    <input type="text" name="min_price" placeholder="0" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                    <input type="text" id="min_price" name="min_price" placeholder="0" value="<?= isset($_GET['min_price']) ? htmlspecialchars($_GET['min_price']) : '' ?>">
                     <span class="currency">€</span>
                 </div>
                 </label>
@@ -23,15 +23,14 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <label>
                     Max price:
                 <div class="price-input-wrapper">
-                    <input type="text" name="max_price" placeholder="0" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                    <input type="text" id="max_price" name="max_price" placeholder="0" value="<?= isset($_GET['max_price']) ? htmlspecialchars($_GET['max_price']) : '' ?>">
                     <span class="currency">€</span>
                 </div>
                 </label>
 
-
                 <div class="dropdown-actions">
                     <button type="button" onclick="clearPrice()">Clear all</button>
-                    <button type="submit" class="apply-btn">Apply</button>
+                    <button type="submit" class="apply-btn" id="applyFilter">Apply</button>
                 </div>
             </div>
         </div>
@@ -41,26 +40,16 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 Rating <i class="fas fa-chevron-down"></i>
             </div>
             <div class="dropdown-content" id="rating-dropdown">
-                <label class="rating-option">
-                <input type="radio" name="rating" value="5"><span>5 stars</span>
-                </label>
-                <label class="rating-option">
-                <input type="radio" name="rating" value="4">
-                <span>4 stars & up</span>
-                </label>
-                <label class="rating-option">
-                <input type="radio" name="rating" value="3">
-                <span>3 stars & up</span>
-                </label>
-                <label class="rating-option">
-                <input type="radio" name="rating" value="2">
-                <span>2 stars & up</span>
-                </label>
-                <label class="rating-option">
-                <input type="radio" name="rating" value="1">
-                <span>1 star & up</span>
-                </label>
+                <div class="rating-buttons">
+                    <button type="button" data-value="5">★★★★★</button>
+                    <button type="button" data-value="4">★★★★☆</button>
+                    <button type="button" data-value="3">★★★☆☆</button>
+                    <button type="button" data-value="2">★★☆☆☆</button>
+                    <button type="button" data-value="1">★☆☆☆☆</button>
+                </div>
+                <input type="hidden" name="rating" id="rating-hidden" value="">
             </div>
+
             </div>
 
 
@@ -81,69 +70,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </form>
 </div>
 
+<script src="../scripts/filters.js"></script>
 
-<script>
-
-    function toggleDropdown(id) {
-    document.querySelectorAll('.dropdown-content').forEach(el => {
-        const toggle = el.previousElementSibling;
-        if (el.id === id) {
-        el.classList.toggle('visible');
-        toggle.classList.toggle('open');
-        } else {
-        el.classList.remove('visible');
-        if (toggle) toggle.classList.remove('open');
-        }
-    });
-    }
-
-        // Handle the min and max price input
-    function updatePriceLabel() {
-    const minPrice = document.getElementById('min_price').value;
-    const maxPrice = document.getElementById('max_price').value;
-
-    const priceLabel = document.getElementById('price-label'); // Reference to the label element
-
-    // Update the label text based on the selected range
-    if (minPrice && maxPrice) {
-        priceLabel.textContent = `Budget: €${minPrice} - €${maxPrice}`;
-    } else if (minPrice) {
-        priceLabel.textContent = `Budget: From €${minPrice}`;
-    } else if (maxPrice) {
-        priceLabel.textContent = `Budget: Up to €${maxPrice}`;
-    } else {
-        priceLabel.textContent = 'Budget'; // Default label if no price is set
-    }
-    }
-
-    // Listen for input changes on min and max price inputs
-    document.getElementById('min_price').addEventListener('input', updatePriceLabel);
-    document.getElementById('max_price').addEventListener('input', updatePriceLabel);
-
-    // Clear price inputs when clicking on "Clear all"
-    function clearPrice() {
-    document.getElementById('min_price').value = '';
-    document.getElementById('max_price').value = '';
-    updatePriceLabel(); // Reset label after clearing inputs
-    }
-
-
-    // Clear the selection on "Clear all"
-    function clearPrice() {
-    document.querySelector('input[name="min_price"]').value = '';
-    document.querySelector('input[name="max_price"]').value = '';
-    }
-
-    // Handle the rating selection (no need for price slider logic)
-    const ratingRadios = document.querySelectorAll('input[name="rating"]');
-    ratingRadios.forEach(radio => {
-    radio.addEventListener('change', () => {
-        const selectedValue = radio.nextElementSibling.textContent; // Get the rating text
-        console.log(`Selected rating: ${selectedValue}`); // You can use this to update a label or handle further logic
-    });
-    });
-
-
-
-</script>
 

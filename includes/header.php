@@ -8,10 +8,8 @@
     <link rel="stylesheet" href="../styles/homepage.css">
     <link rel="stylesheet" href="../styles/homepage2.css">
     <link rel="stylesheet" href="../styles/services.css">
-    <link rel="stylesheet" href="../styles/filters.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
     </style>
@@ -20,6 +18,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
     </style>
 </head>
+
 <body>
     <!--nav is for a section with navigation links-->
     <nav>
@@ -27,10 +26,8 @@
             <div class="logo">Freelancehub</div>
         </div>
         <div class="nav-right">
-            <a href="freelancer.php" class="nav-link">Become a Freelancer</a>
-            <a href="client.php" class="nav-slide_down">Hire</a>
-            <a href="login.php" class="nav-link">Sign up</a>
-            <a href="register.php" class="nav-button">Join</a>
+            <a href="../pages/authentication/login.php" class="nav-link">Login</a>
+            <a href="../pages/authentication/register.php" class="nav-button">Join</a>
         </div>
     </nav>
     

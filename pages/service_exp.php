@@ -1,0 +1,151 @@
+<?php
+// Establish DB connection
+$db = new PDO('sqlite:../database/data.db');
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+// Get the service ID from the URL
+$service_id = $_GET['id'] ?? null;
+if (!$service_id) {
+    header("Location: services.php");
+    exit;
+}
+
+// Fetch service + seller info
+$sql = "SELECT s.*, u.name AS seller_name, u.profile_picture
+        FROM Services s
+        JOIN Users u ON s.user_id = u.id
+        WHERE s.id = :id";
+$stmt = $db->prepare($sql);
+$stmt->execute(['id' => $service_id]);
+$service = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$service) {
+    header("Location: services.php");
+    exit;
+}
+
+// Fetch aggregate ratings
+$ratingSql = "SELECT COUNT(*) AS review_count, AVG(r.rating) AS avg_rating
+              FROM Reviews r
+              JOIN Orders o ON r.order_id = o.id
+              WHERE o.service_id = :id";
+$stmtRating = $db->prepare($ratingSql);
+$stmtRating->execute(['id' => $service_id]);
+$stats = $stmtRating->fetch(PDO::FETCH_ASSOC);
+$review_count = $stats['review_count'] ?? 0;
+$average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
+?>
+
+<?php include("../includes/header.php"); ?>
+
+<?php
+session_start();  // Make sure the session is started
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    // If not logged in, redirect to login page
+    header('Location: authentication/login.php');
+    exit();
+}
+?>
+
+<link rel="stylesheet" href="../styles/services_exp.css">
+
+<section class="service-detail">
+  <div class="detail-container">
+
+    <!-- LEFT COLUMN: Profile, Image, Description, Requirements, Reviews -->
+    <div class="detail-left">
+
+      <!-- Profile & Title -->
+      <div class="service-header-left">
+        <div class="service-user-info">
+          <h1 class="service-title"><?= htmlspecialchars($service['title']) ?></h1>
+          <div class="user-avatar">
+            <img src="../images/<?= htmlspecialchars($service['profile_picture']) ?>" alt="Seller Avatar">
+          </div>
+          <div class="user-details">
+            <p><?= htmlspecialchars($service['seller_name']) ?></p>
+            <p>Level 2 Freelancer</p>
+            <p><?= $average_rating ?> <span>(<?= $review_count ?> reviews)</span></p>
+          </div>
+        </div>
+        <img src="../images/<?= htmlspecialchars($service['media_url']) ?>"
+             alt="<?= htmlspecialchars($service['title']) ?>"
+             class="service-image">
+      </div>
+
+      <!-- About My Service -->
+      <div class="service-description">
+        <h2>About My Service</h2>
+        <p><?= htmlspecialchars($service['description']) ?></p>
+      </div>
+
+      <!-- Requirements -->
+      <?php if (!empty(trim($service['skills']))): ?>
+      <div class="service-requirements">
+        <h2>Requirements</h2>
+        <ul>
+          <?php foreach (explode(',', $service['skills']) as $req): ?>
+            <li><?= htmlspecialchars(trim($req)) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <?php endif; ?>
+
+      <!-- Client Reviews -->
+      <div class="service-comments">
+        <h2>Client Reviews</h2>
+        <?php
+        $reviewSql = "SELECT r.rating, r.comment
+                      FROM Reviews r
+                      JOIN Orders o ON r.order_id = o.id
+                      WHERE o.service_id = :id";
+        $stmtReviews = $db->prepare($reviewSql);
+        $stmtReviews->execute(['id' => $service_id]);
+        $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($reviews as $review): ?>
+          <div class="review">
+            <p>
+              <?php for ($i = 0; $i < 5; $i++): ?>
+                <?= $i < $review['rating'] ? '⭐' : '☆' ?>
+              <?php endfor; ?>
+              <span>(<?= $review['rating'] ?>/5)</span>
+            </p>
+            <p><strong>Comment:</strong> <?= htmlspecialchars($review['comment']) ?></p>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Sticky Package Panel -->
+    <aside class="detail-right">
+      <div class="pricing-panel">
+        <ul class="package-tabs">
+          <li class="active">Basic</li>
+        </ul>
+        <div class="package-details">
+          <div class="package-header">
+            <h3>Basic Package</h3>
+            <h3 class="package-price">€<?= htmlspecialchars($service['price']) ?></h3>
+          </div>
+          <?php if (!empty($service['summary'])): ?>
+            <p class="service-summary"><em><?= htmlspecialchars($service['summary']) ?></em></p>
+          <?php endif; ?>
+          <p>
+            <strong>Delivery:</strong> <?= $service['delivery_time_days'] ?> days &nbsp;
+            <strong>Revisions:</strong> Unlimited
+          </p>
+          <ul class="feature-list">
+            <?php foreach (explode(',', $service['skills']) as $feat): ?>
+              <li><?= htmlspecialchars(trim($feat)) ?></li>
+            <?php endforeach; ?>
+          </ul>
+          <button class="service-button">Continue</button>
+          <button class="contact-button">Contact Me</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</section>
