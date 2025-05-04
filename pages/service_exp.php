@@ -14,7 +14,7 @@ if (!$service_id) {
 $sql = "SELECT s.*, u.name AS seller_name, u.profile_picture
         FROM Services s
         JOIN Users u ON s.user_id = u.id
-        WHERE s.id = :id";
+        WHERE s.id = :id AND u.role != 'banned'";
 $stmt = $db->prepare($sql);
 $stmt->execute(['id' => $service_id]);
 $service = $stmt->fetch(PDO::FETCH_ASSOC);

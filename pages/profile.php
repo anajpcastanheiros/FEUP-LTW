@@ -30,10 +30,11 @@ $isAdmin = ($user && $user['role'] === 'admin');
 
 
 // Check if user data is found
-if (!$user) {
-    echo "User not found.";
+if ($user['role'] === 'banned') {
+    echo "<h2>This user has been banned.</h2>";
     exit();
 }
+
 
 // Handle profile picture path if the user has one
 $profile_picture = $user['profile_picture'];
@@ -82,7 +83,7 @@ if (empty($profile_picture)) {
             <button class="contact-button">Contact</button>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                <button class="report-button">Ban</button>
+                <a href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
                 <button class="report-button">Report</button>
             <?php endif; ?>

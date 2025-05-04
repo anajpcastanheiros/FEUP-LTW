@@ -9,10 +9,23 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
-// Handle category submission
 $success_message = '';
 $error_message = '';
 
+// Handle delete request
+if (isset($_GET['delete'])) {
+    $category_id = intval($_GET['delete']);
+    try {
+        $stmt = $conn->prepare("DELETE FROM Categories WHERE id = :id");
+        $stmt->bindParam(':id', $category_id);
+        $stmt->execute();
+        $success_message = "Category deleted successfully!";
+    } catch (PDOException $e) {
+        $error_message = "Error deleting category: " . $e->getMessage();
+    }
+}
+
+// Handle category submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $category_name = trim($_POST['category_name']);
 
@@ -33,6 +46,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error_message = "Category name cannot be empty.";
     }
 }
+
+// Fetch all categories
+$categories_stmt = $conn->query("SELECT id, name FROM Categories");
+$categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -40,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Add Category</title>
-    <link rel="stylesheet" href="../../styles/forms.css"> <!-- Optional: your CSS -->
+    <link rel="stylesheet" href="../../styles/forms.css">
 </head>
 <body>
     <div class="form-container">
@@ -57,12 +74,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form method="POST" action="add_category.php">
             <label for="category_name">Category Name:</label>
             <input type="text" name="category_name" id="category_name" required>
-
             <input type="submit" value="Add Category">
         </form>
 
+        <?php if (!empty($categories)): ?>
+            <div class="category-list">
+                <h3>Existing Categories</h3>
+                <ul>
+                    <?php foreach ($categories as $cat): ?>
+                        <li>
+                            <span><?= htmlspecialchars($cat['name']) ?></span>
+                            <a href="?delete=<?= $cat['id'] ?>" class="delete-button" onclick="return confirm('Are you sure you want to delete this category?');">
+                                Delete
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
         <br>
-        <a href="javascript:history.back()">← Go Back</a>
-        </div>
+        <a href="javascript:history.back()" class="btn-cancel">← Go Back</a>
+    </div>
 </body>
 </html>

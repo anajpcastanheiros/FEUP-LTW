@@ -1,4 +1,6 @@
 <?php include("../includes/header2.php"); ?>
+<?php include("../includes/add_service.php"); ?>
+
 
 <?php
     // Assuming you have a connection to your database
@@ -6,8 +8,13 @@
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     // Fetch 6 random services from the database
-    $query = "SELECT * FROM services ORDER BY RANDOM()"; // Adjust the query as needed
-    $stmt = $db->query($query);
+    $query = "
+    SELECT s.* FROM Services s
+    JOIN Users u ON s.user_id = u.id
+    WHERE u.role != 'banned'
+    ORDER BY RANDOM()
+  ";
+      $stmt = $db->query($query);
     $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 

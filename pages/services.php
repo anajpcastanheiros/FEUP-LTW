@@ -1,7 +1,10 @@
 <?php
     $db = new PDO('sqlite:../database/data.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $stmt = $db->query("SELECT * FROM Services");
+    $stmt = $db->query("SELECT s.* FROM Services s
+      JOIN Users u ON s.user_id = u.id
+      WHERE u.role != 'banned'
+      ");
     $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -22,13 +25,22 @@ if (isset($_SESSION['user_id'])) {
         $category = $_GET['category'] ?? null;
 
         if ($category) {
-          $stmt = $db->prepare("SELECT * FROM Services WHERE category_id = :category");
+          $stmt = $db->prepare("SELECT s.* FROM Services s
+          JOIN Users u ON s.user_id = u.id
+          WHERE u.role != 'banned'
+          AND category_id = :category");
           $stmt->execute(['category' => $category]);
       } elseif ($search) {
-          $stmt = $db->prepare("SELECT * FROM Services WHERE title LIKE :search");
+          $stmt = $db->prepare("SELECT s.* FROM Services s
+          JOIN Users u ON s.user_id = u.id
+          WHERE u.role != 'banned'
+          AND title LIKE :search");
           $stmt->execute(['search' => "%$search%"]);
-      } else {
-          $stmt = $db->query("SELECT * FROM Services");
+      } else {  
+          $stmt = $db->query("SELECT s.* FROM Services s
+          JOIN Users u ON s.user_id = u.id
+          AND u.role != 'banned'
+          ");
       }
       
       $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
