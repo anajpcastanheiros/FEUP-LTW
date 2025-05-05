@@ -1,6 +1,9 @@
 <?php include("../includes/header2.php"); ?>
 
 <?php
+    ini_set('display_errors', 1);
+    error_reporting(E_ALL);    
+
     // Assuming you have a connection to your database
     $db = new PDO('sqlite:../database/data.db'); // Adjust path as necessary
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -21,23 +24,26 @@
 
     // Add category filter if provided
     if (!empty($category)) {
-        $query .= " AND category = :category";
+        $query .= " AND category_id = :category";
     }
 
-    // Prepare and execute the query
+    // Prepare the query
     $stmt = $db->prepare($query);
+
+    // Prepare and execute the query
     $params = [
         ':min_price' => $min_price,
         ':max_price' => $max_price
     ];
-
+    
     if (!empty($rating)) {
-        $stmt->bindParam(':rating', $rating, PDO::PARAM_INT);
+        $params[':rating'] = $rating;
     }
-
+    
     if (!empty($category)) {
-        $stmt->bindParam(':category', $category, PDO::PARAM_STR);
+        $params[':category'] = $category;
     }
+    
 
     $stmt->execute($params);
 
@@ -56,13 +62,11 @@
     </div>
 
     <div class="categories-buttons">
-        <a href="services.php?category=1" class="tag-link">Web Development</a>
-        <a href="services.php?category=2" class="tag-link">Writing</a>
-        <a href="services.php?category=3" class="tag-link">Video Editing</a>
-        <a href="services.php?category=4" class="tag-link">Graphic Design</a>
-        <a href="services.php?category=5" class="tag-link">Photography</a>
-        <a href="services.php?category=6" class="tag-link">SEO Services</a>
-        <a href="services.php?category=7" class="tag-link">Social Media Marketing</a>
+        <a href="services.php?category=1" class="tag-link">Plumbing</a>
+        <a href="services.php?category=2" class="tag-link">Electrical</a>
+        <a href="services.php?category=3" class="tag-link">Painting</a>
+        <a href="services.php?category=4" class="tag-link">Carpentry</a>
+        <a href="services.php?category=5" class="tag-link">Landscaping</a>
     </div>
 </section>
 

@@ -129,3 +129,26 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
+const categoryButtons = document.querySelectorAll('.category-buttons button');
+const categoryInput = document.getElementById('category-hidden');
+let selectedCategory = categoryInput?.value || 0;
+
+categoryButtons.forEach(button => {
+  const value = button.dataset.value;
+  if (value === selectedCategory) button.classList.add('selected');
+
+  button.addEventListener('click', () => {
+    if (selectedCategory === value) {
+      selectedCategory = 0;
+      categoryInput.value = '';
+      button.classList.remove('selected');
+    } else {
+      selectedCategory = value;
+      categoryInput.value = value;
+      categoryButtons.forEach(btn => btn.classList.remove('selected'));
+      button.classList.add('selected');
+    }
+  });
+});
+
+

@@ -130,18 +130,6 @@
   background-color: #f5f5f5;
 }
 
-.dropdown-actions button.apply-btn {
-  background-color: #007bff;
-  color: white;
-  border: 0.2px solid #007bff;
-  font-weight: 600;
-}
-
-.dropdown-actions .apply-btn:hover {
-  background-color: #0056b3;
-}
-
-
 
 /* Rating Dropdown */
 #rating-dropdown {
@@ -184,30 +172,67 @@
 }
 
 .rating-buttons button.selected {
-  background-color: #4CAF50;
+  background-color: #007bff;
   color: white;
-  border-color: #4CAF50;
+  border-color: #007bff;
 }
-
-
-
-
 
 
 /* Category Dropdown */
-#category-dropdown {
-  padding: 0.5em 1em;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  width: 100%;
-  background-color: #fff;
-  margin-top: 1em;
+.category-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 8px 3px;
 }
 
-#category-dropdown:hover {
-  border-color: #888;
+.category-buttons button {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
+
+.category-buttons button:hover {
+  background-color: #f0f0f0;
+}
+
+
+.category-buttons button.selected {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.dropdown-content {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+#applyFilter {
+  background-color: white;
+  border: 1px solid #007bff;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  margin-left: 10px;
+}
+
+#applyFilter:hover {
+  background-color: #f0f0f0;
+
+}
+
+
+
+
 
 

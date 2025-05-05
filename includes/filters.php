@@ -5,7 +5,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
 <div class="filters-bar">
     <form method="get" action="homepage2.php">
-        <!-- 💸 Price Range Inputs -->
         <div class="custom-dropdown">
 
             <div class="dropdown-toggle" onclick="toggleDropdown('price-dropdown')">
@@ -30,7 +29,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
                 <div class="dropdown-actions">
                     <button type="button" onclick="clearPrice()">Clear all</button>
-                    <button type="submit" class="apply-btn" id="applyFilter">Apply</button>
                 </div>
             </div>
         </div>
@@ -56,17 +54,25 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <!-- Category Filter (only on homepage2.php) -->
         <?php if ($currentPage === 'homepage2.php'): ?>
-            <select name="category">
-                <option value="">All categories</option>
-                <option value="1">Plumbing</option>
-                <option value="2">Electrical</option>
-                <option value="3">Painting</option>
-                <option value="4">Carpentry</option>
-                <option value="5">Landscaping</option>
-            </select>
-        <?php endif; ?>
+            <div class="custom-dropdown">
+            <div class="dropdown-toggle" onclick="toggleDropdown('category-dropdown')">
+                Categories <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="dropdown-content" id="category-dropdown">
+                <div class="category-buttons">
+                <button type="button" data-value="1">Plumbing</button>
+                <button type="button" data-value="2">Electrical</button>
+                <button type="button" data-value="3">Painting</button>
+                <button type="button" data-value="4">Carpentry</button>
+                <button type="button" data-value="5">Landscaping</button>
+                </div>
+                <input type="hidden" name="category" id="category-hidden" value="<?= isset($_GET['category']) ? htmlspecialchars($_GET['category']) : '' ?>">
+            </div>
+            </div>
 
-        <button type="submit">Apply</button>
+            <?php endif; ?>
+
+        <button type="submit" id="applyFilter">Apply</button>
     </form>
 </div>
 
