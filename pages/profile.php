@@ -80,7 +80,9 @@ if (empty($profile_picture)) {
             </form>
             <?php else: ?>
 
-            <button class="contact-button">Contact</button>
+            <?php if (isset($user) && $user['id'] != $_SESSION['user_id']): ?>
+            <a href="chat/chat.php?user=<?= $user['id'] ?>" class="contact-button">Contact</a>
+            <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
                 <a href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>

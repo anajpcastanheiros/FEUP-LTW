@@ -10,6 +10,7 @@ if (!$service_id) {
     exit;
 }
 
+
 // Fetch service + seller info
 $sql = "SELECT s.*, u.name AS seller_name, u.profile_picture
         FROM Services s
@@ -46,6 +47,7 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: authentication/login.php');
     exit();
 }
+
 ?>
 
 <link rel="stylesheet" href="../styles/services_exp.css">
@@ -145,8 +147,10 @@ if (!isset($_SESSION['user_id'])) {
               <li><?= htmlspecialchars(trim($feat)) ?></li>
             <?php endforeach; ?>
           </ul>
-          <button class="service-button">Continue</button>
-          <button class="contact-button">Contact Me</button>
+          <?php if ($user_id != $service['user_id']): ?>
+            <button class="service-button">Continue</button>
+            <a href="chat/chat.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
+          <?php endif; ?>
         </div>
       </div>
     </aside>
