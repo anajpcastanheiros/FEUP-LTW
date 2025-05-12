@@ -47,6 +47,11 @@ if (!isset($_SESSION['user_id'])) {
 
 // If logged in, include the header
 include("../includes/header2.php");
+
+$package = 'basic'; // This can be dynamic if there are multiple packages
+
+// Create the continue button link
+$continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 ?>
 
 
@@ -148,7 +153,7 @@ include("../includes/header2.php");
             <?php endforeach; ?>
           </ul>
           <?php if ($user_id != $service['user_id']): ?>
-            <button class="service-button">Continue</button>
+            <a href="<?= $continueLink ?>" class="service-button">Continue</a>
             <a href="chat/chat.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
           <?php endif; ?>
         </div>

@@ -5,6 +5,7 @@ session_start();
 // Include the database connection file
 include('../db_connection.php');
 
+
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Get user input from the form
@@ -13,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Prepare SQL query to fetch the user based on the provided username
     $query = "SELECT * FROM Users WHERE username = :username";
-    $stmt = $conn->prepare($query);
+    $stmt = $db->prepare($query);
     $stmt->bindParam(':username', $username);
     $stmt->execute();
 

@@ -6,8 +6,7 @@ include("../includes/add_service.php");
 ini_set('display_errors', 1);
 error_reporting(E_ALL);    
 
-$db = new PDO('sqlite:../database/data.db');
-$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+include('../db_connection.php');
 
 $min_price = isset($_GET['min_price']) && $_GET['min_price'] !== '' ? $_GET['min_price'] : 0;
 $max_price = isset($_GET['max_price']) && $_GET['max_price'] !== '' ? $_GET['max_price'] : 10000;
