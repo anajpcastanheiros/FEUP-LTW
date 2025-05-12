@@ -1,6 +1,7 @@
 
 <div class="services-grid">
       <?php foreach ($services as $service): ?>
+        <a href="service_exp.php?id=<?= $service['id'] ?>" class="service-link">
         <div class="service-card">
           <div class="service-card-header">
             <div class="service-title">
