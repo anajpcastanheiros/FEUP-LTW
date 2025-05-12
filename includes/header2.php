@@ -24,6 +24,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
     <link rel="stylesheet" href="../styles/header.css"/>
     <link rel="stylesheet" href="../styles/homepages.css">
     <link rel="stylesheet" href="../styles/services.css">
+    <link rel="stylesheet" href="../styles/filters.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="../scripts/drawer.js"></script>
@@ -50,29 +51,30 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
                         <li><a href="../pages/my_services.php">My Services</a></li>
                         <li><a href="../pages/ongoing_orders.php">My Orders</a></li>
                         <li>
-                    <button class="dropdown-btn" onclick="toggleDropdown()">Categories</button>
-                    <ul class="dropdown-list">
-                        <?php foreach ($categories as $category): ?>
-                            <li>
-                            <a href="../pages/services.php?category=<?= $category['id'] ?>" class="tag-link-category">
-                                <?= htmlspecialchars($category['name']) ?>
-                            </a>
-                            </li>
-                        <?php endforeach; ?>
+                            <button class="dropdown-btn" onclick="toggleDropdown()">Categories</button>
+                            <ul class="dropdown-list">
+                                <?php foreach ($categories as $category): ?>
+                                <li>
+                                    <a href="../pages/services.php?category=<?= $category['id'] ?>" class="tag-link-category">
+                                    <?= htmlspecialchars($category['name']) ?>
+                                    </a>
+                                </li>
+                                <?php endforeach; ?>
 
-                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                            <li><a href="../pages/admin/add_category.php" class="tag-link-category">Add Category +</a></li>
-                        <?php endif; ?>
-                        </ul>
-                </ul>
-            </li>
+                                <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                                <li>
+                                    <a href="../pages/admin/add_category.php" class="tag-link-category">Add Category +</a>
+                                </li>
+                                <?php endif; ?>
+                            </ul>
+                        </li> <!-- ✅ properly closes the dropdown menu list item -->
                     </ul>
                 </nav>
             </div>
             <!-- <div class="logo">Freelancehub</div> -->
         </div>
         <div class="nav-center">
-                <a href="../pages/homepages.php" class="logo">Freelancehub</a>
+                <a href="../pages/homepage.php" class="logo">Freelancehub</a>
             <!-- Search bar in the center -->
             <!-- <form action="dashboard.php" method="GET" class="search-form">
                 <input type="text" name="search" placeholder="Search for..." value="<?php echo isset($search_query) ? $search_query : ''; ?>" required>

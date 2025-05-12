@@ -36,19 +36,19 @@ $review_count = $stats['review_count'] ?? 0;
 $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 ?>
 
-<?php include("../includes/header2.php"); ?>
-
 <?php
-session_start();  // Make sure the session is started
+session_start();  // Start the session before any output
 
-// Check if user is logged in
+// Check if user is not logged in
 if (!isset($_SESSION['user_id'])) {
-    // If not logged in, redirect to login page
     header('Location: authentication/login.php');
     exit();
 }
 
+// If logged in, include the header
+include("../includes/header2.php");
 ?>
+
 
 <link rel="stylesheet" href="../styles/services_exp.css">
 

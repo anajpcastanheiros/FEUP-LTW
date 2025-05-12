@@ -113,3 +113,10 @@
   font-size: 2.5rem;
   font-weight: bold;
 }
+
+.explore-section {
+  padding: 2rem;
+  background-color: #f8f8f8;
+  margin-top: 2rem;
+  border-radius: 10px;
+}
