@@ -76,7 +76,9 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
         </div>
     </div>
 
-    <!-- Payment Failure Modal (Initially hidden) -->
+
+
+<!--
     <div id="paymentFailureModal" class="modal">
         <div class="modal-content">
             <h2>Payment Failed!</h2>
@@ -85,20 +87,21 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
         </div>
     </div>
 
+    <script>
+        // Function to show the modal
+        function showPaymentFailureModal() {
+            document.getElementById('paymentFailureModal').style.display = 'block';
+        }
 
-<script>
-    // Function to show the modal
-    function showPaymentFailureModal() {
-        document.getElementById('paymentFailureModal').style.display = 'block';
-    }
+        // Function to close the modal
+        document.getElementById('closeModalBtn').onclick = function() {
+            document.getElementById('paymentFailureModal').style.display = 'none';
+        }
 
-    // Function to close the modal
-    document.getElementById('closeModalBtn').onclick = function() {
-        document.getElementById('paymentFailureModal').style.display = 'none';
-    }
+        // Show the modal if the payment status is "failed"
+        
+            showPaymentFailureModal();  // Show the modal if payment failed
+        
+    </script>
+-->
 
-    // Show the modal if the payment status is "failed"
-    <?php if (isset($_SESSION['payment_status']) && $_SESSION['payment_status'] === 'failed'): ?>
-        showPaymentFailureModal();  // Show the modal if payment failed
-    <?php endif; ?>
-</script>

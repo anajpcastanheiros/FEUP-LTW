@@ -18,7 +18,7 @@ if (empty($cardNumber) || empty($expDate) || empty($cvc) || empty($cardholderNam
 }
 
 // Simulate a payment process (for example, randomly success/failure)
-$paymentStatus = rand(0, 1) ? 'successful' : 'failed';  // Randomly simulate success or failure
+$paymentStatus = 'successful';
 
 $serviceId = $_POST['service_id'] ?? null;
 
@@ -65,9 +65,7 @@ $_SESSION['payment_status'] = $paymentStatus;
 // Redirect user to requirements.php if payment is successful, or back to checkout.php if failed
 if ($paymentStatus === 'successful') {
     header('Location: requirements.php');  // Redirect to the requirements form page
-} else {
-    header('Location: checkout.php');  // Redirect back to checkout if payment failed
-}
+} 
 
 exit();
 

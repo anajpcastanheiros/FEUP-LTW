@@ -18,6 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt->bindParam(':username', $username);
     $stmt->execute();
 
+    var_dump($db);
+
     // Fetch the result
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 

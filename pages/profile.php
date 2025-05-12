@@ -22,7 +22,7 @@ $profile_id = isset($_GET['id']) ? $_GET['id'] : $user_id; // Default to logged-
 
 // Fetch the user data (either own profile or the one being viewed)
 $query = "SELECT * FROM Users WHERE id = :user_id";
-$stmt = $conn->prepare($query);
+$stmt = $db->prepare($query);
 $stmt->bindParam(':user_id', $profile_id);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);

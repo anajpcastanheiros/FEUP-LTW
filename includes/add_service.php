@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$stmt = $conn->query("SELECT id, name FROM Categories");
+$stmt = $db->query("SELECT id, name FROM Categories");
 $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
