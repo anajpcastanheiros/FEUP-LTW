@@ -6,28 +6,26 @@ include("../includes/add_service.php");
 ini_set('display_errors', 1);
 error_reporting(E_ALL);    
 
-// DB connection
 $db = new PDO('sqlite:../database/data.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-// Get filters
-$min_price = $_GET['min_price'] ?? 0;
-$max_price = $_GET['max_price'] ?? 10000;
-$rating = $_GET['rating'] ?? null;
-$category = $_GET['category'] ?? null;
-
-// Build base query
-$query = "SELECT s.*, c.name AS category_name FROM Services s
-          JOIN Users u ON s.user_id = u.id
-          LEFT JOIN Categories c ON s.category_id = c.id
-          WHERE u.role != 'banned' AND s.price >= :min_price AND s.price <= :max_price";
-
-// Fetch all categories
-$categoryStmt = $db->query("SELECT * FROM Categories");
-$categories = $categoryStmt->fetchAll(PDO::FETCH_ASSOC);
+$min_price = isset($_GET['min_price']) && $_GET['min_price'] !== '' ? $_GET['min_price'] : 0;
+$max_price = isset($_GET['max_price']) && $_GET['max_price'] !== '' ? $_GET['max_price'] : 10000;
+$rating = isset($_GET['rating']) && $_GET['rating'] !== '' ? $_GET['rating'] : null;
+$category = isset($_GET['category']) && $_GET['category'] !== '' ? $_GET['category'] : null;
 
 
-// Optional filters
+$search = $_GET['search'] ?? null;
+
+$query = "
+    SELECT s.* FROM Services s
+    JOIN Users u ON s.user_id = u.id
+    WHERE u.role != 'banned'
+    AND s.price BETWEEN :min_price AND :max_price
+";
+
+//var_dump($_GET);
+
 $params = [
     ':min_price' => $min_price,
     ':max_price' => $max_price
@@ -43,14 +41,17 @@ if (!empty($category)) {
     $params[':category'] = $category;
 }
 
-// Randomize results if no filter is set
-if (empty($rating) && empty($category) && !isset($_GET['min_price']) && !isset($_GET['max_price'])) {
-    $query .= " ORDER BY RANDOM()";  //LIMIT 6
+if (!empty($search)) {
+    $query .= " AND (s.title LIKE :search OR s.description LIKE :search)";
+    $params[':search'] = '%' . $search . '%';
 }
+
+$query .= " ORDER BY RANDOM()";
 
 $stmt = $db->prepare($query);
 $stmt->execute($params);
 $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 <section class="nav-section">
@@ -78,44 +79,8 @@ $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="explore-services">
         <?php include("../includes/filters.php"); ?>
 
-        <div class="services-grid">
-            <?php foreach ($services as $service): ?>
-                <a href="service_exp.php?id=<?= $service['id'] ?>" class="service-link">
-                    <div class="service-card">
-                        <div class="service-card-header">
-                            <div class="service-title">
-                                <?php
-                                switch ((int)$service['category_id']) {
-                                    case 1: echo '<i class="fas fa-code"></i>'; break;
-                                    case 2: echo '<i class="fas fa-pen-nib"></i>'; break;
-                                    case 3: echo '<i class="fas fa-bullhorn"></i>'; break;
-                                    default: echo '<i class="fas fa-cube"></i>';
-                                }
-                                ?>
-                                <span class="title-text"><?= htmlspecialchars($service['title']) ?></span>
-                            </div>
-                            <p class="rating">⭐ <?= htmlspecialchars($service['rating'] ?? '5.0') ?> (499)</p>
-                        </div>
-
-                        <div class="service-card-middle">
-                            <img src="../images/<?= htmlspecialchars($service['media_url']) ?>" alt="<?= htmlspecialchars($service['title']) ?>">
-                            <div class="description">
-                                <p><?= htmlspecialchars($service['description']) ?></p>
-                                <ul class="skills-list">
-                                    <?php foreach (explode(", ", $service['skills']) as $skill): ?>
-                                        <li><?= htmlspecialchars($skill) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="service-card-price">
-                            <p class="price">From €<?= htmlspecialchars($service['price']) ?></p>
-                        </div>
-                    </div>
-                </a>
-            <?php endforeach; ?>
-        </div>
+        <?php include("../includes/services-grid.php"); ?>
+        
     </div>
 </section>
 

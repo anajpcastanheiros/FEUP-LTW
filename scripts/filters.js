@@ -48,46 +48,23 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-    function clearPrice(event) {
-        // Prevent the form from submitting
-        event.preventDefault();
+document.addEventListener('DOMContentLoaded', function () {
+    const clearButton = document.getElementById('clear-price-btn');
 
-        // Reset the filter values to empty strings
-        const minPriceInput = document.getElementById('min_price');
-        const maxPriceInput = document.getElementById('max_price');
-        const ratingSelect = document.querySelector('select[name="rating"]');
-        const categorySelect = document.querySelector('select[name="category"]');
-
-        // If they exist, reset their values
-        if (minPriceInput) {
-            minPriceInput.value = '';
-        }
-        if (maxPriceInput) {
-            maxPriceInput.value = '';
-        }
-        if (ratingSelect) {
-            ratingSelect.value = '';
-        }
-        if (categorySelect) {
-            categorySelect.value = '';
-        }
-        
-        // Submit the form with empty filter values (reload the page)
-        //document.querySelector('form').submit();
-
-        window.location.href = 'homepage.php';
-    }
-
-    // Attach the clearPrice function to the button click event
-    const clearButton = document.querySelector('button[type="button"][onclick="clearPrice()"]');
     if (clearButton) {
-        clearButton.addEventListener('click', clearPrice);
+        clearButton.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            const minPriceInput = document.getElementById('min_price');
+            const maxPriceInput = document.getElementById('max_price');
+
+            if (minPriceInput) minPriceInput.value = '';
+            if (maxPriceInput) maxPriceInput.value = '';
+
+            document.getElementById('filters-form').submit();
+        });
     }
 });
-
-
-
 
 
 

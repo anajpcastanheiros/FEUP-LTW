@@ -4,7 +4,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 
 <div class="filters-bar">
-    <form method="get" action="homepage.php">
+    <form id="filters-form" method="get" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>">
         <div class="custom-dropdown">
 
             <div class="dropdown-toggle" onclick="toggleDropdownF('price-dropdown')">
@@ -28,7 +28,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 </label>
 
                 <div class="dropdown-actions">
-                    <button type="button" onclick="clearPrice()">Clear all</button>
+                    <button type="button" id="clear-price-btn" onclick="clearPrice()">Clear all</button>
                 </div>
             </div>
         </div>
