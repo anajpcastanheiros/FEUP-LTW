@@ -4,6 +4,20 @@ body {
     background-color: lightgray;
 }
 
+html, body {
+    height: 100%;  /* Ensures the body takes up the full height */
+    margin: 0;     /* Removes default margin */
+    display: flex;
+    flex-direction: column;
+  }
+
+/* Ensure that .main-content fills the remaining height */
+.main-content {
+    flex: 1; /* Ensures it takes the available space */
+    padding-bottom: 0; /* Optional: space before the footer */
+  }
+  
+
 /* === Navigation Bar === */
 nav {
     display: flex;

@@ -52,7 +52,7 @@ $stmt->execute($params);
 $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
-
+<div class="main-content">
 <section class="nav-section">
     <h1>Find your work</h1>
     <div class="search-container">
@@ -82,5 +82,6 @@ $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
     </div>
 </section>
+</div>
 
 <?php include("../includes/footer.php"); ?>

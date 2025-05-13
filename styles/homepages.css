@@ -148,10 +148,10 @@
 
 /* === Explore Section === */
 .explore-section {
-  padding: 2rem;
+  /*padding: 2rem;
   background-color: #f8f8f8;
   margin-top: 2rem;
-  border-radius: 10px;
+  border-radius: 10px;*/
 }
 
 .explore-section h1 {
@@ -256,3 +256,4 @@
     width: 200px;
   }
   
+

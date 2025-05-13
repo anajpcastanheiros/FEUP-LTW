@@ -1,3 +1,17 @@
+html, body {
+  height: 100%;  /* Ensures the body takes up the full height */
+  margin: 0;     /* Removes default margin */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content area */
+.main-content {
+  flex: 1;  /* Takes remaining space if content is short */
+  /*padding-bottom: 20px;  /* Optional space before footer */
+  height: auto;
+}
+
 .site-footer {
     background-color: #fdfdfd;
     color: #333;
