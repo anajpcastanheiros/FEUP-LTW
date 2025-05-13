@@ -1,5 +1,6 @@
 <?php
 
+$step = 3;
 include '../includes/purchase_progress.php'; 
 
 session_start();  // Start the session to check payment status
@@ -69,3 +70,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php
 }
 ?>
+
+<?php include("../includes/footer.php"); ?>

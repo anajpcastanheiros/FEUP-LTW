@@ -1,0 +1,59 @@
+/* Form Container */
+form {
+    width: 60%;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Project Details Textarea */
+#project_details {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    resize: vertical; /* Allow resizing vertically */
+}
+
+/* File Upload */
+#files {
+    padding: 5px;
+    margin-bottom: 15px;
+}
+
+/* Submit Button */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Feedback Messages */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Error/Success Messages */
+.success {
+    color: #4CAF50;
+}
+
+.error {
+    color: #f44336;
+}

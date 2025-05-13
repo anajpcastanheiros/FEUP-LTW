@@ -162,3 +162,5 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 
   </div>
 </section>
+
+<?php include("../includes/footer.php"); ?>
