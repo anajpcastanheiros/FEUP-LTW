@@ -4,6 +4,8 @@ session_start(); // Start the session to access payment status
 
 include('db_connection.php');
 
+include("../includes/header2.php");
+
 $serviceId = $_GET['id'] ?? null;
 $package = $_GET['package'] ?? 'basic';
 
@@ -16,6 +18,10 @@ $service = $stmt->fetch();
 $serviceFee = 5.00;
 $total = $service['price'] + $serviceFee;
 $_SESSION['total_price'] = $total;
+
+$_SESSION['service_title'] = $service['title'];
+
+$_SESSION['price'] = $service['price'];
 
 // Define the step (this page corresponds to step 2)
 $step = 2;
@@ -30,7 +36,7 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
 
 ?>
 
-<h1>Confirm & Pay</h1>
+
 <!-- Rest of the checkout page content -->
 
 <div class="container">

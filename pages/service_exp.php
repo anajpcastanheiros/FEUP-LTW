@@ -44,6 +44,10 @@ $_SESSION['freelancer_id'] = $service['user_id'];
 $_SESSION['client_id'] = $_SESSION['user_id'];
 $_SESSION['delivery_time_days'] = $service['delivery_time_days']; // Correct
 
+$_SESSION['service_title'] = $service['title'];
+$_SESSION['price'] = $service['price'];
+
+
 // Check if user is not logged in
 if (!isset($_SESSION['user_id'])) {
     header('Location: authentication/login.php');

@@ -1,7 +1,7 @@
 /* === Reset and Base Styles === */
 body {
     font-family: 'Montserrat', sans-serif;
-    background-color: lightgray;
+    background-color: #EEEEEE;
 }
 
 html, body {
@@ -9,6 +9,7 @@ html, body {
     margin: 0;     /* Removes default margin */
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
   }
 
 /* Ensure that .main-content fills the remaining height */
@@ -215,10 +216,6 @@ body.drawer-open {
     display: block;
 }
 
-body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: lightgray;
-}
 
 nav {
     display: flex;
