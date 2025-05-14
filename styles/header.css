@@ -102,8 +102,12 @@ nav {
     border: none;
     border-radius: 50%;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    margin-right: 20px;
+
+    /* zero out top/bottom margin, keep right spacing */
+    margin: 0 20px 0 0;
+
     display: flex;
+    align-self: center;          /* make sure it centers along the cross-axis */
     justify-content: center;
     transition: background-color 0.3s, visibility 0.3s, z-index 0s 0.3s;
 }

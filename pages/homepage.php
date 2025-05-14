@@ -1,5 +1,4 @@
 <?php
-session_start();
 include("../includes/header2.php");
 include("../includes/add_service.php");
 
