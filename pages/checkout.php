@@ -30,7 +30,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 
-include '../includes/purchase_progress.php'; // This now includes the DOCTYPE
+include ('../includes/purchase_progress.php'); // This now includes the DOCTYPE
 
 $paymentStatus = $_SESSION['payment_status'] ?? null;
 
