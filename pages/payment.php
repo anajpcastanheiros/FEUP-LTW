@@ -17,60 +17,63 @@ if (empty($cardNumber) || empty($expDate) || empty($cvc) || empty($cardholderNam
     die("All fields are required.");
 }
 
-// Simulate a payment process (for example, randomly success/failure)
+$serviceId = $_SESSION['service_id'];  
+$clientId = $_SESSION['client_id']; 
+$freelancerId = $_SESSION['freelancer_id']; 
+
 $paymentStatus = 'successful';
+$orderStatus = 'Pending';
+//$orderId = $_SESSION['order_id']; 
+$totalAmount = $_SESSION['total_price']; 
+$paymentDate = date('Y-m-d H:i:s');
 
-$serviceId = $_POST['service_id'] ?? null;
+$deliveryTimeDays = $_SESSION['delivery_time_days']; 
+$endDate = date('Y-m-d H:i:s', strtotime("+$deliveryTimeDays days", strtotime($paymentDate)));
 
-// Check if service_id is set in POST
-if (isset($_POST['service_id'])) {
-    echo "Service ID is: " . $_POST['service_id'];  // Debugging: Check if service_id is passed correctly
+$message = "You have an order for '$serviceName' from client ID $clientId.";
+$type = "Order";
+$isRead = "False";
+
+if ($paymentStatus == 'successful') {
+    
+
+    // Insert the order into the orders table
+    try {
+        $stmt = $db->prepare("INSERT INTO Notifications (user_id, type, message, is_read, created_at) 
+          VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$freelancerId, $type, $message, $isRead, $paymentDate]);
+
+    } catch (PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+    try {
+        $stmt = $db->prepare("INSERT INTO Orders(service_id, client_id, freelancer_id, order_status, start_date, end_date, total_price) 
+                              VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$serviceId, $clientId, $freelancerId, $orderStatus, $paymentDate, $endDate, $totalAmount]);
+
+        // Fetch the last inserted order ID for reference
+        $orderId = $db->lastInsertId();
+
+        // Insert the payment record into the payments table
+        $stmt = $db->prepare("INSERT INTO Payments(order_id, payment_status, amount, done_at) 
+                              VALUES (?, ?, ?, ?)");
+        $stmt->execute([$orderId, $paymentStatus, $totalAmount, $paymentDate]);
+
+        // Optionally, update the order status or send confirmation
+        echo "<h2>Payment Successful!</h2>";
+        echo "<p>Your order has been successfully placed. Thank you for your purchase.</p>";
+    
+
+        // Redirect or show order confirmation page
+        //header('Refresh: 3; url=order_confirmation.php'); // Redirect to order confirmation page
+    } catch (PDOException $e) {
+        echo "Error2: " . $e->getMessage();
+    }
 } else {
-    die("Service ID is missing.");
+    echo "<h2>Payment Failed</h2>";
+    echo "<p>There was an issue processing your payment. Please try again later.</p>";
 }
 
-
-var_dump($_POST);  // Debug: Check the POST data
-
-
-// If no service ID is provided, stop and show an error
-if (!$serviceId) {
-    die("Service ID is missing.");
-}
-
-$stmt = $db->prepare("SELECT * FROM Services WHERE id = :id");
-$stmt->execute([':id' => $serviceId]);
-$service = $stmt->fetch();
-
-// If no service found, stop the script
-if (!$service) {
-    die("Service not found.");
-}
-
-// Calculate the total amount (service price + service fee)
-$serviceFee = 5.00;  // This is a static fee, you can adjust it as needed
-$totalAmount = $service['price'] + $serviceFee; 
-
-$_SESSION['total_price'] = $totalAmount;
-
-
-// Assuming you have an "orders" table to track the order status
-try {
-    $stmt = $db->prepare("INSERT INTO Payments (order_id, payment_status, amount, done_at) VALUES (?, ?, ?, ?)");
-    $stmt->execute([1, $paymentStatus, $totalAmount, date('Y-m-d H:i:s')]);    
-} catch (PDOException $e) {
-    die("Error inserting payment: " . $e->getMessage());
-}
-
-$_SESSION['payment_status'] = $paymentStatus;
-
-
-/*
-// Redirect user to requirements.php if payment is successful, or back to checkout.php if failed
-if ($paymentStatus === 'successful') {
-    header('Location: requirements_form.php');  // Redirect to the requirements form page
-} 
-*/
 
 exit();
 

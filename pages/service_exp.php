@@ -42,6 +42,7 @@ session_start();  // Start the session before any output
 $_SESSION['service_id'] = $service['id'];  
 $_SESSION['freelancer_id'] = $service['user_id']; 
 $_SESSION['client_id'] = $_SESSION['user_id'];
+$_SESSION['delivery_time_days'] = $service['delivery_time_days']; // Correct
 
 // Check if user is not logged in
 if (!isset($_SESSION['user_id'])) {
