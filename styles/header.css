@@ -4,6 +4,20 @@ body {
     background-color: lightgray;
 }
 
+html, body {
+    height: 100%;  /* Ensures the body takes up the full height */
+    margin: 0;     /* Removes default margin */
+    display: flex;
+    flex-direction: column;
+  }
+
+/* Ensure that .main-content fills the remaining height */
+.main-content {
+    flex: 1; /* Ensures it takes the available space */
+    padding-bottom: 0; /* Optional: space before the footer */
+  }
+  
+
 /* === Navigation Bar === */
 nav {
     display: flex;
@@ -275,10 +289,8 @@ nav {
 .nav-right {
     display: flex;
     align-items: center;
-}
-
-.nav-right a {
     margin-left: 1em;
+
 }
 
 /* Profile image styles */
@@ -456,4 +468,32 @@ nav {
 
 body.drawer-open {
     overflow: hidden;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Style for the notifications icon */
+.notifications-icon {
+    position: relative;
+    margin-right: 20px; /* Space between notification icon and profile icon */
+}
+
+/* Style for the notification red dot */
+.notification-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background-color: red;
+    border-radius: 50%;
+    display: none; /* Hidden by default, show only when needed */
+}
+
+/* Show red dot when there are unread notifications (set this dynamically based on unread status) */
+.notifications-icon.has-unread .notification-dot {
+    display: block;
 }

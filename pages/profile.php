@@ -21,7 +21,7 @@ $profile_id = isset($_GET['id']) ? $_GET['id'] : $user_id; // Default to logged-
 
 // Fetch the user data (either own profile or the one being viewed)
 $query = "SELECT * FROM Users WHERE id = :user_id";
-$stmt = $conn->prepare($query);
+$stmt = $db->prepare($query);
 $stmt->bindParam(':user_id', $profile_id);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -89,7 +89,7 @@ if ($isAdmin && isset($_POST['elevate_user'])) {
         <?php else: ?>
 
             <?php if ($user['id'] != $_SESSION['user_id']): ?>
-                <a href="chat/chat.php?user=<?= $user['id'] ?>" class="contact-button">Contact</a>
+                <a href="chat/messages.php?user=<?= $user['id'] ?>" class="contact-button">Contact</a>
             <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
@@ -99,8 +99,14 @@ if ($isAdmin && isset($_POST['elevate_user'])) {
                 </form>
                 <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
-                <button class="report-button">Report</button>
-            <?php endif; ?> 
+                <!-- Report Button for Non-Admins -->
+                <form action="admin/report_user.php" method="POST" class="report-form">
+                    <input type="hidden" name="user_id" value="<?= $_SESSION['user_id'] ?>">
+                    <input type="hidden" name="reported_user_id" value="<?= $user['id'] ?>">
+                    <button type="submit" class="report-button" onclick="return confirm('Are you sure you want to report this user?');">Report</button>
+                </form>
+            <?php endif; ?>
+
         <?php endif; ?>
 
     </div>

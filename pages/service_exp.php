@@ -38,6 +38,10 @@ $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 <?php
 session_start();  // Start the session before any output
 
+$_SESSION['service_id'] = $service['id'];  
+$_SESSION['freelancer_id'] = $service['user_id']; 
+$_SESSION['client_id'] = $_SESSION['user_id'];
+
 // Check if user is not logged in
 if (!isset($_SESSION['user_id'])) {
     header('Location: authentication/login.php');
@@ -169,11 +173,9 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
               <li><?= htmlspecialchars(trim($feat)) ?></li>
             <?php endforeach; ?>
           </ul>
-          <?php 
-            // Check if the user is not the service owner and show contact button
-            if ($user_id != $service['user_id']): ?>
+          <?php if ($user_id != $service['user_id']): ?>
             <a href="<?= $continueLink ?>" class="service-button">Continue</a>
-            <a href="chat/chat.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
+            <a href="chat/messages.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
             <?php endif; ?>
 
             <!-- Buttons: Delete or Report based on the service ownership -->
@@ -210,3 +212,5 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 
   </div>
 </section>
+
+<?php include("../includes/footer.php"); ?>

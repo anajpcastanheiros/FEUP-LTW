@@ -21,17 +21,13 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Freelancehub</title>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/styles/header.css" />
-    <link rel="stylesheet" href="/styles/homepages.css" />
-    <link rel="stylesheet" href="/styles/services.css" />
-    <link rel="stylesheet" href="/styles/filters.css" />
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-    <!-- Google Fonts -->
+    <link rel="stylesheet" href="../styles/header.css"/>
+    <link rel="stylesheet" href="../styles/homepages.css">
+    <link rel="stylesheet" href="../styles/services.css">
+    <link rel="stylesheet" href="../styles/filters.css">
+    <link rel="stylesheet" href="../styles/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../scripts/drawer.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&display=swap');
     </style>
@@ -82,6 +78,11 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
             <a href="/pages/homepage.php" class="logo">Freelancehub</a>
         </div>
         <div class="nav-right">
+             <a href="/pages/chat/messages.php?user=notifications" class = "notifications-icon">
+                <i class="fa-regular fa-bell fa-xl"></i>
+                <span class="notification-dot"></span> <!-- Red dot for unread notifications -->
+            </a>
+
             <a href="/pages/profile.php" class="profile-img">
                 <img src="https://cdn-icons-png.flaticon.com/512/6522/6522516.png" alt="Profile Icon" />
             </a>

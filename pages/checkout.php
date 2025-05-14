@@ -8,7 +8,7 @@ $serviceId = $_GET['id'] ?? null;
 $package = $_GET['package'] ?? 'basic';
 
 // Fetch service details
-$stmt = $db->prepare("SELECT * FROM Services WHERE id = :id");
+$stmt = $conn->prepare("SELECT * FROM Services WHERE id = :id");
 $stmt->execute([':id' => $serviceId]);
 $service = $stmt->fetch();
 
@@ -40,20 +40,20 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
                 <input type="hidden" name="service_id" value="<?= htmlspecialchars($serviceId) ?>">
 
                 <label>Card Number</label>
-                <input type="text" name="card_number" placeholder="1234 5678 9012 3456" required>
+                <input type="text" name="card_number" pattern="\d{16}" maxlength="16" placeholder="1234567812345678" required>
                 
                 <label>Expiration Date</label>
-                <input type="text" name="exp_date" placeholder="MM/YY" required>
+                <input type="text" name="exp_date" pattern="^(0[1-9]|1[0-2])\/\d{2}$" placeholder="MM/YY" required>
                 
                 <label>Security Code</label>
-                <input type="text" name="cvc" placeholder="123" required>
+                <input type="text" name="cvc" pattern="^\d{3,4}$" maxlength="4" placeholder="123" required>
 
                 <label>Cardholder Name</label>
-                <input type="text" name="card_name" placeholder="Your name" required>
+                <input type="text" name="card_name" minlength="2" maxlength="50" placeholder="Full Name" required>
 
                 <h3>Billing Information</h3>
-                <input type="text" name="billing_name" placeholder="Full name" required>
-                <input type="text" name="billing_country" placeholder="Country" required>
+                <input type="text" name="billing_name" minlength="2" placeholder="Full name" required>
+                <input type="text" name="billing_country" pattern="[A-Za-z\s]{2,}" placeholder="Country" required>
 
                 <button class="button" type="submit">Confirm & Pay €<?= number_format($total, 2) ?></button>
             </form>
@@ -76,7 +76,11 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
         </div>
     </div>
 
-    <!-- Payment Failure Modal (Initially hidden) -->
+<?php include("../includes/footer.php"); ?>
+
+
+
+<!--
     <div id="paymentFailureModal" class="modal">
         <div class="modal-content">
             <h2>Payment Failed!</h2>
@@ -85,20 +89,21 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
         </div>
     </div>
 
+    <script>
+        // Function to show the modal
+        function showPaymentFailureModal() {
+            document.getElementById('paymentFailureModal').style.display = 'block';
+        }
 
-<script>
-    // Function to show the modal
-    function showPaymentFailureModal() {
-        document.getElementById('paymentFailureModal').style.display = 'block';
-    }
+        // Function to close the modal
+        document.getElementById('closeModalBtn').onclick = function() {
+            document.getElementById('paymentFailureModal').style.display = 'none';
+        }
 
-    // Function to close the modal
-    document.getElementById('closeModalBtn').onclick = function() {
-        document.getElementById('paymentFailureModal').style.display = 'none';
-    }
+        // Show the modal if the payment status is "failed"
+        
+            showPaymentFailureModal();  // Show the modal if payment failed
+        
+    </script>
+-->
 
-    // Show the modal if the payment status is "failed"
-    <?php if (isset($_SESSION['payment_status']) && $_SESSION['payment_status'] === 'failed'): ?>
-        showPaymentFailureModal();  // Show the modal if payment failed
-    <?php endif; ?>
-</script>

@@ -5,6 +5,7 @@ session_start();
 // Include the database connection file
 include('../db_connection.php');
 
+
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Get user input from the form

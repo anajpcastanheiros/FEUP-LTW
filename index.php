@@ -30,4 +30,3 @@
 
 <script src="../scripts/fade-images.js"></script>
 
-<?php include("includes/footer.php"); ?>

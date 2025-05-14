@@ -65,6 +65,10 @@ if ($other_user_id) {
     ]);
     $messages = $mq->fetchAll(PDO::FETCH_ASSOC);
 }
+
+$user_param = isset($_GET['user']) ? $_GET['user'] : null;
+$other_user_id = is_numeric($user_param) ? intval($user_param) : null;
+
 ?>
 
 <!DOCTYPE html>
@@ -94,8 +98,13 @@ if ($other_user_id) {
 
     <!-- LEFT SIDEBAR: Inbox -->
     <div class="inbox-container">
-      <div class="inbox-header">Mensagens</div>
+      <div class="inbox-header">Inbox</div>
       <ul class="chat-list">
+        <li>
+          <a href="messages.php?user=notifications">
+            <img src="../images/bell.png" width="40" height="40" alt="Notifications">
+          </a>
+        </li>
         <?php foreach ($contacts as $c): ?>
           <li>
             <a href="messages.php?user=<?= $c['id'] ?>">
@@ -111,14 +120,39 @@ if ($other_user_id) {
 
     <!-- RIGHT MAIN AREA: Chat Window or Placeholder -->
     <div class="main-content">
-        <?php if ($other_user_id): ?>
-            <div class="chat-header">
-                Conversation with <?= htmlspecialchars($other_name) ?>
+      <?php if ($user_param === 'notifications'): ?>
+        <div class="chat-header">Notifications</div>
+        <div class="chat-window">
+          <div id="notifications-chat-window"></div>
+        </div>
+        <script src="../../scripts/display_notifications.js"></script>
+        <script>
+          fetch('get_notifications.php')
+            .then(response => response.json())
+            .then(data => {
+              const container = document.getElementById('notifications-chat-window');
+              if (data.notifications) {
+                data.notifications.forEach(n => {
+                  const div = document.createElement('div');
+                  div.className = 'notification' + (n.is_read ? ' read' : '');
+                  div.setAttribute('data-id', n.id); // <-- Add this line!
+                  div.innerHTML = `
+                    <p>${n.message}</p>
+                    ${!n.is_read ? `<button class="read-btn" onclick="markAsRead(${n.id})">Mark as Read</button>` : ''}
+                  `;
+                  container.appendChild(div);
+                });
+              }
+            });
+        </script>
+      <?php elseif ($other_user_id): ?>
+        <!-- Your chat window code here -->
+        <div class="chat-header">
+            Conversation with <?= htmlspecialchars($other_name) ?>
             <button type="button" class="info-button" aria-label="Chat info" onclick="window.location.href='chat_info.php?user=<?= $other_user_id ?>'">
                 <i class="fa fa-info-circle"></i>
-                
             </button>
-    </div>
+        </div>
         <div class="chat-window">
           <?php foreach ($messages as $m): ?>
             <div class="message <?= $m['sender_id'] == $user_id ? 'sent' : 'received' ?>">
@@ -127,7 +161,6 @@ if ($other_user_id) {
             </div>
           <?php endforeach; ?>
         </div>
-
         <form
           method="POST"
           class="chat-form"
@@ -139,13 +172,12 @@ if ($other_user_id) {
             required>
           <button type="submit">Send</button>
         </form>
-
       <?php else: ?>
         <p style="padding: 20px; color:#555;">
           Select a contact to start chatting!
         </p>
       <?php endif; ?>
-    </div>
+  </div>
 
   </div>
 
@@ -156,5 +188,6 @@ if ($other_user_id) {
   <script src="../../scripts/drawer.js"></script>
   <script src="../../scripts/fade-images.js"></script>
   <script src="../../scripts/filters.js"></script>
+  <script src="../../scripts/display_notifications.js"></script>
 </body>
 </html>

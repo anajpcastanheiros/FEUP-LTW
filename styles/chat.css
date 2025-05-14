@@ -199,4 +199,60 @@ html, body {
     line-height: 1;
   }
   
-  
+  /* Container for notifications */
+.notifications-container {
+    margin-top: 10px;  /* Space between top of the screen and notifications */
+    max-width: 600px;  /* Adjust max-width as needed */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Individual Notification Box */
+.notification {
+    background-color: #f4f4f4; /* Light gray background for notifications */
+    padding: 15px;
+    margin-bottom: 10px;  /* Space between notifications */
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);  /* Light shadow */
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    justify-content: space-between;  /* Flex to align content */
+    align-items: center;
+}
+
+/* If the notification is read, change the background color */
+.notification.read {
+    background-color: #e0e0e0;  /* Slightly darker gray for read notifications */
+}
+
+/* Title for notification (if you want a title or status) */
+.notification .title {
+    font-weight: bold;
+}
+
+/* "Mark as Read" Button */
+.notification .read-btn {
+    background-color: #007bff;  /* Green for "Mark as Read" */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.notification .read-btn:hover {
+    background-color: #065dbb;  /* Darker green on hover */
+}
+
+/* For chat messages styling */
+.chat-messages {
+    margin-top: 20px;  /* Space between notifications and chat */
+    padding: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.notification.read {
+    background-color: #d1ffd6;  /* Light green for read notifications */
+}

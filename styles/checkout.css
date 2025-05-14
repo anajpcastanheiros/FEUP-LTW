@@ -37,18 +37,6 @@ input[type="text"], input[type="number"], button {
     width: 100%;
 }
 
-button {
-    background-color: #4CAF50;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-button:hover {
-    background-color: #45a049;
-}
-
-
 .total-box {
     border-top: 2px solid #f4f4f4;
     padding-top: 10px;
@@ -62,7 +50,7 @@ button:hover {
 
 .total-box h4 {
     font-size: 22px;
-    color: #4CAF50;
+    color: #007bff;
 }
 
 
@@ -118,4 +106,40 @@ button:hover {
 
 #closeModalBtn:hover {
     background-color: #d32f2f; /* Darker red */
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border 0.2s;
+}
+
+form input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+
+
+
+button.button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-size: 1rem;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button.button:hover {
+    background-color: #0056b3;
 }
