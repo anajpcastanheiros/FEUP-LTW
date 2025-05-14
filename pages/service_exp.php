@@ -39,6 +39,10 @@ $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 <?php
 session_start();  // Start the session before any output
 
+$_SESSION['service_id'] = $service['id'];  
+$_SESSION['freelancer_id'] = $service['user_id']; 
+$_SESSION['client_id'] = $_SESSION['user_id'];
+
 // Check if user is not logged in
 if (!isset($_SESSION['user_id'])) {
     header('Location: authentication/login.php');

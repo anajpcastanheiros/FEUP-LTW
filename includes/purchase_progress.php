@@ -17,7 +17,7 @@
         <ul>
             <li class="<?= ($step >= 1) ? 'active' : '' ?>">1. Service</li>
             <li class="<?= ($step >= 2) ? 'active' : '' ?>">2. Confirm & Pay</li>
-            <li class="<?= ($step >= 3) ? 'active' : '' ?>">3. Requirements</li>
+            <li class="<?= ($step >= 3) ? 'active' : '' ?>">3. Order Complete</li>
         </ul>
     </div>
 </body>

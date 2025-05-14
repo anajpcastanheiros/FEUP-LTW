@@ -51,6 +51,8 @@ if (!$service) {
 $serviceFee = 5.00;  // This is a static fee, you can adjust it as needed
 $totalAmount = $service['price'] + $serviceFee; 
 
+$_SESSION['total_price'] = $totalAmount;
+
 
 // Assuming you have an "orders" table to track the order status
 try {
@@ -62,10 +64,13 @@ try {
 
 $_SESSION['payment_status'] = $paymentStatus;
 
+
+/*
 // Redirect user to requirements.php if payment is successful, or back to checkout.php if failed
 if ($paymentStatus === 'successful') {
-    header('Location: requirements.php');  // Redirect to the requirements form page
+    header('Location: requirements_form.php');  // Redirect to the requirements form page
 } 
+*/
 
 exit();
 
