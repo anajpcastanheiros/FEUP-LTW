@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':delivery_time_days' => $delivery_time,
                 ':skills' => $skills
             ]);
-            header("Location: " . $_SERVER['REQUEST_URI']);
+            header("Location: ../pages/homepage.php");
             exit();
         } catch (PDOException $e) {
             $error_message = "Error adding service: " . $e->getMessage();
@@ -156,7 +156,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <input type="text" name="title" placeholder="Title" required>
         <textarea name="description" placeholder="Description" required></textarea>
         <input type="number" name="price" placeholder="Price (€)" step="0.01" required>
-        <input type="number" name="delivery_time_days" placeholder="Delivery Time (Days)" required>
+        <input type="number" name="delivery_time_days" placeholder="Delivery Time (Days)" min="1" required>
         <input type="text" name="skills" placeholder="Skills (comma separated)" required>
         <select name="category_id" required>
             <option value="" disabled selected>Select Category</option>

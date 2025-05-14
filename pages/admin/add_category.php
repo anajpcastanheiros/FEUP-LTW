@@ -93,7 +93,7 @@ $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         <?php endif; ?>
         <br>
-        <a href="javascript:history.back()" class="btn-cancel">← Go Back</a>
+        <a href="../homepage.php" class="btn-cancel">← Go Back</a>
     </div>
 </body>
 </html>

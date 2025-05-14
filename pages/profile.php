@@ -6,7 +6,6 @@ session_start();
 include('db_connection.php');
 include('../includes/header2.php');
 
-
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
     // If not logged in, redirect to login page
@@ -28,24 +27,32 @@ $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 $isAdmin = ($user && $user['role'] === 'admin');
 
-
 // Check if user data is found
 if ($user['role'] === 'banned') {
     echo "<h2>This user has been banned.</h2>";
     exit();
 }
 
+// Fetch user services if viewing own profile
+$user_services = [];
+// Fetch services for the profile being viewed (own profile or another user's profile)
+$serviceQuery = "SELECT * FROM Services WHERE user_id = :profile_id";
+$serviceStmt = $conn->prepare($serviceQuery);
+$serviceStmt->bindParam(':profile_id', $profile_id);
+$serviceStmt->execute();
+$user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Handle profile picture path if the user has one
-$profile_picture = $user['profile_picture'];
-if (empty($profile_picture)) {
-    $profile_picture = 'default-profile.jpg';  // Default image if no profile picture
-} else {
-    // If it's a relative path (e.g., 'uploads/filename.jpg'), prepend the base directory
-    if (!filter_var($profile_picture, FILTER_VALIDATE_URL)) {
-        $profile_picture = '../images/' . $profile_picture;
-    }
+
+// Handle admin elevation if admin is viewing
+if ($isAdmin && isset($_POST['elevate_user'])) {
+    $elevate_user_id = $_POST['user_id_to_elevate'];
+    $elevateQuery = "UPDATE Users SET role = 'admin' WHERE id = :user_id";
+    $elevateStmt = $conn->prepare($elevateQuery);
+    $elevateStmt->execute([':user_id' => $elevate_user_id]);
+    header('Location: profile.php?id=' . $elevate_user_id);
+    exit();
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -55,6 +62,7 @@ if (empty($profile_picture)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Profile</title> 
     <link rel="stylesheet" href="../styles/profile.css"> <!-- Link to CSS file for styling -->
+    <link rel="stylesheet" href="../styles/services.css"> <!-- Link to CSS file for styling -->
 
 </head>
 <body>
@@ -62,7 +70,7 @@ if (empty($profile_picture)) {
     <div class="profile-container">
         <!-- Profile Picture -->
         <div class="profile-picture">
-            <img src="<?php echo $profile_picture; ?>" alt="Profile Picture">
+            <img src="<?php echo $user['profile_picture'] ?: 'default-profile.jpg'; ?>" alt="Profile Picture">
         </div>
 
         <!-- User Info (Name and Bio) -->
@@ -76,24 +84,63 @@ if (empty($profile_picture)) {
             <!-- Own Profile: Edit Profile and Logout -->
             <a href="edit_profile.php" class="edit-button">&#9998; Edit Profile</a>
             <form action="authentication/logout.php" method="post">
-            <button type="submit" class="logout-button">Logout</button>
+                <button type="submit" class="logout-button">Logout</button>
             </form>
-            <?php else: ?>
+        <?php else: ?>
 
-            <?php if (isset($user) && $user['id'] != $_SESSION['user_id']): ?>
-            <a href="chat/chat.php?user=<?= $user['id'] ?>" class="contact-button">Contact</a>
+            <?php if ($user['id'] != $_SESSION['user_id']): ?>
+                <a href="chat/chat.php?user=<?= $user['id'] ?>" class="contact-button">Contact</a>
             <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                <a href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
+                <form action="profile.php?id=<?= $user['id'] ?>" method="POST">
+                    <input type="hidden" name="user_id_to_elevate" value="<?= $user['id'] ?>">
+                    <button type="submit" name="elevate_user" class="contact-button">Elevate to Admin</button>
+                </form>
+                <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
                 <button class="report-button">Report</button>
-            <?php endif; ?>
+            <?php endif; ?> 
         <?php endif; ?>
 
-
-
     </div>
+    <div class="user-services">
+        <h3>Services</h3>
+        <?php if (count($user_services) > 0): ?>
+            <div class="services-grid">
+                <?php foreach ($user_services as $service): ?>
+                    <a href="service_exp.php?id=<?= $service['id'] ?>" class="service-link">
+                        <div class="service-card">
+                            <div class="service-card-header">
+                                <div class="service-title">
+                                    <span class="title-text"><?= htmlspecialchars($service['title']) ?></span>
+                                </div>
+                                <p class="rating">⭐ 5.0 (499)</p>
+                            </div>
+                            <div class="service-card-middle">
+                                <img src="../images/<?= htmlspecialchars($service['media_url']) ?>" alt="<?= htmlspecialchars($service['title']) ?>">
+                                <div class="description">
+                                    <p><?= htmlspecialchars($service['description']) ?></p>
+                                    <?php $skills_array = explode(",", $service['skills'] ?? ''); ?>
+                                    <ul class="skills-list">
+                                        <?php foreach ($skills_array as $skill): ?>
+                                            <li><?= htmlspecialchars(trim($skill)) ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="service-card-price">
+                                <p class="price">From €<?= htmlspecialchars($service['price']) ?></p>
+                            </div>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        <?php else: ?>
+            <p>No services uploaded yet.</p>
+        <?php endif; ?>
+    </div>
+
 
 </body>
 </html>
