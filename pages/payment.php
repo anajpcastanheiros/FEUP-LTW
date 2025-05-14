@@ -3,6 +3,11 @@
 
 session_start();
 
+$step = 3;
+
+include("../includes/header2.php");
+include '../includes/purchase_progress.php'; 
+
 include('db_connection.php');
 
 // Get the data from the payment form (this would normally be collected from the user)
@@ -17,57 +22,76 @@ if (empty($cardNumber) || empty($expDate) || empty($cvc) || empty($cardholderNam
     die("All fields are required.");
 }
 
-// Simulate a payment process (for example, randomly success/failure)
+$serviceId = $_SESSION['service_id'];  
+$clientId = $_SESSION['client_id']; 
+$freelancerId = $_SESSION['freelancer_id']; 
+
 $paymentStatus = 'successful';
+$orderStatus = 'Pending';
+//$orderId = $_SESSION['order_id']; 
+$totalAmount = $_SESSION['total_price']; 
+$paymentDate = date('Y-m-d H:i:s');
 
-$serviceId = $_POST['service_id'] ?? null;
+$deliveryTimeDays = $_SESSION['delivery_time_days']; 
+$endDate = date('Y-m-d H:i:s', strtotime("+$deliveryTimeDays days", strtotime($paymentDate)));
 
-// Check if service_id is set in POST
-if (isset($_POST['service_id'])) {
-    echo "Service ID is: " . $_POST['service_id'];  // Debugging: Check if service_id is passed correctly
-} else {
-    die("Service ID is missing.");
-}
+$message = "You have an order for '$serviceName' from client ID $clientId.";
+$type = "Order";
+$isRead = "False";
 
-
-var_dump($_POST);  // Debug: Check the POST data
-
-
-// If no service ID is provided, stop and show an error
-if (!$serviceId) {
-    die("Service ID is missing.");
-}
-
-$stmt = $db->prepare("SELECT * FROM Services WHERE id = :id");
-$stmt->execute([':id' => $serviceId]);
-$service = $stmt->fetch();
-
-// If no service found, stop the script
-if (!$service) {
-    die("Service not found.");
-}
-
-// Calculate the total amount (service price + service fee)
-$serviceFee = 5.00;  // This is a static fee, you can adjust it as needed
-$totalAmount = $service['price'] + $serviceFee; 
-
-$_SESSION['total_price'] = $totalAmount;
+$serviceTitle = $_SESSION['service_title']; 
+$servicePrice = $_SESSION['price']; 
 
 
-// Assuming you have an "orders" table to track the order status
+    // Insert the order into the orders table
 try {
-    $stmt = $db->prepare("INSERT INTO Payments (order_id, payment_status, amount, done_at) VALUES (?, ?, ?, ?)");
-    $stmt->execute([1, $paymentStatus, $totalAmount, date('Y-m-d H:i:s')]);    
+    $stmt = $db->prepare("INSERT INTO Notifications (user_id, type, message, is_read, created_at) 
+        VALUES (?, ?, ?, ?, ?)");
+    $stmt->execute([$freelancerId, $type, $message, $isRead, $paymentDate]);
+
 } catch (PDOException $e) {
-    die("Error inserting payment: " . $e->getMessage());
+    echo "Error: " . $e->getMessage();
+}
+try {
+    $stmt = $db->prepare("INSERT INTO Orders(service_id, client_id, freelancer_id, order_status, start_date, end_date, total_price) 
+                            VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->execute([$serviceId, $clientId, $freelancerId, $orderStatus, $paymentDate, $endDate, $totalAmount]);
+
+    // Fetch the last inserted order ID for reference
+    $orderId = $db->lastInsertId();
+
+    // Insert the payment record into the payments table
+    $stmt = $db->prepare("INSERT INTO Payments(order_id, payment_status, amount, done_at) 
+                            VALUES (?, ?, ?, ?)");
+    $stmt->execute([$orderId, $paymentStatus, $totalAmount, $paymentDate]);
+
+    ?>
+    <div class="payment-confirmation-container">
+        <div class="payment-confirmation">
+            <h2>Payment Successful!</h2>
+            <p>Your order has been successfully placed. Thank you for your purchase.</p>
+
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <p><strong>Service:</strong> <?= htmlspecialchars($serviceTitle) ?></p>
+                <p><strong>Service Price:</strong> €<?= number_format($servicePrice, 2) ?></p>
+                <p><strong>Service Fee:</strong> €5.00</p>
+                <p><strong>Total Price:</strong> €<?= number_format($totalAmount, 2) ?></p>
+                <p><strong>Delivery Time:</strong> <?= $deliveryTimeDays ?> days</p>
+            </div>
+        </div>
+    </div>
+
+    <?php
+
+} catch (PDOException $e) {
+    echo "Error2: " . $e->getMessage();
 }
 
-$_SESSION['payment_status'] = $paymentStatus;
-
-
-    
+include("../includes/footer.php"); 
 
 exit();
 
 
 ?>
+

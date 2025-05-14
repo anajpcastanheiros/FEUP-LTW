@@ -4,6 +4,8 @@ session_start(); // Start the session to access payment status
 
 include('db_connection.php');
 
+include("../includes/header2.php");
+
 $serviceId = $_GET['id'] ?? null;
 $package = $_GET['package'] ?? 'basic';
 
@@ -15,6 +17,11 @@ $service = $stmt->fetch();
 // Order total
 $serviceFee = 5.00;
 $total = $service['price'] + $serviceFee;
+$_SESSION['total_price'] = $total;
+
+$_SESSION['service_title'] = $service['title'];
+
+$_SESSION['price'] = $service['price'];
 
 // Define the step (this page corresponds to step 2)
 $step = 2;
@@ -29,7 +36,7 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
 
 ?>
 
-<h1>Confirm & Pay</h1>
+
 <!-- Rest of the checkout page content -->
 
 <div class="container">
@@ -80,30 +87,5 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
 
 
 
-<!--
-    <div id="paymentFailureModal" class="modal">
-        <div class="modal-content">
-            <h2>Payment Failed!</h2>
-            <p>There was an issue processing your payment. Please try again later.</p>
-            <button id="closeModalBtn">Close</button>
-        </div>
-    </div>
 
-    <script>
-        // Function to show the modal
-        function showPaymentFailureModal() {
-            document.getElementById('paymentFailureModal').style.display = 'block';
-        }
-
-        // Function to close the modal
-        document.getElementById('closeModalBtn').onclick = function() {
-            document.getElementById('paymentFailureModal').style.display = 'none';
-        }
-
-        // Show the modal if the payment status is "failed"
-        
-            showPaymentFailureModal();  // Show the modal if payment failed
-        
-    </script>
--->
 

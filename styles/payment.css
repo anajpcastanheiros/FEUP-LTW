@@ -1,0 +1,59 @@
+/* The flex container for the payment confirmation */
+.payment-confirmation-container {
+    display: flex;
+    justify-content: center; /* Aligns the content horizontally */
+    align-items: center; /* Aligns the content vertically */
+    width: 100%;
+    min-height: 60vh;
+    flex-direction: column; /* Stacks the elements */
+    padding: 20px;
+}
+
+
+/* Payment Confirmation Box */
+.payment-confirmation {
+    width: 100%;
+    max-width: 600px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+}
+
+.payment-confirmation h2 {
+    color: #007BFF;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.payment-confirmation p {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Order Summary Box */
+.order-summary {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.order-summary h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.order-summary p {
+    font-size: 16px;
+    color: #333;
+    margin: 5px 0;
+}
+
+.order-summary strong {
+    font-weight: bold;
+}

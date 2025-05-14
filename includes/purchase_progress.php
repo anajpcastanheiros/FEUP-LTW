@@ -8,7 +8,7 @@
     <title>Confirm & Pay – Freelancehub</title>
     <link rel="stylesheet" href="../styles/checkout.css">
     <link rel="stylesheet" href="../styles/purchase_progress.css">
-    <link rel="stylesheet" href="../styles/requirements.css">
+    <link rel="stylesheet" href="../styles/payment.css">
     <link rel="stylesheet" href="../styles/footer.css">
     
 </head>
