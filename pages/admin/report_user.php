@@ -19,8 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($user['id'] == $reported_user_id) $reported_name = $user['name'];
     }
 
-    $message = "$reporter_name (user: $user_id) reported $reported_name (user: $reported_user_id).";
+    $reporter_link = "<a href='/pages/profile.php?id=$user_id'>" . htmlspecialchars($reporter_name) . " (user: $user_id)</a>";
+    $reported_link = "<a href='/pages/profile.php?id=$reported_user_id'>" . htmlspecialchars($reported_name) . " (user: $reported_user_id)</a>";
 
+    $message = "$reporter_link reported $reported_link.";
+    
     // Fetch all admin users to notify them
     $query = "SELECT id FROM Users WHERE role = 'admin'";
     $stmt = $conn->prepare($query);

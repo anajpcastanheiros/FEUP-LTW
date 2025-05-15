@@ -183,21 +183,29 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
             <a href="chat/messages.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
             <?php endif; ?>
 
-            <!-- Buttons: Delete or Report based on the service ownership -->
-            <?php if ($user_id == $service['user_id']): ?>
+            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                <!-- Admin Ban Service Button -->
+                <form action="admin/ban_service.php" method="POST" onsubmit="return confirm('Are you sure you want to ban this service?');">
+                    <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
+                    <button type="submit" class="report-button">Ban Service</button>
+                </form>
+
+            <?php elseif ($user_id == $service['user_id']): ?>
                 <!-- Delete Button for Service Owner -->
                 <form action="../includes/delete_service.php" method="POST" onsubmit="return confirmDelete();">
-                  <input type="hidden" name="delete_service" value="1">
-                  <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                  <button type="submit" class="report-button">Delete Service</button>
-              </form>
+                    <input type="hidden" name="delete_service" value="1">
+                    <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
+                    <button type="submit" class="report-button">Delete Service</button>
+                </form>
+
             <?php else: ?>
                 <!-- Report Button for Non-Owner -->
-                <form action="report_service.php" method="POST" onsubmit="return confirmReport();">
+                <form action="admin/report_service.php" method="POST" onsubmit="return confirmReport();">
                     <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                     <button type="submit" class="report-button">Report Service</button>
                 </form>
             <?php endif; ?>
+
 
             <script>
                 // Confirmation for Delete action

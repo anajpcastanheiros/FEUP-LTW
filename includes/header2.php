@@ -51,7 +51,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
                             <li><a href="/pages/chat/messages.php">Inbox</a></li>
                             <li><a href="/pages/services.php">Services</a></li>
                             <li><a href="/pages/my_services.php">My Services</a></li>
-                            <li><a href="/pages/ongoing_orders.php">My Orders</a></li>
+                            <li><a href="/pages/my_orders.php">My Orders</a></li>
                             <li>
                                 <button class="dropdown-btn" onclick="toggleDropdown()">Categories</button>
                                 <ul class="dropdown-list">

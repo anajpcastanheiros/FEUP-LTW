@@ -24,7 +24,13 @@ if (empty($cardNumber) || empty($expDate) || empty($cvc) || empty($cardholderNam
 
 $serviceId = $_SESSION['service_id'];  
 $clientId = $_SESSION['client_id']; 
-$freelancerId = $_SESSION['freelancer_id']; 
+$freelancerId = $_SESSION['freelancer_id'];
+
+
+$stmt = $db->prepare("SELECT name FROM Users WHERE id = ?");
+$stmt->execute([$clientId]);
+$client = $stmt->fetch(PDO::FETCH_ASSOC);
+$clientName = $client ? $client['name'] : 'Unknown';
 
 $paymentStatus = 'successful';
 $orderStatus = 'Pending';
@@ -35,12 +41,17 @@ $paymentDate = date('Y-m-d H:i:s');
 $deliveryTimeDays = $_SESSION['delivery_time_days']; 
 $endDate = date('Y-m-d H:i:s', strtotime("+$deliveryTimeDays days", strtotime($paymentDate)));
 
-$message = "You have an order for '$serviceName' from client ID $clientId.";
-$type = "Order";
-$isRead = "False";
-
 $serviceTitle = $_SESSION['service_title']; 
-$servicePrice = $_SESSION['price']; 
+$servicePrice = $_SESSION['price'];
+
+
+$serviceLink = "<a href='/pages/service_exp.php?id=$serviceId'>" . htmlspecialchars($serviceTitle) . "</a>";
+$clientLink = "<a href='/pages/profile.php?id=$clientId'>" . htmlspecialchars($clientName) . "</a>";
+
+
+$message = "You have an order for '$serviceLink' from $clientLink (user: $clientId).";
+$type = "Order";
+$isRead = 0;
 
 
     // Insert the order into the orders table

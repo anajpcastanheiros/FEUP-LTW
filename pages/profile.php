@@ -21,11 +21,10 @@ $profile_id = isset($_GET['id']) ? $_GET['id'] : $user_id; // Default to logged-
 
 // Fetch the user data (either own profile or the one being viewed)
 $query = "SELECT * FROM Users WHERE id = :user_id";
-$stmt = $db->prepare($query);
+$stmt = $conn->prepare($query);
 $stmt->bindParam(':user_id', $profile_id);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
-$isAdmin = ($user && $user['role'] === 'admin');
 
 // Check if user data is found
 if ($user['role'] === 'banned') {
@@ -42,16 +41,6 @@ $serviceStmt->bindParam(':profile_id', $profile_id);
 $serviceStmt->execute();
 $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
 
-
-// Handle admin elevation if admin is viewing
-if ($isAdmin && isset($_POST['elevate_user'])) {
-    $elevate_user_id = $_POST['user_id_to_elevate'];
-    $elevateQuery = "UPDATE Users SET role = 'admin' WHERE id = :user_id";
-    $elevateStmt = $conn->prepare($elevateQuery);
-    $elevateStmt->execute([':user_id' => $elevate_user_id]);
-    header('Location: profile.php?id=' . $elevate_user_id);
-    exit();
-}
 
 ?>
 
@@ -93,10 +82,12 @@ if ($isAdmin && isset($_POST['elevate_user'])) {
             <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                <form action="profile.php?id=<?= $user['id'] ?>" method="POST">
-                    <input type="hidden" name="user_id_to_elevate" value="<?= $user['id'] ?>">
-                    <button type="submit" name="elevate_user" class="contact-button">Elevate to Admin</button>
-                </form>
+                <?php if ($user['role'] !== 'admin'): ?>
+                    <form action="admin/elevate_user.php" method="POST">
+                        <input type="hidden" name="user_id_to_elevate" value="<?= $user['id'] ?>">
+                        <button type="submit" name="elevate_user" class="contact-button">Elevate to Admin</button>
+                    </form>
+                <?php endif; ?>
                 <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
                 <!-- Report Button for Non-Admins -->
