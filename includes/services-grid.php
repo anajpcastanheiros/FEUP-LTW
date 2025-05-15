@@ -8,27 +8,21 @@
               <?php
               switch (strtolower($service['category_id'])) {
                 case 1:
-                  // Plumbing
-                  echo '<i class="fas fa-wrench"></i>';  // Icon for plumbing
+                  echo '<i class="fas fa-wrench"></i>';
                   break;
               case 2:
-                  // Electrical
-                  echo '<i class="fas fa-bolt"></i>';  // Icon for electrical
+                  echo '<i class="fas fa-bolt"></i>';
                   break;
               case 3:
-                  // Painting
-                  echo '<i class="fas fa-paint-roller"></i>';  // Icon for painting
+                  echo '<i class="fas fa-paint-roller"></i>';
                   break;
               case 4:
-                  // Carpentry
-                  echo '<i class="fas fa-hammer"></i>';  // Icon for carpentry
+                  echo '<i class="fas fa-hammer"></i>';
                   break;
               case 5:
-                  // Landscaping
-                  echo '<i class="fas fa-leaf"></i>';  // Icon for landscaping
-                  break;
+                  echo '<i class="fas fa-leaf"></i>';
               default:
-                  echo '<i class="fas fa-cogs"></i>';  // Default icon
+                  echo '<i class="fas fa-cogs"></i>';
           
               }
               ?>

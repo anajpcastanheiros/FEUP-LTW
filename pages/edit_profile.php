@@ -38,7 +38,6 @@ if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] == 
     }
 }
 
-// Only proceed with update if no error
 if (empty($error_message)) {
     $updatePassword = false;
 
@@ -51,7 +50,6 @@ if (empty($error_message)) {
         }
     }
 
-    // Proceed with DB update if still no error
     if (empty($error_message)) {
         $updateQuery = "UPDATE Users SET username = :username, email = :email, name = :name, bio = :bio, profile_picture = :profile_picture";
         if ($updatePassword) {
@@ -88,14 +86,13 @@ if (empty($error_message)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile</title>
-    <link rel="stylesheet" href="../styles/profile.css"> <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="../styles/profile.css">
 </head>
 <body>
 
     <div class="edit-profile-container">
         <h2>Edit Profile</h2>
         
-        <!-- Edit profile form -->
         <form action="edit_profile.php" method="POST" enctype="multipart/form-data">
         <label for="username">Username</label>
         <input type="text" name="username" value="<?php echo $user['username']; ?>" required>

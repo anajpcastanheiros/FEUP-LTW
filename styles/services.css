@@ -48,7 +48,7 @@
 }
 
 .rating {
-  margin: 0.25rem 0 0 1.75rem; /* aligns under title with left indent */
+  margin: 0.25rem 0 0 1.75rem;
   font-size: 0.9rem;
   font-weight: bold;
 }
@@ -82,12 +82,12 @@
 
 .skills-list {
   list-style-type: disc;
-  padding-left: 20px; /* Adds space for bullets */
+  padding-left: 20px;
   color: #333;
 }
 
 .skills-list li {
-  margin-bottom: 0.5rem; /* Adds space between each skill */
+  margin-bottom: 0.5rem;
 }
 
 .service-card-header h3 {

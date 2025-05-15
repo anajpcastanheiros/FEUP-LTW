@@ -1,25 +1,22 @@
-/* === Reset and Base Styles === */
 body {
     font-family: 'Montserrat', sans-serif;
     background-color: #EEEEEE;
 }
 
 html, body {
-    height: 100%;  /* Ensures the body takes up the full height */
-    margin: 0;     /* Removes default margin */
+    height: 100%;
+    margin: 0;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
   }
 
-/* Ensure that .main-content fills the remaining height */
 .main-content {
-    flex: 1; /* Ensures it takes the available space */
-    padding-bottom: 0; /* Optional: space before the footer */
+    flex: 1;
+    padding-bottom: 0;
   }
   
 
-/* === Navigation Bar === */
 nav {
     display: flex;
     justify-content: space-between;
@@ -60,7 +57,6 @@ nav {
     margin-left: 1em;
 }
 
-/* === Navigation Links and Buttons === */
 .nav-link,
 .nav-button {
     color: black;
@@ -93,7 +89,6 @@ nav {
     outline-offset: 2px;
 }
 
-/* === Profile Image === */
 .profile-img img {
     width: 30px;
     height: 30px;
@@ -106,7 +101,6 @@ nav {
     transition: transform 0.3s ease;
 }
 
-/* === Drawer Menu === */
 .open-btn {
     font-size: 32px;
     width: 50px;
@@ -118,11 +112,10 @@ nav {
     border-radius: 50%;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 
-    /* zero out top/bottom margin, keep right spacing */
     margin: 0 20px 0 0;
 
     display: flex;
-    align-self: center;          /* make sure it centers along the cross-axis */
+    align-self: center;
     justify-content: center;
     transition: background-color 0.3s, visibility 0.3s, z-index 0s 0.3s;
 }
@@ -186,7 +179,6 @@ body.drawer-open {
     overflow: hidden;
 }
 
-/* === Dropdown Menu === */
 .dropdown-btn {
     font-weight: bold;
     background-color: transparent;
@@ -223,7 +215,7 @@ body.drawer-open {
 
 nav {
     display: flex;
-    justify-content: space-between; /* Space out logo and profile icon */
+    justify-content: space-between;
     align-items: center;
     padding: 1em 2em;
     background-color: white;
@@ -241,13 +233,13 @@ nav {
 .nav-center {
     display: flex;
     justify-content: center;
-    flex: 1; /* Takes up remaining space */
+    flex: 1;
 }
 
 .nav-center .logo {
-    text-decoration: none; /* Remove the underline */
-    color: inherit;        /* Inherit the color from the parent or set your own */
-    cursor: pointer;       /* Makes it behave like a clickable link */
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
     font-size: 2em;
     font-weight: bold;
 }
@@ -282,7 +274,6 @@ nav {
     background-color: #265a8b;
 }
 
-/* Styling for profile image */
 .nav-right {
     display: flex;
     align-items: center;
@@ -290,21 +281,18 @@ nav {
 
 }
 
-/* Profile image styles */
 .profile-img img {
-    width: 30px;  /* Set the size of the profile image */
+    width: 30px;
     height: 30px;
-    border-radius: 50%;  /* Make the image circular */
-    object-fit: cover;   /* Ensure the image fills the circle */
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-/* Optional hover effect */
 .profile-img:hover img {
-    transform: scale(1.1);  /* Slightly enlarge on hover */
+    transform: scale(1.1);
     transition: transform 0.3s ease;
 }
 
-/* Link styles */
 .nav-link {
     color: black;
     text-decoration: none;
@@ -345,7 +333,6 @@ nav {
     outline-offset: 2px;
 }
 
-/* Style for search results */
 .search-results {
     margin-top: 30px;
 }
@@ -382,27 +369,26 @@ nav {
     color: #777;
 }
 
-/* Drawer Button Styles */
 .open-btn {
     font-size: 32px;
     width: 50px;
     height: 50px;
     cursor: pointer;
-    background-color: #007BFF; /* Blue background */
+    background-color: #007BFF;
     color: white;
     border: none;
-    border-radius: 50%; /* Round button */
+    border-radius: 50%;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
     transition: background-color 0.3s;
-    margin-right: 20px; /* Add extra space between button and logo */
-    transition: visibility 0.3s, z-index 0s 0.3s; /* Smooth visibility change */
+    margin-right: 20px;
+    transition: visibility 0.3s, z-index 0s 0.3s;
     display: flex;
     justify-content: center;
 }
 
 
 .open-btn:hover {
-    background-color: #0056b3; /* Darker blue on hover */
+    background-color: #0056b3;
 }
 
 .drawer {
@@ -421,7 +407,7 @@ nav {
 }
 
 .drawer.open {
-    width: 250px; /* Width of the drawer when open */
+    width: 250px;
     z-index: 1001;
 
 }
@@ -472,13 +458,11 @@ body.drawer-open {
     align-items: center;
 }
 
-/* Style for the notifications icon */
 .notifications-icon {
     position: relative;
-    margin-right: 20px; /* Space between notification icon and profile icon */
+    margin-right: 20px;
 }
 
-/* Style for the notification red dot */
 .notification-dot {
     position: absolute;
     top: 0;
@@ -487,10 +471,9 @@ body.drawer-open {
     height: 8px;
     background-color: red;
     border-radius: 50%;
-    display: none; /* Hidden by default, show only when needed */
+    display: none;
 }
 
-/* Show red dot when there are unread notifications (set this dynamically based on unread status) */
 .notifications-icon.has-unread .notification-dot {
     display: block;
 }

@@ -1,6 +1,6 @@
 <?php
 
-session_start(); // Start the session to access payment status
+session_start();
 
 include('db_connection.php');
 
@@ -9,12 +9,10 @@ include("../includes/header2.php");
 $serviceId = $_GET['id'] ?? null;
 $package = $_GET['package'] ?? 'basic';
 
-// Fetch service details
 $stmt = $conn->prepare("SELECT * FROM Services WHERE id = :id");
 $stmt->execute([':id' => $serviceId]);
 $service = $stmt->fetch();
 
-// Order total
 $serviceFee = 5.00;
 $total = $service['price'] + $serviceFee;
 $_SESSION['total_price'] = $total;
@@ -23,24 +21,21 @@ $_SESSION['service_title'] = $service['title'];
 
 $_SESSION['price'] = $service['price'];
 
-// Define the step (this page corresponds to step 2)
 $step = 2;
 
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 
-include ('../includes/purchase_progress.php'); // This now includes the DOCTYPE
+include ('../includes/purchase_progress.php');
 
 $paymentStatus = $_SESSION['payment_status'] ?? null;
 
 ?>
 
 
-<!-- Rest of the checkout page content -->
 
 <div class="container">
-        <!-- Left Section: Payment Form -->
         <div class="left">
             <h2>Payment Information</h2>
             <form action="payment.php" method="post">
@@ -66,7 +61,6 @@ $paymentStatus = $_SESSION['payment_status'] ?? null;
             </form>
         </div>
 
-        <!-- Right Section: Order Summary -->
         <div class="right">
             <h3><?= htmlspecialchars($service['title']) ?></h3>
             <p><strong><?= ucfirst($package) ?> Package</strong></p>

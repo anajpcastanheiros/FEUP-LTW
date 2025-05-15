@@ -5,11 +5,10 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-include('../includes/header2.php'); // or your appropriate header
+include('../includes/header2.php');
 $db = new PDO('sqlite:../database/data.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-// Fetch services by the logged-in user
 $user_id = $_SESSION['user_id'];
 $stmt = $db->prepare("SELECT * FROM Services WHERE user_id = :user_id");
 $stmt->execute(['user_id' => $user_id]);
@@ -34,7 +33,6 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
     <title>My Services</title>
     <link rel="stylesheet" href="../styles/services.css">
     <style>
-                /* Styling for the tabs */
         .tabs {
             display: flex;
             justify-content: center;
@@ -51,7 +49,7 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
             margin: 5px;
             padding: 10px 20px;
             border-radius: 10px;
-            background: #f5f5f5; /* Default to inactive color */
+            background: #f5f5f5;
             color: #333;
             font-size: 16px;
             font-weight: 600;
@@ -63,15 +61,13 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
-        /* Active tab styling */
         .tab-button.active {
             background-color: #0056b3;
             color: white;
-            border: none; /* Remove border for active state */
+            border: none;
         }
 
 
-        /* Hover effect for tab buttons */
         .tab-button:hover {
             transform: translateY(-5px);
             background-color: #0056b3;
@@ -79,7 +75,6 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
             border-color: #007bff;
         }
 
-        /* Hide the sections by default, and only show the active section */
         .tab-content {
             display: none;
         }
@@ -104,20 +99,16 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
     </style>
 
     <script>
-        // Function to show the selected tab and hide others
         function showTab(tab) {
-            // Hide all tabs
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tabContent => tabContent.classList.remove('active'));
 
-            // Remove active class from all tab buttons
             const buttons = document.querySelectorAll('.tab-button');
             buttons.forEach(button => {
                 button.classList.remove('active');
                 button.classList.add('inactive');
             });
 
-            // Show the selected tab and add active class to the button
             document.getElementById(tab).classList.add('active');
             const activeButton = document.querySelector(`[onclick="showTab('${tab}')"]`);
             activeButton.classList.add('active');
@@ -129,13 +120,11 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
     <section class="services">
         <h1>My Services</h1>
 
-        <!-- Tabs to switch between 'My Services' and 'Ongoing Orders' -->
         <div class="tabs">
             <button class="tab-button active" onclick="showTab('services')">My Services</button>
             <button class="tab-button" onclick="showTab('orders')">Ongoing Orders</button>
         </div>
 
-        <!-- Uploaded Services Section -->
         <div class="tab-content active" id="services">
             <h2>Uploaded Services</h2>
             <div class="services-grid">

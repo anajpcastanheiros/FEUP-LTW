@@ -2,7 +2,6 @@
 session_start();
 include('../db_connection.php');
 
-// Access control: only allow admins
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     echo "<h2>Access Denied</h2>";
     echo "<p>Sorry, you don't have the privileges to add categories.</p>";
@@ -12,7 +11,6 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 $success_message = '';
 $error_message = '';
 
-// Handle delete request
 if (isset($_GET['delete'])) {
     $category_id = intval($_GET['delete']);
     try {
@@ -25,7 +23,6 @@ if (isset($_GET['delete'])) {
     }
 }
 
-// Handle category submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $category_name = trim($_POST['category_name']);
 
@@ -47,7 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Fetch all categories
 $categories_stmt = $conn->query("SELECT id, name FROM Categories");
 $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>

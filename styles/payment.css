@@ -1,16 +1,14 @@
-/* The flex container for the payment confirmation */
 .payment-confirmation-container {
     display: flex;
-    justify-content: center; /* Aligns the content horizontally */
-    align-items: center; /* Aligns the content vertically */
+    justify-content: center;
+    align-items: center;
     width: 100%;
     min-height: 60vh;
-    flex-direction: column; /* Stacks the elements */
+    flex-direction: column;
     padding: 20px;
 }
 
 
-/* Payment Confirmation Box */
 .payment-confirmation {
     width: 100%;
     max-width: 600px;
@@ -32,7 +30,6 @@
     color: #333;
 }
 
-/* Order Summary Box */
 .order-summary {
     background-color: #fff;
     border: 1px solid #ddd;

@@ -1,11 +1,9 @@
-/* Reset basic styles */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Body styling */
 body {
     font-family: 'Montserrat', sans-serif;
     background-color: #f7f7f7;
@@ -14,33 +12,30 @@ body {
     flex-direction: column;
 }
 
-/* Container for profile content */
 .profile-container {
     display: flex;
-    flex-direction: row; /* Place profile image and text side by side */
-    justify-content: flex-start; /* Align to the left */
+    flex-direction: row;
+    justify-content: flex-start;
     align-items: center;
-    background-color: white; /* White background for the profile box */
+    background-color: white;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     width: 80%;
-    margin: 0 auto; /* Center the profile */
-    gap: 30px; /* Space between the image and the text */
+    margin: 0 auto;
+    gap: 30px;
 }
 
-/* Profile image on the left */
 .profile-picture img {
-    width: 150px; /* Size of the profile picture */
+    width: 150px;
     height: 150px;
-    border-radius: 50%; /* Circular shape */
-    object-fit: cover; /* Ensures the image fits within the circle */
-    border: 2px solid #ddd; /* Add a subtle border around the profile picture */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
 }
 
-/* Profile information (Name and Bio) */
 .profile-info {
-    flex: 1; /* Take up remaining space */
+    flex: 1;
 }
 
 .profile-info h2 {
@@ -55,7 +50,6 @@ body {
     line-height: 1.5;
 }
 
-/* Edit profile button style */
 .edit-button, .contact-button {
     margin-top: 20px;
     padding: 10px 20px;
@@ -80,7 +74,6 @@ body {
 }
 
 
-/* Container for the edit profile form */
 .edit-profile-container {
     background-color: white;
     padding: 30px;
@@ -90,14 +83,12 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Form label styling */
 .edit-profile-container label {
     font-size: 1.2em;
     margin-bottom: 10px;
     display: block;
 }
 
-/* Form input and textarea styling */
 .edit-profile-container input[type="text"],
 .edit-profile-container input[type="file"],
 .edit-profile-container input[type="email"],
@@ -111,15 +102,13 @@ body {
     font-size: 1em;
 }
 
-/* Textarea specific styling */
 .edit-profile-container textarea {
     resize: vertical;
     height: 100px;
 }
 
-/* Submit button styling */
 .edit-profile-container input[type="submit"] {
-    background-color: #2e77bb; /* Green */
+    background-color: #2e77bb;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -129,12 +118,10 @@ body {
     transition: background-color 0.3s ease;
 }
 
-/* Submit button hover effect */
 .edit-profile-container input[type="submit"]:hover {
     background-color: #265a8b;
 }
 
-/* Optional: Input focus effect */
 .edit-profile-container input:focus,
 .edit-profile-container textarea:focus {
     border-color: #2e77bb;
@@ -142,7 +129,6 @@ body {
 }
 
 
-/* Example CSS for the logout button */
 .logout-button, .report-button {
     background-color: #ff4d4d;
     color: white;

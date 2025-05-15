@@ -24,7 +24,6 @@ $query = "
     AND s.price BETWEEN :min_price AND :max_price
 ";
 
-//var_dump($_GET);
 
 $params = [
     ':min_price' => $min_price,

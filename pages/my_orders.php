@@ -5,11 +5,10 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-include('../includes/header2.php'); // Include your appropriate header
+include('../includes/header2.php');
 $db = new PDO('sqlite:../database/data.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-// Fetch bought services by the logged-in user
 $user_id = $_SESSION['user_id'];
 $stmt_orders = $db->prepare("
     SELECT s.* FROM Services s
@@ -28,7 +27,6 @@ $stmt_pending = $db->prepare("
 $stmt_pending->execute(['user_id' => $user_id]);
 $current_orders = $stmt_pending->fetchAll(PDO::FETCH_ASSOC);
 
-// Fetch completed orders
 $stmt_completed = $db->prepare("
     SELECT s.*, o.order_status
     FROM Services s
@@ -48,7 +46,6 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
     <title>My Bought Orders</title>
     <link rel="stylesheet" href="../styles/services.css">
     <style>
-                /* Styling for the tabs */
         .tabs {
             display: flex;
             justify-content: center;
@@ -65,7 +62,7 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
             margin: 5px;
             padding: 10px 20px;
             border-radius: 10px;
-            background: #f5f5f5; /* Default to inactive color */
+            background: #f5f5f5;
             color: #333;
             font-size: 16px;
             font-weight: 600;
@@ -77,15 +74,13 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
-        /* Active tab styling */
         .tab-button.active {
             background-color: #0056b3;
             color: white;
-            border: none; /* Remove border for active state */
+            border: none;
         }
 
 
-        /* Hover effect for tab buttons */
         .tab-button:hover {
             transform: translateY(-5px);
             background-color: #0056b3;
@@ -93,7 +88,6 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
             border-color: #007bff;
         }
 
-        /* Hide the sections by default, and only show the active section */
         .tab-content {
             display: none;
         }
@@ -126,7 +120,6 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
                 <button class="tab-button" onclick="showTab('completed-orders')">Completed Orders</button>
             </div>
 
-            <!-- Current Orders Tab -->
             <div class="tab-content active" id="current-orders">
                 <h2>Current Orders</h2>
                 <div class="services-grid">
@@ -163,7 +156,6 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
                 </div>
             </div>
 
-            <!-- Completed Orders Tab -->
             <div class="tab-content" id="completed-orders">
                 <h2>Completed Orders</h2>
                 <div class="services-grid">
@@ -203,18 +195,15 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
 
     <script>
         function showTab(tab) {
-            // Hide all tabs
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tabContent => tabContent.classList.remove('active'));
 
-            // Remove active class from all tab buttons
             const buttons = document.querySelectorAll('.tab-button');
             buttons.forEach(button => {
                 button.classList.remove('active');
                 button.classList.add('inactive');
             });
 
-            // Show the selected tab and add active class to the button
             document.getElementById(tab).classList.add('active');
             const activeButton = document.querySelector(`[onclick="showTab('${tab}')"]`);
             activeButton.classList.add('active');

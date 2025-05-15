@@ -21,7 +21,6 @@
 </head>
 
 <body>
-    <!--nav is for a section with navigation links-->
     <nav>
         <div class="nav-left">
             <div class="logo">Freelancehub</div>

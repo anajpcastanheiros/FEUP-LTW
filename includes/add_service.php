@@ -78,7 +78,6 @@
 </style>
 <button class="add-service-btn" onclick="toggleForm()">+</button>
 
-<!-- Form Widget -->
 <div class="add-service-form" id="serviceForm">
     <div class="close-btn" onclick="toggleForm()">✕</div>
     <h3>Add New Service</h3>

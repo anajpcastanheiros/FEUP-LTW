@@ -1,14 +1,11 @@
 <?php
-// Use an absolute path for SQLite DB
 $dbPath = realpath(__DIR__ . '/../database/data.db');
 $db = new PDO("sqlite:$dbPath");
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-// Fetch categories for dropdown
 $stmt = $db->query("SELECT * FROM Categories");
 $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Restrict banned users
 if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
     echo "<h2>Access Denied</h2><p>Your account has been banned.</p>";
     exit();
@@ -32,17 +29,15 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&display=swap');
     </style>
 
-    <!-- Drawer Script -->
     <script src="/scripts/drawer.js"></script>
 </head>
 
 <body>
-    <!-- Main Navigation -->
     <nav>
         <div class="nav-left">
 
 
-            <button class="open-btn" onclick="toggleDrawer()"> ☰ </button> <!-- Move button here -->
+            <button class="open-btn" onclick="toggleDrawer()"> ☰ </button>
                 <div id="drawer" class="drawer">
                     <button class="close-btn" onclick="toggleDrawer()">&times;</button>
                     <nav>
@@ -80,7 +75,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
         <div class="nav-right">
              <a href="/pages/chat/messages.php?user=notifications" class = "notifications-icon">
                 <i class="fa-regular fa-bell fa-xl"></i>
-                <span class="notification-dot"></span> <!-- Red dot for unread notifications -->
+                <span class="notification-dot"></span>
             </a>
 
             <a href="/pages/profile.php" class="profile-img">

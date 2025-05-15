@@ -1,38 +1,28 @@
 <?php
-// Start the session to store user data
 session_start();
 
-// Include the database connection file
 include('../db_connection.php');
 
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Get user input from the form
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Prepare SQL query to fetch the user based on the provided username
     $query = "SELECT * FROM Users WHERE username = :username";
     $stmt = $conn->prepare($query);
     $stmt->bindParam(':username', $username);
     $stmt->execute();
 
-    // Fetch the result
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Check if the user exists and the password is correct
     if ($user && password_verify($password, $user['password'])) {
-        // Correct password, store user info in the session
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
 
-        // Redirect to the dashboard or home page
-        header('Location: ../homepage.php'); // Or your home page
+        header('Location: ../homepage.php');
         exit();
     } else {
-        // Invalid username or password
         $error_message = "Invalid username or password.";
     }
 }

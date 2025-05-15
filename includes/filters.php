@@ -1,5 +1,4 @@
 <?php
-// Detect current page
 $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 

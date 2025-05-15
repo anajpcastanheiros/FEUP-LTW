@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Redirect to login if not authenticated
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../authentication/login.php");
     exit();
@@ -11,7 +10,6 @@ include('../db_connection.php');
 
 $user_id = $_SESSION['user_id'];
 
-// 1) Fetch your contacts for the left‐hand inbox
 $stmt = $conn->prepare("
     SELECT DISTINCT u.id, u.name, u.profile_picture
     FROM Users u
@@ -23,13 +21,11 @@ $stmt = $conn->prepare("
 $stmt->execute(['uid' => $user_id]);
 $contacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// 2) Determine if we're viewing a particular chat
 $other_user_id = isset($_GET['user']) ? intval($_GET['user']) : null;
 $other_name   = '';
 $messages     = [];
 
 if ($other_user_id) {
-    // 2a) Handle new message submissions
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['content'])) {
         $content = trim($_POST['content']);
         $insert = $conn->prepare("
@@ -41,18 +37,15 @@ if ($other_user_id) {
             'r' => $other_user_id,
             'c' => $content
         ]);
-        // reload to show the new message
         header("Location: messages.php?user={$other_user_id}");
         exit();
     }
 
-    // 2b) Pull the other user's name (for the chat header)
     $nq = $conn->prepare("SELECT name FROM Users WHERE id = :oid");
     $nq->execute(['oid' => $other_user_id]);
     $row = $nq->fetch(PDO::FETCH_ASSOC);
     $other_name = $row ? $row['name'] : 'Unknown';
 
-    // 2c) Fetch the back–and–forth messages
     $mq = $conn->prepare("
         SELECT * FROM Messages
         WHERE (sender_id = :me AND receiver_id = :other)
@@ -78,25 +71,21 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
   <title>Messages</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- your CSS -->
   <link rel="stylesheet" href="../../styles/chat.css">
   <link rel="stylesheet" href="../../styles/header.css">
   <link rel="stylesheet" href="../../styles/footer.css">
 
-  <!-- fonts & icons -->
   <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-  <!-- site header/nav -->
   <?php include('../../includes/header2.php'); ?>
 
   <hr class="messages-separator">
   
   <div class="site-content">
 
-    <!-- LEFT SIDEBAR: Inbox -->
     <div class="inbox-container">
       <div class="inbox-header">Inbox</div>
       <ul class="chat-list">
@@ -118,7 +107,6 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
       </ul>
     </div>
 
-    <!-- RIGHT MAIN AREA: Chat Window or Placeholder -->
     <div class="main-content">
       <?php if ($user_param === 'notifications'): ?>
         <div class="chat-header">Notifications</div>
@@ -135,7 +123,7 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
                 data.notifications.forEach(n => {
                   const div = document.createElement('div');
                   div.className = 'notification' + (n.is_read ? ' read' : '');
-                  div.setAttribute('data-id', n.id); // <-- Add this line!
+                  div.setAttribute('data-id', n.id);
                   div.innerHTML = `
                     <p>${n.message}</p>
                     ${!n.is_read ? `<button class="read-btn" onclick="markAsRead(${n.id})">Mark as Read</button>` : ''}
@@ -146,7 +134,6 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
             });
         </script>
       <?php elseif ($other_user_id): ?>
-        <!-- Your chat window code here -->
         <div class="chat-header">
             Conversation with <?= htmlspecialchars($other_name) ?>
             <button type="button" class="info-button" aria-label="Chat info" onclick="window.location.href='chat_info.php?user=<?= $other_user_id ?>'">
@@ -181,10 +168,8 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
 
   </div>
 
-  <!-- site footer -->
   <?php include('../../includes/footer.php'); ?>
 
-  <!-- your JS -->
   <script src="../../scripts/drawer.js"></script>
   <script src="../../scripts/fade-images.js"></script>
   <script src="../../scripts/filters.js"></script>

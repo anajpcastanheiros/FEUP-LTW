@@ -1,6 +1,5 @@
 console.log('Java')
 
-// Function to toggle dropdown visibility
 function toggleDropdownF(id) {
     document.querySelectorAll('.dropdown-content').forEach(el => {
         const toggle = el.previousElementSibling;
@@ -14,36 +13,29 @@ function toggleDropdownF(id) {
     });
 }
 
-// Handle the min and max price input validation
 function validatePrice() {
     let minPrice = parseInt(document.getElementById('min_price').value, 10) || 0;
     let maxPrice = parseInt(document.getElementById('max_price').value, 10) || 0;
 
-    // Check if min price is greater than max price
     if (minPrice > maxPrice) {
-        // If invalid, show an alert and return false to prevent applying filter
         alert("Min price cannot be greater than max price. Please adjust the range.");
-        return false; // Stop the filter application
+        return false;
     }
 
-    // If the validation passes, we can apply the filter
     return true;
 }
 
-// Listen for form submission or button click to apply the filter
 document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('applyFilter').addEventListener('click', function(event) {
-        // Prevent form submission if validation fails
         if (!validatePrice()) {
-            event.preventDefault();  // Prevent page reload (form submission)
+            event.preventDefault();
         }
     });
 
-    // Optionally, handle the form submission with custom validation
     const form = document.querySelector('form');
     form.addEventListener('submit', function(event) {
         if (!validatePrice()) {
-            event.preventDefault(); // Prevent form from submitting if invalid range
+            event.preventDefault();
         }
     });
 });

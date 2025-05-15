@@ -1,16 +1,13 @@
 <?php
-// Establish DB connection
 $db = new PDO('sqlite:../database/data.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-// Get the service ID from the URL
 $service_id = $_GET['id'] ?? null;
 if (!$service_id) {
     header("Location: services.php");
     exit;
 }
 
-// Fetch service + seller info
 $sql = "SELECT s.*, u.name AS seller_name, u.profile_picture
         FROM Services s
         JOIN Users u ON s.user_id = u.id
@@ -23,7 +20,6 @@ if (!$service) {
     exit;
 }
 
-// Fetch aggregate ratings
 $ratingSql = "SELECT COUNT(*) AS review_count, AVG(r.rating) AS avg_rating
               FROM Reviews r
               JOIN Orders o ON r.order_id = o.id
@@ -36,24 +32,22 @@ $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 ?>
 
 <?php
-session_start();  // Start the session before any output
+session_start();
 
 $_SESSION['service_id'] = $service['id'];  
 $_SESSION['freelancer_id'] = $service['user_id']; 
 $_SESSION['client_id'] = $_SESSION['user_id'];
-$_SESSION['delivery_time_days'] = $service['delivery_time_days']; // Correct
+$_SESSION['delivery_time_days'] = $service['delivery_time_days'];
 
 $_SESSION['service_title'] = $service['title'];
 $_SESSION['price'] = $service['price'];
 
 
-// Check if user is not logged in
 if (!isset($_SESSION['user_id'])) {
     header('Location: authentication/login.php');
     exit();
 }
 $user_id = $_SESSION['user_id'];
-// If logged in, include the header
 include("../includes/header2.php");
 include('../includes/delete_service.php');
 
@@ -86,10 +80,8 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 <section class="service-detail">
   <div class="detail-container">
 
-    <!-- LEFT COLUMN: Profile, Image, Description, Requirements, Reviews -->
     <div class="detail-left">
 
-      <!-- Profile & Title -->
       <div class="service-header-left">
         <div class="service-user-info">
           <h1 class="service-title"><?= htmlspecialchars($service['title']) ?></h1>
@@ -111,13 +103,11 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
              class="service-image">
       </div>
 
-      <!-- About My Service -->
       <div class="service-description">
         <h2>About My Service</h2>
         <p><?= htmlspecialchars($service['description']) ?></p>
       </div>
 
-      <!-- Requirements -->
       <?php if (!empty(trim($service['skills']))): ?>
       <div class="service-requirements">
         <h2>Requirements</h2>
@@ -129,7 +119,6 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
       </div>
       <?php endif; ?>
 
-      <!-- Client Reviews -->
       <div class="service-comments">
         <h2>Client Reviews</h2>
         <?php
@@ -155,7 +144,6 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 
     </div>
 
-    <!-- RIGHT COLUMN: Sticky Package Panel -->
     <aside class="detail-right">
       <div class="pricing-panel">
         <ul class="package-tabs">
@@ -184,14 +172,12 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
             <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                <!-- Admin Ban Service Button -->
                 <form action="admin/ban_service.php" method="POST" onsubmit="return confirm('Are you sure you want to ban this service?');">
                     <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                     <button type="submit" class="report-button">Ban Service</button>
                 </form>
 
             <?php elseif ($user_id == $service['user_id']): ?>
-                <!-- Delete Button for Service Owner -->
                 <form action="../includes/delete_service.php" method="POST" onsubmit="return confirmDelete();">
                     <input type="hidden" name="delete_service" value="1">
                     <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
@@ -199,7 +185,6 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
                 </form>
 
             <?php else: ?>
-                <!-- Report Button for Non-Owner -->
                 <form action="admin/report_service.php" method="POST" onsubmit="return confirmReport();">
                     <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                     <button type="submit" class="report-button">Report Service</button>
@@ -208,12 +193,10 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 
 
             <script>
-                // Confirmation for Delete action
                 function confirmDelete() {
                     return confirm('Are you sure you want to delete this service? This action cannot be undone.');
                 }
 
-                // Confirmation for Report action
                 function confirmReport() {
                     return confirm('Are you sure you want to report this service?');
                 }

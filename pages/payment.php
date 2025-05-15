@@ -54,7 +54,6 @@ $type = "Order";
 $isRead = 0;
 
 
-    // Insert the order into the orders table
 try {
     $stmt = $db->prepare("INSERT INTO Notifications (user_id, type, message, is_read, created_at) 
         VALUES (?, ?, ?, ?, ?)");
@@ -68,10 +67,8 @@ try {
                             VALUES (?, ?, ?, ?, ?, ?, ?)");
     $stmt->execute([$serviceId, $clientId, $freelancerId, $orderStatus, $paymentDate, $endDate, $totalAmount]);
 
-    // Fetch the last inserted order ID for reference
     $orderId = $db->lastInsertId();
 
-    // Insert the payment record into the payments table
     $stmt = $db->prepare("INSERT INTO Payments(order_id, payment_status, amount, done_at) 
                             VALUES (?, ?, ?, ?)");
     $stmt->execute([$orderId, $paymentStatus, $totalAmount, $paymentDate]);

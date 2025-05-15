@@ -1,40 +1,30 @@
 <?php
-// Start the session to track user login
 session_start();
 
-// Include the database connection file
 include('db_connection.php');
 include('../includes/header2.php');
 
-// Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    // If not logged in, redirect to login page
     header('Location: authentication/login.php');
     exit();
 }
 
-// Get the current user's ID from the session
 $user_id = $_SESSION['user_id'];
 
-// Check if a specific user profile is being viewed (via the 'id' parameter in the URL)
 $profile_id = isset($_GET['id']) ? $_GET['id'] : $user_id; // Default to logged-in user if no 'id' parameter is present
 
-// Fetch the user data (either own profile or the one being viewed)
 $query = "SELECT * FROM Users WHERE id = :user_id";
 $stmt = $conn->prepare($query);
 $stmt->bindParam(':user_id', $profile_id);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Check if user data is found
 if ($user['role'] === 'banned') {
     echo "<h2>This user has been banned.</h2>";
     exit();
 }
 
-// Fetch user services if viewing own profile
 $user_services = [];
-// Fetch services for the profile being viewed (own profile or another user's profile)
 $serviceQuery = "SELECT * FROM Services WHERE user_id = :profile_id";
 $serviceStmt = $conn->prepare($serviceQuery);
 $serviceStmt->bindParam(':profile_id', $profile_id);
@@ -50,19 +40,17 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Profile</title> 
-    <link rel="stylesheet" href="../styles/profile.css"> <!-- Link to CSS file for styling -->
-    <link rel="stylesheet" href="../styles/services.css"> <!-- Link to CSS file for styling -->
+    <link rel="stylesheet" href="../styles/profile.css"> 
+    <link rel="stylesheet" href="../styles/services.css">
 
 </head>
 <body>
 
     <div class="profile-container">
-        <!-- Profile Picture -->
         <div class="profile-picture">
             <img src="<?php echo $user['profile_picture'] ?: 'default-profile.jpg'; ?>" alt="Profile Picture">
         </div>
 
-        <!-- User Info (Name and Bio) -->
         <div class="profile-info">
             <h2><?php echo $user['name']; ?></h2>
             <p><strong>Email:</strong> <?php echo $user['email']; ?></p>
@@ -70,7 +58,6 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
 
         <?php if ($user_id == $profile_id): ?>
-            <!-- Own Profile: Edit Profile and Logout -->
             <a href="edit_profile.php" class="edit-button">&#9998; Edit Profile</a>
             <form action="authentication/logout.php" method="post">
                 <button type="submit" class="logout-button">Logout</button>
@@ -90,7 +77,6 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php endif; ?>
                 <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
-                <!-- Report Button for Non-Admins -->
                 <form action="admin/report_user.php" method="POST" class="report-form">
                     <input type="hidden" name="user_id" value="<?= $_SESSION['user_id'] ?>">
                     <input type="hidden" name="reported_user_id" value="<?= $user['id'] ?>">

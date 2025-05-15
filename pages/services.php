@@ -1,12 +1,10 @@
 <?php
   session_start();
 
-  // Database connection
   $db = new PDO('sqlite:../database/data.db');
   $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
   $stmt = $db->query("SELECT * FROM Services");
 
-  // Include appropriate header
   if (isset($_SESSION['user_id'])) {
       include("../includes/header2.php");
   } else {
@@ -52,7 +50,6 @@
   $stmt->execute($params);
 
 
-  // Fetch filtered services (only from non-banned users)
   if ($category) {
       $stmt = $db->prepare("SELECT s.*, c.name AS category_name FROM Services s
                             JOIN Users u ON s.user_id = u.id

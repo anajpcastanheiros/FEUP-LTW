@@ -27,7 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
   
       nextImg.src = category.image;
   
-      // Wait until the next image is loaded before switching
       nextImg.onload = () => {
         nextImg.classList.add('visible');
         currentImg.classList.remove('visible');
@@ -35,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
       };
     }
   
-    // Initialize first image
     img1.classList.add('visible');
     img2.classList.remove('visible');
   

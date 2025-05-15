@@ -1,4 +1,3 @@
-<!-- footer.php -->
 <footer class="site-footer">
     <div class="footer-links">
         <a href="../pages/homepage.php">Home</a>
