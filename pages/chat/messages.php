@@ -126,7 +126,10 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
                   div.setAttribute('data-id', n.id);
                   div.innerHTML = `
                     <p>${n.message}</p>
-                    ${!n.is_read ? `<button class="read-btn" onclick="markAsRead(${n.id})">Mark as Read</button>` : ''}
+                    <div class="notification-actions">
+                      ${n.type === 'order_completed' && n.canLeaveReview ? `<button class="review-btn" onclick="leaveReview(${n.id}, ${n.order_id}, this)">Leave a Review</button>` : ''}
+                      ${!n.is_read ? `<button class="read-btn" onclick="markAsRead(${n.id})">Mark as Read</button>` : ''}
+                    </div>
                   `;
                   container.appendChild(div);
                 });
@@ -167,6 +170,7 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
   </div>
 
   </div>
+  <?php include('../../includes/review_modal.php'); ?>
 
   <?php include('../../includes/footer.php'); ?>
 

@@ -78,6 +78,7 @@ CREATE TABLE Notifications (
     is_read INTEGER DEFAULT 0, -- 0 = unread, 1 = read
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(id)
+    order_id INTEGER NOT NULL,
 );
 
 

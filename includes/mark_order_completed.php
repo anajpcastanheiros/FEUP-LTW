@@ -28,8 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_id'])) {
 
         $message = "Your order for \"$service_title\" has been marked as completed by the freelancer.";
 
-        $stmt = $conn->prepare("INSERT INTO Notifications (user_id, type, message, is_read, created_at) VALUES (?, 'order_completed', ?, 0, CURRENT_TIMESTAMP)");
-        $stmt->execute([$client_id, $message]);
+        $stmt = $conn->prepare("INSERT INTO Notifications (user_id, type, message, is_read, created_at, order_id) VALUES (?, 'order_completed', ?, 0, CURRENT_TIMESTAMP, ?)");
+        $stmt->execute([$client_id, $message, $order_id]);
     }
 }
 header('Location: ../pages/my_services.php');

@@ -229,6 +229,19 @@ html, body {
     background-color: #065dbb;
 }
 
+.notification .review-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.notification .review-btn:hover {
+    background-color: #065dbb;
+}
+
 .chat-messages {
     margin-top: 20px;
     padding: 20px;
