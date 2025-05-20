@@ -48,7 +48,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
 
     <div class="profile-container">
         <div class="profile-picture">
-            <img src="<?php echo $user['profile_picture'] ?: 'default-profile.jpg'; ?>" alt="Profile Picture">
+            <img src="<?php echo $user['profile_picture'] ?: 'https://cdn-icons-png.flaticon.com/512/6522/6522516.png'; ?>" alt="Profile Picture">
         </div>
 
         <div class="profile-info">
