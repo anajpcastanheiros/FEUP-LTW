@@ -1,3 +1,14 @@
+body {
+background: linear-gradient(135deg, #C9B9FF 0%, #3A2A6B 100%);
+  /* or a subtle texture */
+  /* background: url('path/to/texture.png') repeat; */
+  background-size: cover;
+  background-attachment: fixed; /* makes it stay on scroll */
+  /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+}
+
+
+
 .hero {
   display: flex;
   justify-content: space-between;
@@ -41,7 +52,7 @@
   position: relative;
   height: auto;
   border-radius: 8px;
-}
+} 
 
 .hero-right img {
   position: absolute;
@@ -84,7 +95,7 @@
 }
 
 .search-bar button {
-  background-color: #007bff;
+  background-color: #8A4FFF;
   color: white;
   border: none;
   padding: 0 1.2rem;
@@ -95,7 +106,7 @@
 }
 
 .search-bar button:hover {
-  background-color: #0056b3;
+  background-color: #6A0DAD;
 }
 
 .categories-buttons {
@@ -118,7 +129,7 @@
   margin: 5px;
   padding: 10px 20px;
   border-radius: 10px;
-  background: #007bff;
+  background: #8A4FFF;
   color: white;
   font-size: 16px;
   font-weight: 600;
@@ -139,9 +150,8 @@
 .categories-buttons a:hover,
 .tag-link:hover {
   transform: translateY(-5px);
-  background-color: #0056b3;
+  background-color: #6A0DAD;
   color: white;
-  border-color: #007bff;
 }
 
 /* === Explore Section === */

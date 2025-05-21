@@ -1,6 +1,8 @@
 <?php
 session_start();
 include('../db_connection.php');
+include('../../includes/header2.php');
+
 
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     echo "<h2>Access Denied</h2>";
@@ -54,6 +56,8 @@ $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>Add Category</title>
     <link rel="stylesheet" href="../../styles/forms.css">
+    <link rel="stylesheet" href="../../styles/header.css"/>
+
 </head>
 <body>
     <div class="form-container">

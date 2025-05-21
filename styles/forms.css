@@ -1,3 +1,13 @@
+body {
+background: linear-gradient(135deg, #C9B9FF 0%, #B9FFE1 100%);
+  /* or a subtle texture */
+  /* background: url('path/to/texture.png') repeat; */
+  background-size: cover;
+  background-attachment: fixed; /* makes it stay on scroll */
+  /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+}
+
+
 .form-container {
     max-width: 400px;
     margin: 50px auto;
@@ -9,7 +19,7 @@
 }
 
 .form-container input[type="text"]{
-    width: 100%;
+    width: 94%;
     padding: 10px;
     margin-bottom: 20px;
     border: 1px solid #ccc;
@@ -19,7 +29,7 @@
 }
 
 .form-container input[type="submit"] {
-    background-color: #2e77bb;
+    background-color: #8A4FFF;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -31,7 +41,7 @@
 }
 
 .form-container input[type="submit"]:hover {
-    background-color: #265a8b;
+    background-color: #6A0DAD;
 }
 
 .btn-cancel {

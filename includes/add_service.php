@@ -7,7 +7,7 @@
         position: fixed;
         bottom: 30px;
         right: 30px;
-        background-color: #007bff;
+        background-color: #8A4FFF;
         color: white;
         font-size: 32px;
         border: none;
@@ -47,7 +47,7 @@
         font-size: 1rem;
     }
     .add-service-form input[type="submit"] {
-        background-color: #007bff;
+        background-color: #8A4FFF;
         color: white;
         border: none;
         cursor: pointer;

@@ -1,0 +1,13 @@
+.button, .btn-submit, .edit-button, .report-button, .logout-button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+    background-color: #8A4FFF;
+    color: #fff;
+}
+.button:hover, .btn-submit:hover, .edit-button:hover, .report-button:hover, .logout-button:hover {
+    background-color: #6A0DAD;
+}

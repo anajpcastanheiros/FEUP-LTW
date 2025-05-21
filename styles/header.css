@@ -1,6 +1,5 @@
 body {
     font-family: 'Montserrat', sans-serif;
-    background-color: #EEEEEE;
 }
 
 html, body {
@@ -9,6 +8,7 @@ html, body {
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
+    
   }
 
 .main-content {
@@ -17,29 +17,6 @@ html, body {
   }
   
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1em 2em;
-    background-color: white;
-    font-weight: bold;
-}
-
-.nav-left {
-    display: flex;
-    align-items: center;
-    margin-right: 1em;
-}
-
-.nav-left .logo,
-.nav-center .logo {
-    font-size: 1.5em;
-    font-weight: bold;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-}
 
 .nav-center {
     display: flex;
@@ -101,28 +78,6 @@ nav {
     transition: transform 0.3s ease;
 }
 
-.open-btn {
-    font-size: 32px;
-    width: 50px;
-    height: 50px;
-    cursor: pointer;
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-
-    margin: 0 20px 0 0;
-
-    display: flex;
-    align-self: center;
-    justify-content: center;
-    transition: background-color 0.3s, visibility 0.3s, z-index 0s 0.3s;
-}
-
-.open-btn:hover {
-    background-color: #0056b3;
-}
 
 .drawer {
     height: 100%;
@@ -182,7 +137,7 @@ body.drawer-open {
 .dropdown-btn {
     font-weight: bold;
     background-color: transparent;
-    color: #2e77bb;
+    color: #8A4FFF;
     border: none;
     font-size: 18px;
     cursor: pointer;
@@ -203,7 +158,7 @@ body.drawer-open {
 }
 
 .dropdown-list li a {
-    color: blueviolet;
+    color: #8A4FFF;
     text-decoration: none;
     font-size: 16px;
 }
@@ -218,7 +173,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 1em 2em;
-    background-color: white;
+    background-color: #EDE6FF;
     font-family: 'Montserrat', sans-serif;
     font-weight: bold;
 }
@@ -374,7 +329,7 @@ nav {
     width: 50px;
     height: 50px;
     cursor: pointer;
-    background-color: #007BFF;
+    background-color: #8A4FFF;
     color: white;
     border: none;
     border-radius: 50%;
@@ -388,7 +343,7 @@ nav {
 
 
 .open-btn:hover {
-    background-color: #0056b3;
+    background-color: #6A0DAD;
 }
 
 .drawer {
@@ -426,14 +381,14 @@ nav {
 }
 
 .drawer nav ul li a {
-    color: #2e77bb;
+    color: #8A4FFF;
     text-decoration: none;
     font-size: 18px;
     transition: 0.3s;
 }
 
 .drawer nav ul li a:hover {
-    color: #265a8b;
+    color: #6A0DAD;
     padding-left: 10px;
     /* background-color: #575757; */
 }

@@ -98,8 +98,8 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
           <li>
             <a href="messages.php?user=<?= $c['id'] ?>">
               <img
-                src="../images/<?= htmlspecialchars($c['profile_picture'])?>"
-                width="40" height="40" alt="Profile">
+                src="../images/<?= htmlspecialchars($c['profile_picture']) ?>"
+                width="40" height="40">
               <?= htmlspecialchars($c['name']) ?>
             </a>
           </li>
