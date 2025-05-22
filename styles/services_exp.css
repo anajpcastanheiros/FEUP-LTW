@@ -218,19 +218,3 @@ body {
   .review p strong {
     color: #007bff;
   }
-  
-  footer {
-    background-color: #222;
-    color: #fff;
-    padding: 1.5rem 0;
-    text-align: center;
-    margin-top: 3rem;
-  }
-  footer a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: bold;
-  }
-  footer a:hover {
-    text-decoration: underline;
-  }

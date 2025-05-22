@@ -1,4 +1,6 @@
 
+<link rel="stylesheet" href="../styles/main.css">
+
 <div class="services-grid">
       <?php foreach ($services as $service): ?>
         <a href="service_exp.php?id=<?= $service['id'] ?>" class="service-link">

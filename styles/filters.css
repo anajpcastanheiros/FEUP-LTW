@@ -224,8 +224,18 @@
 
 }
 
-
-
-
-
-
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 1em;
+    z-index: 10;
+    border-radius: 4px;
+  }
+  
+  .dropdown-content.visible {
+    display: block;
+  }

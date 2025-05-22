@@ -42,6 +42,8 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
     <title>User Profile</title> 
     <link rel="stylesheet" href="../styles/profile.css"> 
     <link rel="stylesheet" href="../styles/services.css">
+    <link rel="stylesheet" href="../styles/buttons.css">
+
 
 </head>
 <body>

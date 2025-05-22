@@ -10,7 +10,6 @@ include '../includes/purchase_progress.php';
 
 include('db_connection.php');
 
-// Get the data from the payment form (this would normally be collected from the user)
 $cardNumber = htmlspecialchars($_POST['card_number']);
 $expDate = htmlspecialchars($_POST['exp_date']);
 $cvc = htmlspecialchars($_POST['cvc']);

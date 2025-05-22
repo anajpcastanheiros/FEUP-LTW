@@ -139,7 +139,7 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
       <?php elseif ($other_user_id): ?>
         <div class="chat-header">
             Conversation with <?= htmlspecialchars($other_name) ?>
-            <button type="button" class="info-button" aria-label="Chat info" onclick="window.location.href='chat_info.php?user=<?= $other_user_id ?>'">
+            <button type="button" class="info-button" aria-label="Chat info" onclick="window.location.href='../profile.php?id=<?= $other_user_id ?>'">
                 <i class="fa fa-info-circle"></i>
             </button>
         </div>

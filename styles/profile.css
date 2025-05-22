@@ -52,29 +52,6 @@ body {
     line-height: 1.5;
 }   
 
-.edit-button, .contact-button {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #2e77bb;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.edit-button:hover,
-.contact-button:hover {
-    background-color: #265a8b;
-}
-
-.edit-button:focus,
-.contact-button:focus {
-    outline: 2px solid #2e77bb;
-}
-
 
 .edit-profile-container {
     background-color: white;
@@ -129,55 +106,3 @@ body {
     border-color: #2e77bb;
     outline: none;
 }
-
-
-.logout-button, .report-button {
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-size: 16px;
-    border-radius: 5px;
-    margin-top: 20px;
-}
-
-.logout-button:hover, .report-button:hover {
-    background-color: #e60000;
-}
-
-
-.form-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.btn-submit {
-    padding: 8px 16px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.btn-submit:hover {
-    background-color: #45a049;
-}
-
-.btn-cancel {
-    padding: 8px 16px;
-    background-color: #e0e0e0;
-    color: #333;
-    text-decoration: none;
-    border-radius: 4px;
-    display: inline-block;
-    line-height: 28px;
-}
-
-.btn-cancel:hover {
-    background-color: #ccc;
-}
-
-

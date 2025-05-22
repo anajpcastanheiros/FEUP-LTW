@@ -102,22 +102,6 @@ html, body {
     padding: 0;
 }
 
-.drawer nav ul li {
-    padding: 15px 20px;
-    text-align: left;
-}
-
-.drawer nav ul li a {
-    color: #2e77bb;
-    text-decoration: none;
-    font-size: 18px;
-    transition: 0.3s;
-}
-
-.drawer nav ul li a:hover {
-    color: #265a8b;
-    padding-left: 10px;
-}
 
 .drawer .close-btn {
     position: absolute;
@@ -130,9 +114,6 @@ html, body {
     cursor: pointer;
 }
 
-body.drawer-open {
-    overflow: hidden;
-}
 
 .dropdown-btn {
     font-weight: bold;
@@ -153,9 +134,6 @@ body.drawer-open {
     padding-left: 20px;
 }
 
-.dropdown-list li {
-    padding: 10px 0;
-}
 
 .dropdown-list li a {
     color: #8A4FFF;
@@ -174,24 +152,14 @@ nav {
     align-items: center;
     padding: 1em 2em;
     background-color: #EDE6FF;
-    font-family: 'Montserrat', sans-serif;
     font-weight: bold;
 }
 
-.nav-left {
-    display: flex;
-    align-items: center;
-    margin-right: 1em;
-}
 
-
-.nav-center {
+.nav-center .logo {
     display: flex;
     justify-content: center;
     flex: 1;
-}
-
-.nav-center .logo {
     text-decoration: none;
     color: inherit;
     cursor: pointer;
@@ -229,12 +197,6 @@ nav {
     background-color: #265a8b;
 }
 
-.nav-right {
-    display: flex;
-    align-items: center;
-    margin-left: 1em;
-
-}
 
 .profile-img img {
     width: 30px;
@@ -288,41 +250,6 @@ nav {
     outline-offset: 2px;
 }
 
-.search-results {
-    margin-top: 30px;
-}
-
-.search-results ul {
-    list-style-type: none;
-}
-
-.search-results ul li {
-    padding: 10px;
-    margin-bottom: 10px;
-    background-color: white;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.search-results ul li a {
-    text-decoration: none;
-    color: #333;
-}
-
-.search-results ul li a h3 {
-    margin: 0;
-    font-size: 1.2em;
-}
-
-.search-results ul li a p {
-    font-size: 1em;
-    color: #777;
-}
-
-.search-results p {
-    font-size: 1.1em;
-    color: #777;
-}
 
 .open-btn {
     font-size: 32px;
@@ -408,10 +335,7 @@ body.drawer-open {
     overflow: hidden;
 }
 
-.nav-right {
-    display: flex;
-    align-items: center;
-}
+
 
 .notifications-icon {
     position: relative;

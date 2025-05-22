@@ -62,18 +62,6 @@ $package = 'basic';
 
 $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 
-/*
-$checkOrdersSql = "SELECT o.id 
-                   FROM Orders o
-                   LEFT JOIN Reviews r ON o.id = r.order_id
-                   WHERE o.service_id = :service_id
-                     AND o.client_id = :user_id
-                     AND o.order_status = 'Completed'
-                     AND r.order_id IS NULL";
-$stmtCheckOrders = $db->prepare($checkOrdersSql);
-$stmtCheckOrders->execute(['service_id' => $service_id, 'user_id' => $user_id]);
-$ordersWithoutReview = $stmtCheckOrders->fetchAll(PDO::FETCH_COLUMN);
-*/
 
 $reviewSql = "SELECT r.rating, r.comment, r.created_at, u.username
                 FROM Reviews r
@@ -89,23 +77,8 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
 
 
 <link rel="stylesheet" href="../styles/services_exp.css">
+<link rel="stylesheet" href="../styles/buttons.css">
 
-<style>
-  .report-button {
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-size: 16px;
-    border-radius: 5px;
-    margin-top: 20px;
-}
-
-.report-button:hover {
-    background-color: #e60000;
-}
-</style>
 
 <section class="service-detail">
   <div class="detail-container">
