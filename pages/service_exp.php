@@ -20,6 +20,8 @@ if (!$service) {
     exit;
 }
 
+$seller_id = $service['user_id'];
+
 $ratingSql = "SELECT COUNT(*) AS review_count, AVG(r.rating) AS avg_rating
               FROM Reviews r
               JOIN Orders o ON r.order_id = o.id
@@ -29,38 +31,30 @@ $stmtRating->execute(['id' => $service_id]);
 $stats = $stmtRating->fetch(PDO::FETCH_ASSOC);
 $review_count = $stats['review_count'] ?? 0;
 $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
-?>
 
-<?php
 session_start();
-
-$_SESSION['service_id'] = $service['id'];  
-$_SESSION['freelancer_id'] = $service['user_id']; 
-$_SESSION['client_id'] = $_SESSION['user_id'];
-$_SESSION['delivery_time_days'] = $service['delivery_time_days'];
-
-$_SESSION['service_title'] = $service['title'];
-$_SESSION['price'] = $service['price'];
-
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: authentication/login.php');
     exit();
 }
+
+$_SESSION['service_id'] = $service['id'];  
+$_SESSION['freelancer_id'] = $service['user_id']; 
+$_SESSION['client_id'] = $_SESSION['user_id'];
+$_SESSION['delivery_time_days'] = $service['delivery_time_days'];
+$_SESSION['service_title'] = $service['title'];
+$_SESSION['price'] = $service['price'];
+
 $user_id = $_SESSION['user_id'];
 include("../includes/header2.php");
 include('../includes/delete_service.php');
 
 $package = 'basic';
-
 $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
-
 ?>
 
-
-
 <link rel="stylesheet" href="../styles/services_exp.css">
-
 <style>
   .report-button {
     background-color: #ff4d4d;
@@ -71,17 +65,15 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
     font-size: 16px;
     border-radius: 5px;
     margin-top: 20px;
-}
-
-.report-button:hover {
+  }
+  .report-button:hover {
     background-color: #e60000;
-}
+  }
 </style>
+
 <section class="service-detail">
   <div class="detail-container">
-
     <div class="detail-left">
-
       <div class="service-header-left">
         <div class="service-user-info">
           <h1 class="service-title"><?= htmlspecialchars($service['title']) ?></h1>
@@ -89,14 +81,12 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
             <img src="../images/<?= htmlspecialchars($service['profile_picture']) ?>" alt="Seller Avatar">
           </div>
           <div class="user-details">
-          <a href="profile.php?id=<?= htmlspecialchars($service['user_id']) ?>"class="user-profile-link">
-
-          <p><?= htmlspecialchars($service['seller_name']) ?></p>
-          </a>
-          <p>Level 2 Freelancer</p>
-          <p><?= $average_rating ?> <span>(<?= $review_count ?> reviews)</span></p>
+            <a href="profile.php?id=<?= htmlspecialchars($service['user_id']) ?>" class="user-profile-link">
+              <p><?= htmlspecialchars($service['seller_name']) ?></p>
+            </a>
+            <p>Level 2 Freelancer</p>
+            <p><?= $average_rating ?> <span>(<?= $review_count ?> reviews)</span></p>
           </div>
-
         </div>
         <img src="../images/<?= htmlspecialchars($service['media_url']) ?>"
              alt="<?= htmlspecialchars($service['title']) ?>"
@@ -141,7 +131,6 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
           </div>
         <?php endforeach; ?>
       </div>
-
     </div>
 
     <aside class="detail-right">
@@ -167,45 +156,39 @@ $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
             <?php endforeach; ?>
           </ul>
           <?php if ($user_id != $service['user_id']): ?>
-            <a href="<?= $continueLink ?>" class="service-button">Continue</a>
-            <a href="chat/messages.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
-            <?php endif; ?>
+            <a href="checkout.php?id=<?= $service['id'] ?>&package=basic" class="service-button">Continue</a>
+            <a href="/pages/chat/messages.php?start_chat_with=<?= $seller_id ?>" class="btn contact-btn">Contact</a>
+          <?php endif; ?>
 
-            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                <form action="admin/ban_service.php" method="POST" onsubmit="return confirm('Are you sure you want to ban this service?');">
-                    <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                    <button type="submit" class="report-button">Ban Service</button>
-                </form>
+          <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+            <form action="admin/ban_service.php" method="POST" onsubmit="return confirm('Are you sure you want to ban this service?');">
+              <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
+              <button type="submit" class="report-button">Ban Service</button>
+            </form>
+          <?php elseif ($user_id == $service['user_id']): ?>
+            <form action="../includes/delete_service.php" method="POST" onsubmit="return confirmDelete();">
+              <input type="hidden" name="delete_service" value="1">
+              <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
+              <button type="submit" class="report-button">Delete Service</button>
+            </form>
+          <?php else: ?>
+            <form action="admin/report_service.php" method="POST" onsubmit="return confirmReport();">
+              <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
+              <button type="submit" class="report-button">Report Service</button>
+            </form>
+          <?php endif; ?>
 
-            <?php elseif ($user_id == $service['user_id']): ?>
-                <form action="../includes/delete_service.php" method="POST" onsubmit="return confirmDelete();">
-                    <input type="hidden" name="delete_service" value="1">
-                    <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                    <button type="submit" class="report-button">Delete Service</button>
-                </form>
-
-            <?php else: ?>
-                <form action="admin/report_service.php" method="POST" onsubmit="return confirmReport();">
-                    <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                    <button type="submit" class="report-button">Report Service</button>
-                </form>
-            <?php endif; ?>
-
-
-            <script>
-                function confirmDelete() {
-                    return confirm('Are you sure you want to delete this service? This action cannot be undone.');
-                }
-
-                function confirmReport() {
-                    return confirm('Are you sure you want to report this service?');
-                }
-            </script>
-
+          <script>
+            function confirmDelete() {
+              return confirm('Are you sure you want to delete this service? This action cannot be undone.');
+            }
+            function confirmReport() {
+              return confirm('Are you sure you want to report this service?');
+            }
+          </script>
         </div>
       </div>
     </aside>
-
   </div>
 </section>
 
