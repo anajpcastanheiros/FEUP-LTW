@@ -31,7 +31,6 @@ $messages     = [];
 if (isset($_GET['start_chat_with'])) {
   $targetUser = intval($_GET['start_chat_with']);
 
-  // Check if a conversation already exists
   $check = $conn->prepare("
       SELECT 1 FROM Messages 
       WHERE (sender_id = :a AND receiver_id = :b)
@@ -41,7 +40,6 @@ if (isset($_GET['start_chat_with'])) {
   $check->execute(['a' => $user_id, 'b' => $targetUser]);
   $exists = $check->fetch();
 
-  // If no conversation exists, insert an initial message
   if (!$exists) {
       $init = $conn->prepare("
           INSERT INTO Messages (sender_id, receiver_id, content, sent_at) 
@@ -50,15 +48,12 @@ if (isset($_GET['start_chat_with'])) {
       $init->execute(['a' => $user_id, 'b' => $targetUser]);
   }
 
-  // Redirect to the chat with the target user
   header("Location: messages.php?user=" . $targetUser);
   exit();
 }
 
-// Ensure contacts always exists
 $contacts = [];
 
-// Load contacts (always needed)
 $contactStmt = $conn->prepare("SELECT DISTINCT u.id, u.name, u.profile_picture FROM Users u JOIN Messages m ON (u.id = m.sender_id OR u.id = m.receiver_id) WHERE (m.sender_id = :uid OR m.receiver_id = :uid) AND u.id != :uid");
 $contactStmt->execute(['uid' => $user_id]);
 $contacts = $contactStmt->fetchAll(PDO::FETCH_ASSOC);
@@ -68,80 +63,70 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
 $other_name = '';
 $messages = [];
 
+$service_id = isset($_GET['service_id']) ? intval($_GET['service_id']) : (isset($_SESSION['service_id']) ? $_SESSION['service_id'] : null);
+if ($service_id) {
+    $_SESSION['service_id'] = $service_id;
+}
+
 if (isset($_POST['set_service_id'], $_POST['set_price'])) {
     $_SESSION['service_id'] = intval($_POST['set_service_id']);
     $_SESSION['price'] = floatval($_POST['set_price']);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['decline_offer_id'])) {
-        $messageId = intval($_POST['decline_offer_id']);
-        $stmt = $conn->prepare("UPDATE Messages SET offer_status = 'declined' WHERE id = :id AND receiver_id = :uid");
-        $stmt->execute(['id' => $messageId, 'uid' => $user_id]);
-        header("Location: messages.php?user={$other_user_id}");
+    if (isset($_POST['submit_offer']) && isset($_POST['service_id']) && intval($_POST['service_id']) > 0) {
+        $proposed_price = floatval($_POST['offer_price']);
+        $service_id = intval($_POST['service_id']);
+        $user_id = $_SESSION['user_id'];
+        $other_user_id = $_GET['user'];
+
+        $lastOfferStmt = $conn->prepare("
+            SELECT sender_id, content 
+            FROM Messages 
+            WHERE ((sender_id = :uid1 AND receiver_id = :uid2) 
+                OR (sender_id = :uid2 AND receiver_id = :uid1))
+                AND content LIKE '%\"type\":\"offer\"%' 
+            ORDER BY sent_at DESC 
+            LIMIT 1
+        ");
+        $lastOfferStmt->execute([':uid1' => $user_id, ':uid2' => $other_user_id]);
+        $lastOffer = $lastOfferStmt->fetch(PDO::FETCH_ASSOC);
+
+        $serviceStmt = $conn->prepare("SELECT price FROM Services WHERE id = :sid");
+        $serviceStmt->execute([':sid' => $service_id]);
+        $serviceData = $serviceStmt->fetch();
+        $original_price_db = $serviceData ? floatval($serviceData['price']) : 0.0;
+
+        if ($lastOffer) {
+            $lastData = json_decode($lastOffer['content'], true);
+            $lastProposed = $lastData['proposed_price'] ?? $original_price_db;
+            $original_price = $lastProposed;
+        } else {
+            $original_price = $original_price_db;
+        }
+
+        $content = json_encode([
+            'type' => 'offer',
+            'service_id' => $service_id,
+            'original_price' => $original_price,
+            'proposed_price' => $proposed_price
+        ]);
+
+        $stmt = $conn->prepare("
+            INSERT INTO Messages (sender_id, receiver_id, content, sent_at)
+            VALUES (:sid, :rid, :content, datetime('now'))
+        ");
+        $stmt->execute([
+            ':sid' => $user_id,
+            ':rid' => $other_user_id,
+            ':content' => $content
+        ]);
+
+        $_SESSION['price'] = $proposed_price;
+
+        header("Location: messages.php?user=$other_user_id");
         exit();
     }
-
-    if (isset($_POST['submit_offer']) && isset($_SESSION['service_id'])) {
-      $proposed_price = floatval($_POST['offer_price']);
-      $service_id = $_SESSION['service_id'];
-  
-      // Get current user and other user in conversation
-      $user_id = $_SESSION['user_id'];
-      $other_user_id = $_GET['user']; // Or however you're identifying the other user in the chat
-  
-      // 🔍 Get the most recent offer in this conversation
-      $lastOfferStmt = $conn->prepare("
-          SELECT sender_id, content 
-          FROM Messages 
-          WHERE (sender_id = :uid1 AND receiver_id = :uid2) 
-             OR (sender_id = :uid2 AND receiver_id = :uid1)
-            AND content LIKE '%\"type\":\"offer\"%' 
-          ORDER BY sent_at DESC 
-          LIMIT 1
-      ");
-      $lastOfferStmt->execute([':uid1' => $user_id, ':uid2' => $other_user_id]);
-      $lastOffer = $lastOfferStmt->fetch(PDO::FETCH_ASSOC);
-  
-      // 🎯 Default to DB service price
-      $serviceStmt = $conn->prepare("SELECT price FROM Services WHERE id = :sid");
-      $serviceStmt->execute([':sid' => $service_id]);
-      $serviceData = $serviceStmt->fetch();
-      $original_price_db = $serviceData ? floatval($serviceData['price']) : 0.0;
-  
-      if ($lastOffer) {
-          $lastData = json_decode($lastOffer['content'], true);
-          $lastProposed = $lastData['proposed_price'] ?? $original_price_db;
-          $original_price = $lastProposed;
-      } else {
-          $original_price = $original_price_db;
-      }
-  
-      // 🧱 Build the new offer
-      $content = json_encode([
-          'type' => 'offer',
-          'service_id' => $service_id,
-          'original_price' => $original_price,
-          'proposed_price' => $proposed_price
-      ]);
-  
-      // 💾 Save the message
-      $stmt = $conn->prepare("
-          INSERT INTO Messages (sender_id, receiver_id, content, sent_at)
-          VALUES (:sid, :rid, :content, datetime('now'))
-      ");
-      $stmt->execute([
-          ':sid' => $user_id,
-          ':rid' => $other_user_id,
-          ':content' => $content
-      ]);
-  
-      // 📦 Update session for user's last proposed price
-      $_SESSION['price'] = $proposed_price;
-  
-      header("Location: messages.php?user=$other_user_id");
-      exit();
-  }
 }
 
 
@@ -168,22 +153,31 @@ if ($other_user_id) {
     $row = $nq->fetch(PDO::FETCH_ASSOC);
     $other_name = $row ? $row['name'] : 'Unknown';
 
-    $mq = $conn->prepare("
-        SELECT * FROM Messages
-        WHERE (sender_id = :me AND receiver_id = :other)
-           OR (sender_id = :other AND receiver_id = :me)
-        ORDER BY sent_at ASC
-    ");
-    $mq->execute([
-        'me'    => $user_id,
-        'other' => $other_user_id
-    ]);
-    $messages = $mq->fetchAll(PDO::FETCH_ASSOC);
+
+  $mq = $conn->prepare("
+      SELECT * FROM Messages
+      WHERE ((sender_id = :me AND receiver_id = :other)
+        OR (sender_id = :other AND receiver_id = :me))
+        AND (offer_status IS NULL OR offer_status != 'archived')
+      ORDER BY sent_at ASC
+  ");
+  $mq->execute([
+      'me'    => $user_id,
+      'other' => $other_user_id
+  ]);
+  $messages = $mq->fetchAll(PDO::FETCH_ASSOC);
 }
 
 $user_param = isset($_GET['user']) ? $_GET['user'] : null;
 $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
+    $offerId = intval($_POST['accept_offer_id']);
+    $stmt = $conn->prepare("UPDATE Messages SET offer_status = 'accepted' WHERE id = :id");
+    $stmt->execute([':id' => $offerId]);
+    header("Location: messages.php?user=" . $_GET['user']);
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -258,7 +252,7 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
       <?php elseif ($other_user_id): ?>
       <div class="chat-header">
         Conversation with <?= htmlspecialchars($other_name) ?>
-        <button type="button" class="info-button" onclick="window.location.href='chat_info.php?user=<?= $other_user_id ?>'">
+        <button type="button" class="info-button" onclick="window.location.href='../profile.php?id=<?= $other_user_id ?>'">
           <i class="fa fa-info-circle"></i>
         </button>
       </div>
@@ -267,47 +261,65 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
           $data = json_decode($m['content'], true);
           $is_offer = is_array($data) && isset($data['type']) && $data['type'] === 'offer';
           $is_declined = ($m['offer_status'] ?? '') === 'declined';
+          $is_accepted = ($m['offer_status'] ?? '') === 'accepted';
           $sentByMe = ($m['sender_id'] == $user_id);
           $alignment = $sentByMe ? 'sent' : 'received';
       ?>
       <div class="message <?= $alignment ?>">
         <?php if ($is_offer): ?>
-          <div class="offer-box <?= $is_declined ? 'declined' : '' ?>">
+          <div class="offer-box <?= $is_declined ? 'declined' : '' ?> <?= $is_accepted ? 'accepted' : '' ?>">
             <div class="offer-line">
               <span class="original-price">€<?= number_format($data['original_price'], 2) ?></span>
               <span class="proposed-price">€<?= number_format($data['proposed_price'], 2) ?></span>
             </div>
-            <?php if ($is_declined): ?>
-              <!-- Offer was declined -->
-              <div class="offer-status">Offer Refused</div>
-              <?php if (!$sentByMe): ?>
-                <!-- I declined their offer, so I can counter -->
-                <button type="button" class="btn-counter" 
+            <?php if ($is_accepted): ?>
+              <div class="offer-accepted-message">
+                <?php
+                  // Only show the payment button to the client (not the freelancer)
+                  $serviceOwner = null;
+                  $isClient = false;
+                  if (isset($data['service_id'])) {
+                      $serviceStmt = $conn->prepare("SELECT user_id FROM Services WHERE id = :sid");
+                      $serviceStmt->execute([':sid' => $data['service_id']]);
+                      $serviceOwner = $serviceStmt->fetchColumn();
+                      $isClient = ($user_id != $serviceOwner);
+                  }
+                ?>
+                <?php if ($isClient): ?>
+                  <strong>Freelancer accepted!</strong>
+                  <a href="/pages/checkout.php?id=<?= htmlspecialchars($data['service_id']) ?>&offer=<?= htmlspecialchars($data['proposed_price']) ?>" class="button" style="margin-top:8px;">Proceed with Payment</a>
+                <?php endif; ?>
+              </div>
+            <?php elseif (!$sentByMe): ?>
+              <div class="offer-actions">
+                <?php
+                  $serviceOwner = null;
+                  $isClient = false;
+                  $isFreelancer = false;
+                  if ($is_offer && isset($data['service_id'])) {
+                      $serviceStmt = $conn->prepare("SELECT user_id FROM Services WHERE id = :sid");
+                      $serviceStmt->execute([':sid' => $data['service_id']]);
+                      $serviceOwner = $serviceStmt->fetchColumn();
+                      $isClient = ($user_id != $serviceOwner);
+                      $isFreelancer = ($user_id == $serviceOwner);
+                  }
+                ?>
+                <?php if ($isClient): ?>
+                  <a href="/pages/checkout.php?id=<?= htmlspecialchars($data['service_id']) ?>&offer=<?= htmlspecialchars($data['proposed_price']) ?>" class="btn-accept">Accept</a>
+                <?php elseif ($isFreelancer): ?>
+                  <form method="POST" style="display:inline;">
+                    <input type="hidden" name="accept_offer_id" value="<?= $m['id'] ?>">
+                    <button type="submit" class="btn-accept">Accept</button>
+                  </form>
+                <?php endif; ?>
+                <button type="button" class="btn-outline"
                   onclick="prepareCounterOffer(<?= htmlspecialchars($data['service_id']) ?>, <?= htmlspecialchars($data['proposed_price']) ?>)">
                   Propose New Price
                 </button>
-              <?php endif; ?>
-            <?php else: ?>
-              <!-- Offer is active (not declined) -->
-              <?php if (!$sentByMe): ?>
-                <!-- Received offer: show accept/decline/counter -->
-                <div class="offer-actions">
-                  <a href="/pages/checkout.php?id=<?= htmlspecialchars($data['service_id']) ?>&offer=<?= htmlspecialchars($data['proposed_price']) ?>" class="btn-accept">Accept</a>
-                  <button type="button" class="btn-outline"
-                    onclick="submitDecline(<?= $m['id'] ?>)">
-                    Refuse
-                  </button>
-                  <button type="button" class="btn-outline"
-                    onclick="prepareCounterOffer(<?= htmlspecialchars($data['service_id']) ?>, <?= htmlspecialchars($data['proposed_price']) ?>)">
-                    Propose New Price
-                  </button>
-                </div>
-              <?php endif; ?>
-              <!-- If sentByMe (my own offer), no action buttons -->
+              </div>
             <?php endif; ?>
           </div>
         <?php elseif (trim($m['content']) !== ''): ?>
-          <!-- regular text message -->
           <p><?= htmlspecialchars($m['content']) ?></p>
         <?php endif; ?>
         <span class="timestamp"><?= htmlspecialchars($m['sent_at']) ?></span>
@@ -316,7 +328,7 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
     </div>
 
     <form method="POST" class="chat-form" style="margin-top: 10px; display:none;" id="offer-box" action="messages.php?user=<?= $other_user_id ?>">
-      <input type="hidden" id="offerServiceId" name="set_service_id">
+      <input type="hidden" id="offerServiceId" name="service_id" value="<?= isset($_SESSION['service_id']) ? intval($_SESSION['service_id']) : '' ?>">
       <input type="hidden" id="offerPrevPrice" name="set_price">
       <label style="font-weight: bold;">Your Offer (€):</label>
       <input type="number" name="offer_price" step="0.01" min="1" required>
@@ -325,7 +337,9 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
     <form method="POST" class="chat-form" action="messages.php?user=<?= $other_user_id ?>">
       <input type="text" name="content" placeholder="Type a message…" required>
       <button type="submit" class="button" >Send</button>
-      <button type="button" onclick="handleOfferClick()" class="button">Make an Offer</button>
+      <?php if (isset($_SESSION['service_id'])): ?>
+        <button type="button" onclick="handleOfferClick()" class="button">Make an Offer</button>
+      <?php endif; ?>
     </form>
 
     <?php else: ?>
@@ -353,21 +367,6 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
       document.getElementById('offerServiceId').value = serviceId;
       document.getElementById('offerPrevPrice').value = prevPrice;
       document.querySelector('#offer-box input[name="offer_price"]').focus();
-    }
-
-    function submitDecline(messageId) {
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = ''; // Submit to same page
-
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = 'decline_offer_id';
-      input.value = messageId;
-
-      form.appendChild(input);
-      document.body.appendChild(form);
-      form.submit();
     }
 
     document.addEventListener('DOMContentLoaded', function() {

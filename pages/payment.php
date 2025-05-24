@@ -70,6 +70,17 @@ try {
         VALUES (?, ?, ?, ?)");
     $stmt->execute([$orderId, $paymentStatus, $totalAmount, $paymentDate]);
 
+    $stmt = $conn->prepare("
+        UPDATE Messages
+        SET offer_status = 'archived'
+        WHERE ((sender_id = :client AND receiver_id = :freelancer)
+            OR (sender_id = :freelancer AND receiver_id = :client))
+        AND content LIKE '%\"type\":\"offer\"%'
+    ");
+    $stmt->execute([
+        ':client' => $client_id,
+        ':freelancer' => $freelancer_id
+    ]);
     ?>
     <div class="payment-confirmation-container">
         <div class="payment-confirmation">

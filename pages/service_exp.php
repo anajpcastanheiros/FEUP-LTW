@@ -176,8 +176,7 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
           <?php if ($user_id != $service['user_id']): ?>
             <div class="form-buttons">
               <a href="<?= $continueLink ?>" class="button">Continue</a>
-              <a href="chat/messages.php?user=<?= $service['user_id'] ?>" class="button">Contact</a>
-            </div>
+              <a href="chat/messages.php?user=<?= $service['user_id'] ?>&service_id=<?= $service['id'] ?>" class="button">Contact</a>            </div>
               <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin' && $user_id != $service['user_id']): ?>
