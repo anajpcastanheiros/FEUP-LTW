@@ -218,28 +218,7 @@
     margin-top: 10px;
 }
 
-.btn-accept {
-    background-color: #007b7f;
-    color: white;
-    font-size: 1em;
-    font-weight: bold;
-    border: none;
-    padding: 10px;
-    border-radius: 10px;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-}
 
-.btn-outline {
-    background-color: white;
-    color: #007b7f;
-    border: 2px solid #007b7f;
-    padding: 10px 16px;
-    border-radius: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
 
 /* Message bubbles */
 .message {

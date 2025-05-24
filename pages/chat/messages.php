@@ -305,14 +305,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
                   }
                 ?>
                 <?php if ($isClient): ?>
-                  <a href="/pages/checkout.php?id=<?= htmlspecialchars($data['service_id']) ?>&offer=<?= htmlspecialchars($data['proposed_price']) ?>" class="btn-accept">Accept</a>
+                  <a href="/pages/checkout.php?id=<?= htmlspecialchars($data['service_id']) ?>&offer=<?= htmlspecialchars($data['proposed_price']) ?>" class="button">Accept</a>
                 <?php elseif ($isFreelancer): ?>
                   <form method="POST" style="display:inline;">
                     <input type="hidden" name="accept_offer_id" value="<?= $m['id'] ?>">
-                    <button type="submit" class="btn-accept">Accept</button>
+                    <button type="submit" class="button">Accept</button>
                   </form>
                 <?php endif; ?>
-                <button type="button" class="btn-outline"
+                <button type="button" class="button"
                   onclick="prepareCounterOffer(<?= htmlspecialchars($data['service_id']) ?>, <?= htmlspecialchars($data['proposed_price']) ?>)">
                   Propose New Price
                 </button>
