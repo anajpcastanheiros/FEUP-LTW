@@ -6,6 +6,12 @@
   margin: 2rem;
 }
 
+.services-grid p{
+  text-align: center;
+  font-weight: bold;
+  grid-column: 1 / -1;
+}
+
 .service-card {
   background-color: white;
   border: 2px solid #ddd;
@@ -127,17 +133,9 @@
   margin-bottom: 1.5rem;
 }
 
-  .report-button {
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-size: 16px;
-    border-radius: 5px;
-    margin-top: 20px;
-}
-
-.report-button:hover {
-    background-color: #e60000;
+.user-services h1,
+.services h1,
+.services h2 {
+  text-align: center;
+  font-weight: bold;
 }

@@ -41,7 +41,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Profile</title> 
     <link rel="stylesheet" href="../styles/profile.css"> 
-    <link rel="stylesheet" href="../styles/services.css">
+    <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="../styles/buttons.css">
 
 
@@ -60,29 +60,29 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
 
         <?php if ($user_id == $profile_id): ?>
-            <a href="edit_profile.php" class="edit-button">&#9998; Edit Profile</a>
+            <a href="edit_profile.php" class="button">&#9998; Edit Profile</a>
             <form action="authentication/logout.php" method="post">
-                <button type="submit" class="logout-button">Logout</button>
+                <button type="submit" class="red-button">Logout</button>
             </form>
         <?php else: ?>
 
             <?php if ($user['id'] != $_SESSION['user_id']): ?>
-                <a href="chat/messages.php?user=<?= $user['id'] ?>" class="contact-button">Contact</a>
+                <a href="chat/messages.php?user=<?= $user['id'] ?>" class="button">Contact</a>
             <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
                 <?php if ($user['role'] !== 'admin'): ?>
                     <form action="admin/elevate_user.php" method="POST">
                         <input type="hidden" name="user_id_to_elevate" value="<?= $user['id'] ?>">
-                        <button type="submit" name="elevate_user" class="contact-button">Elevate to Admin</button>
+                        <button type="submit" name="elevate_user" class="button">Elevate to Admin</button>
                     </form>
                 <?php endif; ?>
-                <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="report-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
+                <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="red-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
                 <form action="admin/report_user.php" method="POST" class="report-form">
                     <input type="hidden" name="user_id" value="<?= $_SESSION['user_id'] ?>">
                     <input type="hidden" name="reported_user_id" value="<?= $user['id'] ?>">
-                    <button type="submit" class="report-button" onclick="return confirm('Are you sure you want to report this user?');">Report</button>
+                    <button type="submit" class="red-button" onclick="return confirm('Are you sure you want to report this user?');">Report</button>
                 </form>
             <?php endif; ?>
 
@@ -90,7 +90,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
     <div class="user-services">
-        <h3>Services</h3>
+        <h1>Services</h1>
         <?php if (count($user_services) > 0): ?>
             <div class="services-grid">
                 <?php foreach ($user_services as $service): ?>
@@ -122,7 +122,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <p>No services uploaded yet.</p>
+            <h1>No services uploaded yet.</>
         <?php endif; ?>
     </div>
 

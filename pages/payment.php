@@ -1,6 +1,4 @@
 <?php
-// Simulate payment processing
-
 session_start();
 
 $step = 3;

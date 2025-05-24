@@ -55,6 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <meta charset="UTF-8">
   <title>Sign Up Page</title>
   <link rel="stylesheet" href="../../styles/logins.css">
+  <link rel="stylesheet" href="../../styles/main.css">
+
 </head>
 <body>
 
@@ -71,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <input type="email" name="email" placeholder="Email" required>
     <input type="password" name="password" placeholder="Password" required>
     <input type="password" name="confirm_password" placeholder="Confirm Password" required>
-    <input type="submit" value="Sign Up">
+    <input type="submit" value="Sign Up" class="button">
   </form>
 
   <p class="login-link">Already have an account? <a href="login.php">Login</a></p>

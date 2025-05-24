@@ -1,5 +1,5 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: #f2f2f2;
     display: flex;
     justify-content: center;
@@ -16,25 +16,15 @@ body {
 .login-container h2 {
     text-align: center;
 }
-.login-container input{
+.login-container input[type="text"],
+.login-container input[type="password"],
+.login-container input[type="email"] {
     all: unset;
     width:93%;
     padding: 10px;
     margin: 8px 0; 
     border: 1px solid #ccc;
     border-radius: 5px;
-}
-.login-container input[type="submit"] {
-    background-color: #2e77bb;
-    color: white;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    text-align: center;
-}
-.login-container input[type="submit"]:hover {
-    background-color: #265a8b;
 }
 
 .signup-link {

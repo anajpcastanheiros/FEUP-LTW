@@ -71,12 +71,8 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
   <title>Messages</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="../../styles/chat.css">
-  <link rel="stylesheet" href="../../styles/header.css">
-  <link rel="stylesheet" href="../../styles/footer.css">
 
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../styles/main.css">
 </head>
 <body>
 
@@ -90,17 +86,18 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
       <div class="inbox-header">Inbox</div>
       <ul class="chat-list">
         <li>
-          <a href="messages.php?user=notifications">
-            <img src="../images/bell.png" width="40" height="40" alt="Notifications">
+          <a href="messages.php?user=notifications" class="notifications-icon">
+            <i class="fa-regular fa-bell fa-xl"></i>
+            <span>Notifications</span>
           </a>
         </li>
         <?php foreach ($contacts as $c): ?>
           <li>
             <a href="messages.php?user=<?= $c['id'] ?>">
               <img
-                src="../images/<?= htmlspecialchars($c['profile_picture']) ?>"
+                src="../../images/<?= htmlspecialchars($c['profile_picture']) ?>"
                 width="40" height="40">
-              <?= htmlspecialchars($c['name']) ?>
+              <span class="contact-name"><?= htmlspecialchars($c['name']) ?></span>
             </a>
           </li>
         <?php endforeach; ?>

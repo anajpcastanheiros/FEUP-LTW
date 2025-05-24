@@ -45,68 +45,14 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>My Bought Orders</title>
     <link rel="stylesheet" href="../styles/services.css">
-    <style>
-        .tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .tab-button {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 160px;
-            height: 40px;
-            margin: 5px;
-            padding: 10px 20px;
-            border-radius: 10px;
-            background: #f5f5f5;
-            color: #333;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            border: 1.5px solid #ccc;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .tab-button.active {
-            background-color: #0056b3;
-            color: white;
-            border: none;
-        }
-
-
-        .tab-button:hover {
-            transform: translateY(-5px);
-            background-color: #0056b3;
-            color: white;
-            border-color: #007bff;
-        }
-
+    <link rel="stylesheet" href="../styles/main.css">
+        <style>
         .tab-content {
             display: none;
         }
 
         .tab-content.active {
             display: block;
-        }
-        .complete-btn {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
-        .complete-btn:hover {
-            background-color: #0056b3;
         }
 
     </style>

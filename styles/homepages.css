@@ -1,14 +1,5 @@
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css");
 
-
-body {
-  /* background: url('path/to/texture.png') repeat; */
-  background-size: cover;
-  background-attachment: fixed; /* makes it stay on scroll */
-  /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
-  background: linear-gradient(to bottom right, #f0f0f0, #e0e0e0);
-}
-
 .hero {
   display: flex;
   justify-content: space-between;
@@ -35,7 +26,7 @@ body {
 }
 
 .changing-text {
-  color: #007bff;
+  color: #333333;
   font-weight: 800;
 }
 
@@ -48,7 +39,7 @@ body {
 .hero-right {
   overflow: hidden;
   padding: 1em;
-  background-color: #007bff;
+  background-color: #333333;
   position: relative;
   height: auto;
   border-radius: 8px;

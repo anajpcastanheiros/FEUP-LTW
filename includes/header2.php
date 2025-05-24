@@ -18,11 +18,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Freelancehub</title>
-    <link rel="stylesheet" href="../styles/header.css"/>
-    <link rel="stylesheet" href="../styles/homepages.css">
-    <link rel="stylesheet" href="../styles/services.css">
-    <link rel="stylesheet" href="../styles/filters.css">
-    <link rel="stylesheet" href="../styles/footer.css">
+    <link rel="stylesheet" href="../styles/main.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="../scripts/drawer.js"></script>
     <style>

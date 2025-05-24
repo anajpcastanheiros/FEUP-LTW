@@ -1,13 +1,10 @@
-/* Base button style (like categories-buttons) */
-.button, .btn-submit, .edit-button, .report-button, .logout-button, .service-button, .contact-button, .btn-cancel {
+/* Base button style for ALL buttons except categories */
+.button, .red-button, .tab-button {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 160px;
-  height: 40px;
-  margin: 5px;
-  padding: 10px 20px;
+  padding: 8px 22px;
   border-radius: 10px;
   background: #333333;
   color: white;
@@ -18,48 +15,37 @@
   overflow: hidden;
   border: none;
   transition: all 0.3s ease;
+  margin: 5px;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
-.button:hover, .btn-submit:hover, .edit-button:hover, .report-button:hover, .logout-button:hover, .service-button:hover, .contact-button:hover, .btn-cancel:hover,
-.categories-buttons a:hover, .tag-link:hover {
+/* Hover effect for all buttons except categories */
+.button:hover, .red-button:hover, .tab-button:hover {
   transform: translateY(-5px);
   background-color: #6A0DAD;
   color: white;
 }
 
-/* Special color for contact and service buttons (blue) */
-.contact-button, .service-button {
-  color: #fff;
-  height: 30px;
-  padding: 6px 16px;
-}
-
-.contact-button:hover, .service-button:hover {
-  height: 30px;
-  padding: 6px 16px;
-}
-
 /* Special color for report, logout, and cancel buttons (red) */
-.report-button, .logout-button, .btn-cancel {
+.red-button, .red-button  {
   background: #ff4d4d;
   color: #fff;
 }
 
-.report-button:hover, .logout-button:hover, .btn-cancel:hover {
+.red-button, .red-button:hover:hover {
   background: #e60000;
   color: #fff;
 }
 
-/* Tag links and categories-buttons remain as before */
-.categories-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  width: 100%;
-  margin-top: 20px;
-  gap: 0.7rem;
+/* Tab button active state */
+.tab-button.active {
+  background-color: #6A0DAD;
+  color: #fff;
+  border: none;
 }
 
+/* Categories buttons and tag-link keep their own style */
 .categories-buttons a,
 .tag-link {
   position: relative;
@@ -99,4 +85,25 @@
 .info-button .fa {
   font-size: 1rem;
   line-height: 1;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    gap: 10px; 
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-buttons .button,
+.form-buttons .red-button {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
 }

@@ -34,6 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <meta charset="UTF-8">
   <title>Login Page</title>
   <link rel="stylesheet" href="../../styles/logins.css">
+  <link rel="stylesheet" href="../../styles/main.css">
+
 </head>
 <body>
 
@@ -47,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <form action="login.php" method="post">
     <input type="text" name="username" placeholder="Username" required>
     <input type="password" name="password" placeholder="Password" required>
-    <input type="submit" value="Login">
+    <input type="submit" value="Login" class="button">
   </form>
   
   <p class="register-link">Don't have an account? <a href="register.php">Sign up</a></p>

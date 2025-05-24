@@ -1,16 +1,3 @@
-body {
-    font-family: 'Montserrat', sans-serif;
-}
-
-html, body {
-    height: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-    
-  }
-
 .main-content {
     flex: 1;
     padding-bottom: 0;
@@ -340,19 +327,4 @@ body.drawer-open {
 .notifications-icon {
     position: relative;
     margin-right: 20px;
-}
-
-.notification-dot {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 8px;
-    height: 8px;
-    background-color: red;
-    border-radius: 50%;
-    display: none;
-}
-
-.notifications-icon.has-unread .notification-dot {
-    display: block;
 }

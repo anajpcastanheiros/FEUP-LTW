@@ -180,25 +180,27 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
           </ul>
           <?php if ($user_id != $service['user_id']): ?>
-            <a href="<?= $continueLink ?>" class="service-button">Continue</a>
-            <a href="chat/messages.php?user=<?= $service['user_id'] ?>" class="contact-button">Contact</a>
-            <?php endif; ?>
+            <div class="form-buttons">
+              <a href="<?= $continueLink ?>" class="button">Continue</a>
+              <a href="chat/messages.php?user=<?= $service['user_id'] ?>" class="button">Contact</a>
+            </div>
+              <?php endif; ?>
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin' && $user_id != $service['user_id']): ?>
               <form action="admin/ban_service.php" method="POST" onsubmit="return confirm('Are you sure you want to ban this service?');">
                   <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                  <button type="submit" class="report-button">Ban Service</button>
+                  <button type="submit" class="red-button">Ban Service</button>
               </form>
           <?php elseif ($user_id == $service['user_id']): ?>
               <form action="../includes/delete_service.php" method="POST" onsubmit="return confirmDelete();">
                   <input type="hidden" name="delete_service" value="1">
                   <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                  <button type="submit" class="report-button">Delete Service</button>
+                  <button type="submit" class="red-button">Delete Service</button>
               </form>
           <?php else: ?>
               <form action="admin/report_service.php" method="POST" onsubmit="return confirmReport();">
                   <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
-                  <button type="submit" class="report-button">Report Service</button>
+                  <button type="submit" class="red-button">Report Service</button>
               </form>
           <?php endif; ?>
 

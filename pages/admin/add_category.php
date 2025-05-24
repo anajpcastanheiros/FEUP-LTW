@@ -1,10 +1,13 @@
 <?php
 session_start();
 include('../db_connection.php');
-include('../../includes/header2.php');
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../authentication/login.php");
+    exit();
+}
 
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
+if ($_SESSION['role'] !== 'admin') {
     echo "<h2>Access Denied</h2>";
     echo "<p>Sorry, you don't have the privileges to add categories.</p>";
     exit();
@@ -55,11 +58,13 @@ $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Add Category</title>
-    <link rel="stylesheet" href="../../styles/forms.css">
-    <link rel="stylesheet" href="../../styles/header.css"/>
+    <link rel="stylesheet" href="../../styles/main.css">
 
 </head>
+
 <body>
+    <?php include('../../includes/header2.php'); ?>
+
     <div class="form-container">
         <h2>Add New Category</h2>
 
@@ -93,7 +98,7 @@ $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         <?php endif; ?>
         <br>
-        <a href="../homepage.php" class="btn-cancel">← Go Back</a>
+        <a href="../homepage.php" class="red-button">← Go Back</a>
     </div>
 </body>
 </html>
