@@ -316,9 +316,11 @@ $other_user_id = is_numeric($user_param) ? intval($user_param) : null;
     </div>
 
     <form method="POST" class="chat-form" style="margin-top: 10px; display:none;" id="offer-box" action="messages.php?user=<?= $other_user_id ?>">
-        <label style="font-weight: bold;">Your Offer (€):</label>
-        <input type="number" name="offer_price" step="0.01" min="1" required>
-        <button type="submit" name="submit_offer" class="button">Submit Offer</button>
+      <input type="hidden" id="offerServiceId" name="set_service_id">
+      <input type="hidden" id="offerPrevPrice" name="set_price">
+      <label style="font-weight: bold;">Your Offer (€):</label>
+      <input type="number" name="offer_price" step="0.01" min="1" required>
+      <button type="submit" name="submit_offer" class="button">Submit Offer</button>
     </form>
     <form method="POST" class="chat-form" action="messages.php?user=<?= $other_user_id ?>">
       <input type="text" name="content" placeholder="Type a message…" required>
