@@ -1,9 +1,9 @@
+/* Layout */
 .site-content {
     display: flex;
     min-height: 80vh;
-    background: transparent;
-    margin: 0 auto;
     max-width: 1200px;
+    margin: 0 auto;
     gap: 2rem;
     padding: 2rem 0;
 }
@@ -41,31 +41,31 @@
     border: 1.5px solid #e3e3e3;
     border-radius: 10px;
     margin: 12px 18px;
-    padding: 14px;
+    padding: 0;
     transition: background 0.18s, box-shadow 0.18s;
     box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 
-.chat-list li:hover {
+.chat-list li:hover,
+.chat-list li:focus-within {
     background: #f0f4ff;
     box-shadow: 0 2px 8px rgba(46,119,187,0.08);
 }
 
-.chat-list a {
-        display: flex;
+.chat-list li a {
+    display: flex;
     align-items: center;
     width: 100%;
     height: 100%;
-    padding: 10px 12px;
-    border-radius: 8px;
+    padding: 14px 12px;
+    border-radius: 10px;
     text-decoration: none;
     color: #222;
     font-weight: 500;
     font-size: 1.08em;
     transition: background 0.15s, color 0.15s;
-
+    background: transparent;
 }
-
 
 .chat-list img {
     border-radius: 50%;
@@ -73,8 +73,16 @@
     height: 44px;
     object-fit: cover;
     border: 2px solid #e3e3e3;
+    margin-right: 12px;
 }
 
+.chat-list li span,
+.chat-list li .contact-name {
+    flex: 1;
+    text-align: left;
+}
+
+/* Main chat area */
 .main-content {
     flex: 1;
     display: flex;
@@ -86,17 +94,10 @@
     min-width: 0;
     min-height: 500px;
     width: 1000px;
-
+    position: relative;
 }
 
-.chat-window {
-    flex: 1;
-    padding: 24px;
-    overflow-y: auto;
-    background: #fafbfc;
-    min-height: 500px;
-}
-
+/* Chat header */
 .chat-header {
     padding: 20px;
     border-bottom: 1px solid #eee;
@@ -109,6 +110,138 @@
     align-items: center;
 }
 
+/* Chat window (messages area) */
+.chat-window {
+    flex: 1 1 auto;
+    padding: 24px;
+    overflow-y: auto;
+    background: #fafbfc;
+    min-height: 300px;
+    border-radius: 0 0 0 0;
+    border-bottom: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chat inputs always at the bottom */
+.chat-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: #f7f7ff;
+    border-top: 1px solid #eee;
+    position: relative;
+    z-index: 2;
+}
+
+/* Offer box (hidden by default, shown above chat-form) */
+#offer-box {
+    display: none;
+    background: #f4f4f4;
+    border-top: 1px solid #e3e3e3;
+    border-radius: 0 0 14px 14px;
+    padding: 18px 24px;
+    margin: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+#offer-box.active {
+    display: flex !important;
+}
+
+/* Chat form (message input) */
+.chat-form {
+    padding: 18px 24px;
+    border: none;
+    display: flex;
+    gap: 12px;
+    background: #f7f7ff;
+    border-radius: 0 0 14px 14px;
+}
+
+.chat-form input[type="text"],
+#offer-box input[type="number"] {
+    flex: 1;
+    padding: 12px;
+    font-size: 1em;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    background: #fafbfc;
+    transition: border-color 0.2s;
+}
+
+.chat-form input[type="text"]:focus,
+#offer-box input[type="number"]:focus {
+    border-color: #2e77bb;
+    outline: none;
+    background: #fff;
+}
+
+
+
+/* Offer box styling in messages */
+.offer-box {
+    background: #f4f4f4;
+    padding: 16px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 10px 0;
+}
+
+.offer-line {
+    font-size: 1.2em;
+    margin-bottom: 12px;
+}
+
+.proposed-price {
+    font-weight: bold;
+    color: #222;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 8px;
+}
+
+.offer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-accept {
+    background-color: #007b7f;
+    color: white;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background-color: white;
+    color: #007b7f;
+    border: 2px solid #007b7f;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Message bubbles */
 .message {
     margin-bottom: 18px;
     padding: 12px 18px;
@@ -139,56 +272,7 @@
     margin-top: 6px;
 }
 
-.chat-form {
-    padding: 18px 24px;
-    border-top: 1px solid #eee;
-    display: flex;
-    gap: 12px;
-    background: #f7f7ff;
-}
-
-.chat-form input[type="text"] {
-    flex: 1;
-    padding: 12px;
-    font-size: 1em;
-    border: 1.5px solid #ccc;
-    border-radius: 8px;
-    background: #fafbfc;
-    transition: border-color 0.2s;
-}
-
-.chat-form input[type="text"]:focus {
-    border-color: #2e77bb;
-    outline: none;
-    background: #fff;
-}
-
-.chat-form button {
-    padding: 12px 20px;
-    font-size: 1em;
-    background: #2e77bb;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.chat-form button:hover {
-    background: #1a4e7a;
-}
-
-.site-footer {
-    background: #fdfdfd;
-    color: #333;
-    padding: 20px 20px;
-    text-align: center;
-    font-size: 15px;   
-    border-top: 1px solid #eee;
-    margin-top: 2rem;
-}
-
-/* Notifications */
+/* Notification styles */
 .notifications-container {
     margin-top: 18px;
     max-width: 600px;
@@ -220,8 +304,9 @@
 }
 
 .notification .title {
-  font-weight: bold;
+    font-weight: bold;
 }
+
 .notification-actions {
     display: flex;
     gap: 8px;
@@ -241,7 +326,6 @@
     border-radius: 6px;
     cursor: pointer;
     font-size: 1em;
-    margin-left: 8px;
     font-weight: 500;
     box-shadow: 0 1px 4px rgba(138,79,255,0.07);
     transition: background 0.2s, box-shadow 0.2s;
@@ -253,6 +337,7 @@
     box-shadow: 0 2px 8px rgba(138,79,255,0.12);
 }
 
+/* Misc */
 .messages-separator {
     border: none;
     height: 1px;
@@ -279,203 +364,20 @@
     line-height: 1;
 }
 
-.chat-list li a {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 14px 12px;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #222;
-    font-weight: 500;
-    font-size: 1.08em;
-    transition: background 0.15s, color 0.15s;
-    background: transparent;
-}
-
-.chat-list li:hover,
-.chat-list li:focus-within {
-    background: #f0f4ff;
-    box-shadow: 0 2px 8px rgba(46,119,187,0.08);
-}
-
-.chat-list li img,
-.chat-list li .fa-bell {
-  flex-shrink: 0;
-  display: block;
-}
-
-.chat-list li span,
-.chat-list li .contact-name {
-  flex: 1;
-  text-align: left;
-}
-
-.offer-box {
-  background: #f4f4f4;
-  padding: 16px;
-  border-radius: 10px;
-  max-width: 400px;
-  margin: 10px 0;
-}
-
-.offer-line {
-  font-size: 1.2em;
-  margin-bottom: 12px;
-}
-
-.proposed-price {
-  font-weight: bold;
-  color: #222;
-}
-
-.original-price {
-  text-decoration: line-through;
-  color: #888;
-  margin-right: 8px;
-}
-
-.offer-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.btn-accept {
-  background-color: #007b7f;
-  color: white;
-  font-size: 1em;
-  font-weight: bold;
-  border: none;
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.offer-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.offer-actions-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 5px;
-}
-
-.offer-actions-row .btn-outline {
-  flex: 1;
-  text-align: center;
-}
-
-.btn-accept {
-  background-color: #007b7f;
-  color: white;
-  padding: 14px 20px;
-  border: none;
-  border-radius: 12px;
-  font-size: 0.8em;
-  font-weight: bold;
-  cursor: pointer;
-  text-align: center;
-}
-
-.btn-outline {
-  background-color: white;
-  color: #007b7f;
-  border: 2px solid #007b7f;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* Place chat inputs always at the bottom of main-content */
-.chat-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: auto;
-    background: #f7f7ff;
-    border-top: 1px solid #eee;
-}
-
-.chat-form {
-    padding: 18px 24px;
-    border: none;
-    display: flex;
-    gap: 12px;
-    background: #f7f7ff;
-    border-radius: 0 0 14px 14px;
-}
-
-#offer-box {
-    background: #f4f4f4;
-    border-top: 1px solid #e3e3e3;
-    border-radius: 0 0 14px 14px;
-    margin-top: 0;
-    padding-top: 0;
-}
-
-.chat-form button.review-btn,
-.chat-form .review-btn,
-.offer-actions .review-btn,
-.offer-actions .read-btn {
-    background: #8A4FFF;
-    color: #fff;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 1em;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-    box-shadow: 0 1px 4px rgba(138,79,255,0.07);
-}
-
-.chat-form button.review-btn:hover,
-.chat-form .review-btn:hover,
-.offer-actions .review-btn:hover,
-.offer-actions .read-btn:hover {
-    background: #6A0DAD;
-    box-shadow: 0 2px 8px rgba(138,79,255,0.12);
-}
-
-.chat-form button.read-btn,
-.offer-actions .read-btn {
-    background: #e94f4f;
-    color: #fff;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 1em;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-    box-shadow: 0 1px 4px rgba(233,79,79,0.07);
-}
-
-.chat-form button.read-btn:hover,
-.offer-actions .read-btn:hover {
-    background: #b92d2d;
-    box-shadow: 0 2px 8px rgba(233,79,79,0.12);
-}
-
-/* Chat window style improvements */
-.chat-window {
-    flex: 1;
-    padding: 32px 32px 24px 32px;
-    overflow-y: auto;
-    background: #f6f6fa;
-    min-height: 500px;
-    border-radius: 14px 14px 0 0;
-    border: 1.5px solid #e3e3e3;
-    box-shadow: 0 2px 12px rgba(46,119,187,0.06);
-    margin-bottom: 0;
+/* Responsive */
+@media (max-width: 1100px) {
+    .main-content {
+        width: 100%;
+        min-width: 0;
+    }
+    .site-content {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+    .inbox-container {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
 }
