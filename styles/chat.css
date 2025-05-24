@@ -1,4 +1,3 @@
-
 .site-content {
     display: flex;
     min-height: 80vh;
@@ -221,7 +220,7 @@
 }
 
 .notification .title {
-    font-weight: bold;
+  font-weight: bold;
 }
 .notification-actions {
     display: flex;
@@ -281,18 +280,24 @@
 }
 
 .chat-list li a {
-  display: flex;
-  align-items: center;
-  gap: 12px; /* space between icon/image and text */
-  text-decoration: none;
-  color: inherit;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 14px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    font-size: 1.08em;
+    transition: background 0.15s, color 0.15s;
+    background: transparent;
 }
 
-.chat-list li a:hover {
-  background: #f2f2f2;
+.chat-list li:hover,
+.chat-list li:focus-within {
+    background: #f0f4ff;
+    box-shadow: 0 2px 8px rgba(46,119,187,0.08);
 }
 
 .chat-list li img,
@@ -305,4 +310,172 @@
 .chat-list li .contact-name {
   flex: 1;
   text-align: left;
+}
+
+.offer-box {
+  background: #f4f4f4;
+  padding: 16px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: 10px 0;
+}
+
+.offer-line {
+  font-size: 1.2em;
+  margin-bottom: 12px;
+}
+
+.proposed-price {
+  font-weight: bold;
+  color: #222;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 8px;
+}
+
+.offer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.btn-accept {
+  background-color: #007b7f;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.offer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.offer-actions-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.offer-actions-row .btn-outline {
+  flex: 1;
+  text-align: center;
+}
+
+.btn-accept {
+  background-color: #007b7f;
+  color: white;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-outline {
+  background-color: white;
+  color: #007b7f;
+  border: 2px solid #007b7f;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Place chat inputs always at the bottom of main-content */
+.chat-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: auto;
+    background: #f7f7ff;
+    border-top: 1px solid #eee;
+}
+
+.chat-form {
+    padding: 18px 24px;
+    border: none;
+    display: flex;
+    gap: 12px;
+    background: #f7f7ff;
+    border-radius: 0 0 14px 14px;
+}
+
+#offer-box {
+    background: #f4f4f4;
+    border-top: 1px solid #e3e3e3;
+    border-radius: 0 0 14px 14px;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.chat-form button.review-btn,
+.chat-form .review-btn,
+.offer-actions .review-btn,
+.offer-actions .read-btn {
+    background: #8A4FFF;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(138,79,255,0.07);
+}
+
+.chat-form button.review-btn:hover,
+.chat-form .review-btn:hover,
+.offer-actions .review-btn:hover,
+.offer-actions .read-btn:hover {
+    background: #6A0DAD;
+    box-shadow: 0 2px 8px rgba(138,79,255,0.12);
+}
+
+.chat-form button.read-btn,
+.offer-actions .read-btn {
+    background: #e94f4f;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(233,79,79,0.07);
+}
+
+.chat-form button.read-btn:hover,
+.offer-actions .read-btn:hover {
+    background: #b92d2d;
+    box-shadow: 0 2px 8px rgba(233,79,79,0.12);
+}
+
+/* Chat window style improvements */
+.chat-window {
+    flex: 1;
+    padding: 32px 32px 24px 32px;
+    overflow-y: auto;
+    background: #f6f6fa;
+    min-height: 500px;
+    border-radius: 14px 14px 0 0;
+    border: 1.5px solid #e3e3e3;
+    box-shadow: 0 2px 12px rgba(46,119,187,0.06);
+    margin-bottom: 0;
 }

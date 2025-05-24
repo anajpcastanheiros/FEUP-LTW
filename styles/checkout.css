@@ -178,3 +178,13 @@ button.button {
 button.button:hover {
     background-color: #0056b3;
 }
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 8px;
+  }
+  
+  .discounted-price {
+    color: #000;
+    font-weight: bold;
+  }

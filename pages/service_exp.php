@@ -34,6 +34,7 @@ if (!$service) {
     exit;
 }
 
+$seller_id = $service['user_id'];
 
 $ratingSql = "SELECT COUNT(*) AS review_count, AVG(r.rating) AS avg_rating
               FROM Reviews r
@@ -46,11 +47,11 @@ $review_count = $stats['review_count'] ?? 0;
 $average_rating = $stats['avg_rating'] ? round($stats['avg_rating'], 1) : 0;
 
 
+
 $_SESSION['service_id'] = $service['id'];  
 $_SESSION['freelancer_id'] = $service['user_id']; 
 $_SESSION['client_id'] = $_SESSION['user_id'];
 $_SESSION['delivery_time_days'] = $service['delivery_time_days'];
-
 $_SESSION['service_title'] = $service['title'];
 $_SESSION['price'] = $service['price'];
 
@@ -59,7 +60,6 @@ include("../includes/header2.php");
 include('../includes/delete_service.php');
 
 $package = 'basic';
-
 $continueLink = "checkout.php?id=" . $service['id'] . "&package=" . $package;
 
 
@@ -74,17 +74,13 @@ $stmtReviews->execute(['id' => $service_id]);
 $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-
-
 <link rel="stylesheet" href="../styles/services_exp.css">
 <link rel="stylesheet" href="../styles/buttons.css">
 
 
 <section class="service-detail">
   <div class="detail-container">
-
     <div class="detail-left">
-
       <div class="service-header-left">
         <div class="service-user-info">
           <h1 class="service-title"><?= htmlspecialchars($service['title']) ?></h1>
@@ -111,7 +107,6 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
           </p>
 
           </div>
-
         </div>
         <img src="../images/<?= htmlspecialchars($service['media_url']) ?>"
              alt="<?= htmlspecialchars($service['title']) ?>"
@@ -154,7 +149,6 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
           <p>No reviews yet for this service.</p>
         <?php endif; ?>
       </div>
-
     </div>
 
     <aside class="detail-right">
@@ -205,20 +199,17 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
           <?php endif; ?>
 
 
-            <script>
-                function confirmDelete() {
-                    return confirm('Are you sure you want to delete this service? This action cannot be undone.');
-                }
-
-                function confirmReport() {
-                    return confirm('Are you sure you want to report this service?');
-                }
-            </script>
-
+          <script>
+            function confirmDelete() {
+              return confirm('Are you sure you want to delete this service? This action cannot be undone.');
+            }
+            function confirmReport() {
+              return confirm('Are you sure you want to report this service?');
+            }
+          </script>
         </div>
       </div>
     </aside>
-
   </div>
 </section>
 
