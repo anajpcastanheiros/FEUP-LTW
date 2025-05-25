@@ -26,7 +26,11 @@ $other_name   = '';
 $messages     = [];
 
 
-// proposals
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
+}
 
 if (isset($_GET['start_chat_with'])) {
   $targetUser = intval($_GET['start_chat_with']);
@@ -178,6 +182,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
     header("Location: messages.php?user=" . $_GET['user']);
     exit();
 }
+
+
 ?>
 
 <!DOCTYPE html>
@@ -308,6 +314,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
                   <a href="/pages/checkout.php?id=<?= htmlspecialchars($data['service_id']) ?>&offer=<?= htmlspecialchars($data['proposed_price']) ?>" class="button">Accept</a>
                 <?php elseif ($isFreelancer): ?>
                   <form method="POST" style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                     <input type="hidden" name="accept_offer_id" value="<?= $m['id'] ?>">
                     <button type="submit" class="button">Accept</button>
                   </form>
@@ -328,6 +335,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
     </div>
 
     <form method="POST" class="chat-form" style="margin-top: 10px; display:none;" id="offer-box" action="messages.php?user=<?= $other_user_id ?>">
+      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
       <input type="hidden" id="offerServiceId" name="service_id" value="<?= isset($_SESSION['service_id']) ? intval($_SESSION['service_id']) : '' ?>">
       <input type="hidden" id="offerPrevPrice" name="set_price">
       <label style="font-weight: bold;">Your Offer (€):</label>
@@ -335,6 +343,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
       <button type="submit" name="submit_offer" class="button">Submit Offer</button>
     </form>
     <form method="POST" class="chat-form" action="messages.php?user=<?= $other_user_id ?>">
+      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
       <input type="text" name="content" placeholder="Type a message…" required>
       <button type="submit" class="button" >Send</button>
       <?php if (isset($_SESSION['service_id'])): ?>

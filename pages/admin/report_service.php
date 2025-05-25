@@ -3,6 +3,13 @@ include('../db_connection.php');
 
 session_start();
 
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $reporter_id = $_SESSION['user_id'] ?? null;
     $service_id = $_POST['service_id'] ?? null;

@@ -10,6 +10,10 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
     echo "<h2>Access Denied</h2><p>Your account has been banned.</p>";
     exit();
 }
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 ?>
 
 <!DOCTYPE html>

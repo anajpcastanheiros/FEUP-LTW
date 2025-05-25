@@ -5,6 +5,7 @@
     <div class="close-btn" onclick="toggleForm()">✕</div>
     <h3>Add New Service</h3>
     <form method="POST" enctype="multipart/form-data" action="../includes/process_add_service.php">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
         <input type="text" name="title" placeholder="Title" required>
         <textarea name="description" placeholder="Description" required></textarea>
         <input type="number" name="price" placeholder="Price (€)" step="0.01" required>

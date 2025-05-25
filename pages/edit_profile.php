@@ -11,6 +11,8 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 
+
+
 $user_id = $_SESSION['user_id'];
 $error_message = '';
 if (isset($_SESSION['error_message'])) {
@@ -39,6 +41,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
     <div class="edit-profile-container">
         <h2 style="text-align:center; margin-bottom: 24px;">Edit Profile</h2>
         <form action="process_edit_profile.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
             <div class="edit-profile-section">
                 <h3>Account Information</h3>
                 <label for="username">Username</label>

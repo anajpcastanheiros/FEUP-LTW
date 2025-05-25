@@ -24,6 +24,12 @@ if ($user['role'] === 'banned') {
     exit();
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
+}
+
 $user_services = [];
 $serviceQuery = "SELECT * FROM Services WHERE user_id = :profile_id";
 $serviceStmt = $conn->prepare($serviceQuery);
@@ -73,6 +79,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
                 <?php if ($user['role'] !== 'admin'): ?>
                     <form action="admin/elevate_user.php" method="POST">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                         <input type="hidden" name="user_id_to_elevate" value="<?= $user['id'] ?>">
                         <button type="submit" name="elevate_user" class="button">Elevate to Admin</button>
                     </form>
@@ -80,6 +87,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
                 <button href="admin/ban_user.php?id=<?= $profile_id ?>" class="red-button" onclick="return confirm('Are you sure you want to ban this user?');">Ban</a>
             <?php else: ?>
                 <form action="admin/report_user.php" method="POST" class="report-form">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                     <input type="hidden" name="user_id" value="<?= $_SESSION['user_id'] ?>">
                     <input type="hidden" name="reported_user_id" value="<?= $user['id'] ?>">
                     <button type="submit" class="red-button" onclick="return confirm('Are you sure you want to report this user?');">Report</button>

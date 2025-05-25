@@ -12,6 +12,12 @@ if (!$serviceId) {
     exit();
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
+}
+
 $stmt = $conn->prepare("SELECT * FROM Services WHERE id = :id");
 $stmt->execute([':id' => $serviceId]);
 $service = $stmt->fetch();
@@ -56,6 +62,8 @@ include('../includes/purchase_progress.php');
     <div class="left">
         <h2>Payment Information</h2>
         <form action="payment.php" method="post">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
             <label>Card Number</label>
             <input type="text" name="card_number" pattern="\d{16}" maxlength="16" placeholder="1234567812345678" required>
             

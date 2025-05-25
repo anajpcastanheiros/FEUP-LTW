@@ -181,17 +181,20 @@ $reviews = $stmtReviews->fetchAll(PDO::FETCH_ASSOC);
 
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin' && $user_id != $service['user_id']): ?>
               <form action="admin/ban_service.php" method="POST" onsubmit="return confirm('Are you sure you want to ban this service?');">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                   <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                   <button type="submit" class="red-button">Ban Service</button>
               </form>
           <?php elseif ($user_id == $service['user_id']): ?>
               <form action="../includes/delete_service.php" method="POST" onsubmit="return confirmDelete();">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                   <input type="hidden" name="delete_service" value="1">
                   <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                   <button type="submit" class="red-button">Delete Service</button>
               </form>
           <?php else: ?>
               <form action="admin/report_service.php" method="POST" onsubmit="return confirmReport();">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                   <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                   <button type="submit" class="red-button">Report Service</button>
               </form>
