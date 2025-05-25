@@ -4,9 +4,7 @@ session_start();
 include('../db_connection.php');
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die('Invalid CSRF token');
-    }
+
     $username = $_POST['username'];
     $name = $_POST['name'];
     $email = $_POST['email'];
@@ -71,7 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <?php endif; ?>
 
   <form action="register.php" method="post">
-    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
     <input type="text" name="username" placeholder="Username" required>
     <input type="text" name="name" placeholder="Full Name" required>
     <input type="email" name="email" placeholder="Email" required>

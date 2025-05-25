@@ -8,9 +8,6 @@ if (!isset($_SESSION['user_id'])) {
 include('../pages/db_connection.php');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_id'])) {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die('Invalid CSRF token');
-    }
     $order_id = $_POST['order_id'];
 
     $stmt = $conn->prepare("UPDATE Orders SET order_status = 'Completed' WHERE id = ?");

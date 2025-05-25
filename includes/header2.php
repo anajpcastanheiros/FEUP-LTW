@@ -11,9 +11,6 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'banned') {
     exit();
 }
 
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
 ?>
 
 <!DOCTYPE html>

@@ -3,9 +3,6 @@
 include('../db_connection.php');
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die('Invalid CSRF token');
-    }
     $user_id = $_POST['user_id'];
     $reported_user_id = $_POST['reported_user_id'];
 

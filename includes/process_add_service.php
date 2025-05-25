@@ -11,9 +11,6 @@ $success_message = '';
 $error_message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die('Invalid CSRF token');
-    }
     $title = trim($_POST['title']);
     $description = trim($_POST['description']);
     $price = floatval($_POST['price']);

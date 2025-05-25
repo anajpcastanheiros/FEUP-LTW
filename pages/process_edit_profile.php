@@ -7,10 +7,15 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+$user_id = $_SESSION['user_id'];
+
+$userStmt = $conn->prepare("SELECT * FROM Users WHERE id = :id");
+$userStmt->execute([':id' => $user_id]);
+$user = $userStmt->fetch(PDO::FETCH_ASSOC);
+$profile_picture = $user['profile_picture'];
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die('Invalid CSRF token');
-    }
+
     $name = $_POST['name'];
     $username = $_POST['username'];
     $email = $_POST['email'];
@@ -22,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] == 0) {
         $upload_dir = '../images/';
-        $profile_picture = $upload_dir . basename($_FILES['profile_picture']['name']);
+        $profile_picture = '../images/' . basename($_FILES['profile_picture']['name']);
         if (!move_uploaded_file($_FILES['profile_picture']['tmp_name'], $profile_picture)) {
             $error_message = "There was an error uploading the profile picture.";
         }

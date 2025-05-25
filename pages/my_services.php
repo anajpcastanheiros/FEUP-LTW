@@ -142,7 +142,6 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
                                 <p class="price">From €<?= htmlspecialchars($order['price']) ?></p>
                             </div>
                             <form method="POST" action="../includes/mark_order_completed.php" style="margin-top:10px;">
-                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                                 <input type="hidden" name="order_id" value="<?= $order['order_id'] ?>">
                                 <button type="submit" class="button">Mark as Completed</button>
                             </form>
