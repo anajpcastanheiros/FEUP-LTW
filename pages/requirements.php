@@ -4,6 +4,11 @@ include '../includes/purchase_progress.php';
 
 session_start();
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: authentication/login.php");
+    exit();
+}
+
 if (!isset($_SESSION['payment_status']) || $_SESSION['payment_status'] !== 'successful') {
     die("Unauthorized access. Please complete the payment first.");
 }

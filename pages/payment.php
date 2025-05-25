@@ -3,8 +3,7 @@ session_start();
 
 $step = 3;
 
-// ✅ FIXED PATH TO DB CONNECTION
-include(__DIR__ . '/db_connection.php'); // assumes the file is one level up from /pages
+include(__DIR__ . '/db_connection.php'); 
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../authentication/login.php");

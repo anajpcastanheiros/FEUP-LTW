@@ -3,8 +3,10 @@ session_start();
 include("../includes/header2.php");
 include("../includes/add_service.php");
 
-ini_set('display_errors', 1);
-error_reporting(E_ALL);    
+if (!isset($_SESSION['user_id'])) {
+    header("Location: authentication/login.php");
+    exit();
+}
 
 $db = new PDO('sqlite:../database/data.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

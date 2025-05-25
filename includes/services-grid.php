@@ -1,4 +1,3 @@
-
 <link rel="stylesheet" href="../styles/main.css">
 
 <div class="services-grid">

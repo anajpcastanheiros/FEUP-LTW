@@ -100,7 +100,7 @@ $user_services = $serviceStmt->fetchAll(PDO::FETCH_ASSOC);
                                 <div class="service-title">
                                     <span class="title-text"><?= htmlspecialchars($service['title']) ?></span>
                                 </div>
-                                <p class="rating">⭐ 5.0 (499)</p>
+                                <p class="rating">⭐ <?= htmlspecialchars(number_format($service['avg_rating'], 1)) ?> (<?= htmlspecialchars($service['review_count']) ?>)</p>
                             </div>
                             <div class="service-card-middle">
                                 <img src="../images/<?= htmlspecialchars($service['media_url']) ?>" alt="<?= htmlspecialchars($service['title']) ?>">

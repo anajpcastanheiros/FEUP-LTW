@@ -1,8 +1,15 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: authentication/login.php");
+    exit();
+}
+
 include('db_connection.php');
 
 include('../includes/header2.php');
+
 
 $serviceId = $_GET['id'] ?? null;
 $package = $_GET['package'] ?? 'basic';

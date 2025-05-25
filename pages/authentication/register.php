@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <h2>Sign Up</h2>
 
   <?php if (isset($error_message)): ?>
-    <div class="error"><?php echo $error_message; ?></div>
+    <div class="error"><?php echo htmlspecialchars($error_message); ?></div>
   <?php endif; ?>
 
   <form action="register.php" method="post">

@@ -42,18 +42,18 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
             <div class="edit-profile-section">
                 <h3>Account Information</h3>
                 <label for="username">Username</label>
-                <input type="text" name="username" value="<?php echo $user['username']; ?>" required>
+                <input type="text" name="username" value="<?php echo htmlspecialchars($user['username']); ?>" required>
 
                 <label for="name">Full Name</label>
-                <input type="text" name="name" value="<?php echo $user['name']; ?>" required>
+                <input type="text" name="name" value="<?php echo htmlspecialchars($user['name']); ?>" required>
 
                 <label for="email">Email</label>
-                <input type="email" name="email" value="<?php echo $user['email']; ?>" required>
+                <input type="email" name="email" value="<?php echo htmlspecialchars($user['email']); ?>" required>
             </div>
             <div class="edit-profile-section">
                 <h3>Bio</h3>
                 <label for="bio">Tell us about yourself</label>
-                <textarea name="bio" required><?php echo $user['bio']; ?></textarea>
+                <textarea name="bio" required><?php echo htmlspecialchars($user['bio']); ?></textarea>
             </div>
             <div class="edit-profile-section">
                 <h3>Profile Picture</h3>
@@ -77,7 +77,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <?php if (!empty($error_message)): ?>
                 <div class="error-message">
-                    <?php echo $error_message; ?>
+                    <?php echo htmlspecialchars($error_message); ?>
                 </div>
             <?php endif; ?>
 

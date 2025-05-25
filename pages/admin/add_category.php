@@ -69,11 +69,11 @@ $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
         <h2>Add New Category</h2>
 
         <?php if ($success_message): ?>
-            <p style="color: green;"><?php echo $success_message; ?></p>
+            <p style="color: green;"><?php echo htmlspecialchars($success_message); ?></p>
         <?php endif; ?>
 
         <?php if ($error_message): ?>
-            <p style="color: red;"><?php echo $error_message; ?></p>
+            <p style="color: red;"><?php echo htmlspecialchars($error_message); ?></p>
         <?php endif; ?>
 
         <form method="POST" action="add_category.php">

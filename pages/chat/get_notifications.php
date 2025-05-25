@@ -10,6 +10,8 @@ $stmt->execute([$user_id]);
 $notifications = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 foreach ($notifications as &$notification) {
+    $notification['message'] = htmlspecialchars($notification['message'], ENT_QUOTES, 'UTF-8');
+
     $canLeaveReview = false;
     if (
         isset($notification['type']) &&
