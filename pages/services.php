@@ -15,6 +15,7 @@
 $max_price = isset($_GET['max_price']) && $_GET['max_price'] !== '' ? $_GET['max_price'] : 10000;
 $rating = isset($_GET['rating']) && is_numeric($_GET['rating']) ? floatval($_GET['rating']) : null;
 $category = isset($_GET['category']) && $_GET['category'] !== '' ? $_GET['category'] : null;
+$search = isset($_GET['search']) ? $_GET['search'] : null;
 
 
 $query = "
@@ -55,10 +56,13 @@ $query = "
       $params[':search'] = '%' . $search . '%';
   }
 
+  
+
   $query .= " ORDER BY RANDOM()";
 
   $stmt = $db->prepare($query);
   $stmt->execute($params);
+
 
   $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>

@@ -49,9 +49,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
             </div>
 
-
-
-        <?php if ($currentPage === 'homepage.php'): ?>
             <div class="custom-dropdown">
             <div class="dropdown-toggle" onclick="toggleDropdownF('category-dropdown')">
                 Categories <i class="fas fa-chevron-down"></i>
@@ -68,7 +65,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             </div>
             </div>
 
-            <?php endif; ?>
 
         <button type="submit" id="applyFilter">Apply</button>
     </form>
