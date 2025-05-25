@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+$step = 3;
+
 // ✅ FIXED PATH TO DB CONNECTION
 include(__DIR__ . '/db_connection.php'); // assumes the file is one level up from /pages
 

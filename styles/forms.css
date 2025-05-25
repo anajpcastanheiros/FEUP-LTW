@@ -132,9 +132,9 @@
         color: #888;
         margin-bottom: 10px;
     }
+    
     .message {
         margin: 20px;
-        font-weight: bold;
         text-align: center;
     }
     .message.success {

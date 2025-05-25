@@ -26,7 +26,7 @@
 }
 
 .changing-text {
-  color: #333333;
+  color: #7d03e0;
   font-weight: 800;
 }
 
@@ -39,7 +39,7 @@
 .hero-right {
   overflow: hidden;
   padding: 1em;
-  background-color: #333333;
+  background-color: #7d03e0;
   position: relative;
   height: auto;
   border-radius: 8px;
@@ -86,7 +86,7 @@
 }
 
 .search-bar button {
-  background-color: #8A4FFF;
+  background-color: #7d03e0;
   color: white;
   border: none;
   padding: 0 1.2rem;
@@ -109,26 +109,6 @@
   gap: 0.7rem;
 }
 
-.categories-buttons a,
-.tag-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  height: 40px;
-  margin: 5px;
-  padding: 10px 20px;
-  border-radius: 10px;
-  background: #333333;
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
 
 .tag-link {
   max-width: 200px;

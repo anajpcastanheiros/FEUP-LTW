@@ -18,11 +18,23 @@ $category = isset($_GET['category']) && $_GET['category'] !== '' ? $_GET['catego
 $search = $_GET['search'] ?? null;
 
 $query = "
-    SELECT s.* FROM Services s
+    SELECT s.*, 
+           COALESCE(r.avg_rating, 0) AS avg_rating, 
+           COALESCE(r.review_count, 0) AS review_count
+    FROM Services s
     JOIN Users u ON s.user_id = u.id
+    LEFT JOIN (
+        SELECT o.service_id, 
+               COUNT(*) AS review_count, 
+               AVG(r.rating) AS avg_rating
+        FROM Reviews r
+        JOIN Orders o ON r.order_id = o.id
+        GROUP BY o.service_id
+    ) r ON s.id = r.service_id
     WHERE u.role != 'banned'
     AND s.price BETWEEN :min_price AND :max_price
 ";
+
 
 
 $params = [

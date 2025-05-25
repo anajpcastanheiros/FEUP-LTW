@@ -3,8 +3,6 @@
     padding-bottom: 0;
   }
   
-
-
 .nav-center {
     display: flex;
     justify-content: center;
@@ -30,7 +28,7 @@
 }
 
 .nav-link:hover {
-    color: rgb(126, 3, 3);
+    color: #6A0DAD;
 }
 
 .nav-button {
@@ -138,7 +136,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 1em 2em;
-    background-color: #EDE6FF;
+    background-color: white;
     font-weight: bold;
 }
 
@@ -204,7 +202,7 @@ nav {
 }
 
 .nav-link:hover {
-    color: rgb(126, 3, 3);
+    color: #7d03e0;;
 }
 
 .nav-button {
@@ -219,9 +217,9 @@ nav {
 }
 
 .nav-button:hover {
-    background-color: #333;
+    background-color: #7d03e0;
     color: white;
-    border-color: #333;
+    border-color: #7d03e0;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -323,8 +321,12 @@ body.drawer-open {
 }
 
 
-
 .notifications-icon {
     position: relative;
     margin-right: 20px;
+
+}
+
+.notifications-icon:hover {
+    color: #8A4FFF;
 }

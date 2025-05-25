@@ -252,8 +252,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
       <?php elseif ($other_user_id): ?>
       <div class="chat-header">
         Conversation with <?= htmlspecialchars($other_name) ?>
-        <button type="button" class="info-button" onclick="window.location.href='../profile.php?id=<?= $other_user_id ?>'">
-          <i class="fa fa-info-circle"></i>
+        <button type="button" class="profile-button" onclick="window.location.href='../profile.php?id=<?= $other_user_id ?>'">
+          <i class="fa-regular fa-user"></i>
         </button>
       </div>
       <div class="chat-window" id="messages-chat-window">
@@ -275,7 +275,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accept_offer_id'])) {
             <?php if ($is_accepted): ?>
               <div class="offer-accepted-message">
                 <?php
-                  // Only show the payment button to the client (not the freelancer)
                   $serviceOwner = null;
                   $isClient = false;
                   if (isset($data['service_id'])) {

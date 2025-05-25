@@ -12,25 +12,26 @@
                 case 1:
                   echo '<i class="fas fa-wrench"></i>';
                   break;
-              case 2:
-                  echo '<i class="fas fa-bolt"></i>';
-                  break;
-              case 3:
-                  echo '<i class="fas fa-paint-roller"></i>';
-                  break;
-              case 4:
-                  echo '<i class="fas fa-hammer"></i>';
-                  break;
-              case 5:
-                  echo '<i class="fas fa-leaf"></i>';
-              default:
-                  echo '<i class="fas fa-cogs"></i>';
+                case 2:
+                    echo '<i class="fas fa-bolt"></i>';
+                    break;
+                case 3:
+                    echo '<i class="fas fa-paint-roller"></i>';
+                    break;
+                case 4:
+                    echo '<i class="fas fa-hammer"></i>';
+                    break;
+                case 5:
+                    echo '<i class="fas fa-leaf"></i>';
+                    break;
+                default:
+                    echo '<i class="fas fa-cogs"></i>';
           
               }
               ?>
               <span class="title-text"><?= htmlspecialchars($service['title']) ?></span>
             </div>
-            <p class="rating">⭐ 5.0 (499)</p>
+            <p class="rating">⭐ <?= htmlspecialchars(number_format($service['avg_rating'], 1)) ?> (<?= htmlspecialchars($service['review_count']) ?>)</p>
           </div>
 
           <div class="service-card-middle">
@@ -46,11 +47,8 @@
                   <li><?= htmlspecialchars($skill) ?></li>
                 <?php endforeach; ?>
               </ul>
+              <p class="price">From €<?= htmlspecialchars($service['price']) ?></p>
           </div>
-
-      </div>
-      <div class="service-card-price">
-        <p class="price">From €<?= htmlspecialchars($service['price']) ?></p>
       </div>
     </div>
   <?php endforeach; ?>

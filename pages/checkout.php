@@ -1,7 +1,8 @@
 <?php
 session_start();
 include('db_connection.php');
-include("../includes/header2.php");
+
+include('../includes/header2.php');
 
 $serviceId = $_GET['id'] ?? null;
 $package = $_GET['package'] ?? 'basic';
@@ -38,19 +39,8 @@ $_SESSION['delivery_time_days'] = $service['delivery_time_days'];
 
 $step = 2;
 include('../includes/purchase_progress.php');
-?>
 
-<style>
-.original-price {
-    text-decoration: line-through;
-    color: #999;
-    margin-right: 8px;
-}
-.discounted-price {
-    font-weight: bold;
-    color: #000;
-}
-</style>
+?>
 
 <div class="container">
     <div class="left">
