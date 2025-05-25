@@ -21,13 +21,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $media_url = null;
     if (isset($_FILES['media']) && $_FILES['media']['error'] === UPLOAD_ERR_OK) {
-        $filename = basename($_FILES['media']['name']);
-        $target_dir = "../images/";
-        $target_path = $target_dir . uniqid() . "_" . $filename;
-        if (move_uploaded_file($_FILES['media']['tmp_name'], $target_path)) {
-            $media_url = basename($target_path);
+        $tmp_path = $_FILES['media']['tmp_name'];
+        $filename = $_FILES['media']['name'];
+
+        // Validate MIME type
+        $mime = mime_content_type($tmp_path);
+        if (strpos($mime, 'image/') !== 0) {
+            $error_message = "Invalid file type.";
         } else {
-            $error_message = "Error uploading file.";
+            // Restrict extensions
+            $allowed_exts = ['jpg', 'jpeg', 'png', 'gif'];
+            $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+            if (!in_array($ext, $allowed_exts)) {
+                $error_message = "Unsupported image format.";
+            } else {
+                // Safe unique name
+                $new_name = uniqid('img_', true) . "." . $ext;
+                $target_dir = "../images/";
+                $target_path = $target_dir . $new_name;
+
+                if (move_uploaded_file($tmp_path, $target_path)) {
+                    $media_url = $new_name;
+                } else {
+                    $error_message = "Error uploading file.";
+                }
+            }
         }
     }
 
@@ -53,8 +71,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error_message = "Error adding service: " . $e->getMessage();
         }
     }
-}
 
-$stmt = $conn->query("SELECT id, name FROM Categories");
-$categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // optionally store $error_message in session to show later
+    $_SESSION['error_message'] = $error_message;
+    header('Location: ../pages/add_service_form.php'); // or wherever your form is
+    exit();
+}
 ?>
