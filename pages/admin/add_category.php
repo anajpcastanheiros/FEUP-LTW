@@ -29,6 +29,9 @@ if (isset($_GET['delete'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
     $category_name = trim($_POST['category_name']);
 
     if (!empty($category_name)) {
@@ -77,6 +80,7 @@ $categories = $categories_stmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endif; ?>
 
         <form method="POST" action="add_category.php">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
             <label for="category_name">Category Name:</label>
             <input type="text" name="category_name" id="category_name" required>
             <input type="submit" value="Add Category">

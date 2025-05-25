@@ -8,6 +8,9 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['user_id_to_elevate'])) {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
     $elevate_user_id = $_POST['user_id_to_elevate'];
 
     $elevateQuery = "UPDATE Users SET role = 'admin' WHERE id = :user_id";
