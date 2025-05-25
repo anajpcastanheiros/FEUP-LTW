@@ -19,20 +19,42 @@ $stmt_orders->execute(['user_id' => $user_id]);
 $bought_services = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
 
 $stmt_pending = $db->prepare("
-    SELECT s.*, o.order_status
+    SELECT s.*, o.order_status,
+           COALESCE(r.avg_rating, 0) AS avg_rating,
+           COALESCE(r.review_count, 0) AS review_count
     FROM Services s
     JOIN Orders o ON s.id = o.service_id
+    LEFT JOIN (
+        SELECT o.service_id,
+               COUNT(*) AS review_count,
+               AVG(r.rating * 1.0) AS avg_rating
+        FROM Reviews r
+        JOIN Orders o ON r.order_id = o.id
+        GROUP BY o.service_id
+    ) r ON s.id = r.service_id
     WHERE o.client_id = :user_id AND o.order_status = 'Pending'
 ");
+
 $stmt_pending->execute(['user_id' => $user_id]);
 $current_orders = $stmt_pending->fetchAll(PDO::FETCH_ASSOC);
 
 $stmt_completed = $db->prepare("
-    SELECT s.*, o.order_status
+    SELECT s.*, o.order_status,
+           COALESCE(r.avg_rating, 0) AS avg_rating,
+           COALESCE(r.review_count, 0) AS review_count
     FROM Services s
     JOIN Orders o ON s.id = o.service_id
+    LEFT JOIN (
+        SELECT o.service_id,
+               COUNT(*) AS review_count,
+               AVG(r.rating * 1.0) AS avg_rating
+        FROM Reviews r
+        JOIN Orders o ON r.order_id = o.id
+        GROUP BY o.service_id
+    ) r ON s.id = r.service_id
     WHERE o.client_id = :user_id AND o.order_status = 'Completed'
 ");
+
 $stmt_completed->execute(['user_id' => $user_id]);
 $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
 
@@ -115,7 +137,7 @@ $completed_orders = $stmt_completed->fetchAll(PDO::FETCH_ASSOC);
                                     <div class="service-title">
                                         <span class="title-text"><?= htmlspecialchars($service['title']) ?></span>
                                     </div>
-                                    <p class="rating">⭐ 5.0 (499)</p>
+                                    <p class="rating">⭐ <?= htmlspecialchars(number_format($service['avg_rating'], 1)) ?> (<?= htmlspecialchars($service['review_count']) ?>)</p>
                                 </div>
                                 <div class="service-card-middle">
                                     <img src="../images/<?= htmlspecialchars($service['media_url']) ?>" alt="<?= htmlspecialchars($service['title']) ?>">

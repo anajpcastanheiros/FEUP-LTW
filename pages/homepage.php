@@ -13,11 +13,12 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $min_price = isset($_GET['min_price']) && $_GET['min_price'] !== '' ? $_GET['min_price'] : 0;
 $max_price = isset($_GET['max_price']) && $_GET['max_price'] !== '' ? $_GET['max_price'] : 10000;
-$rating = isset($_GET['rating']) && $_GET['rating'] !== '' ? $_GET['rating'] : null;
+$rating = isset($_GET['rating']) && is_numeric($_GET['rating']) ? floatval($_GET['rating']) : null;
 $category = isset($_GET['category']) && $_GET['category'] !== '' ? $_GET['category'] : null;
 
 
 $search = $_GET['search'] ?? null;
+
 
 $query = "
     SELECT s.*, 
@@ -28,10 +29,10 @@ $query = "
     LEFT JOIN (
         SELECT o.service_id, 
                COUNT(*) AS review_count, 
-               AVG(r.rating) AS avg_rating
+               AVG(r.rating * 1.0) AS avg_rating
         FROM Reviews r
         JOIN Orders o ON r.order_id = o.id
-        GROUP BY o.service_id
+        GROUP BY o.service_id   
     ) r ON s.id = r.service_id
     WHERE u.role != 'banned'
     AND s.price BETWEEN :min_price AND :max_price
@@ -44,10 +45,18 @@ $params = [
     ':max_price' => $max_price
 ];
 
+
 if (!empty($rating)) {
-    $query .= " AND s.rating >= :rating";
+    $query .= " AND COALESCE(r.avg_rating, 0) >= :rating";
     $params[':rating'] = $rating;
 }
+
+
+if ($rating !== null) {
+    $query .= " AND COALESCE(r.avg_rating, 0) >= :rating";
+    $params[':rating'] = $rating;
+}
+        
 
 if (!empty($category)) {
     $query .= " AND s.category_id = :category";
@@ -60,6 +69,7 @@ if (!empty($search)) {
 }
 
 $query .= " ORDER BY RANDOM()";
+
 
 $stmt = $db->prepare($query);
 $stmt->execute($params);

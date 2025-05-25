@@ -10,7 +10,21 @@ $db = new PDO('sqlite:../database/data.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $user_id = $_SESSION['user_id'];
-$stmt = $db->prepare("SELECT * FROM Services WHERE user_id = :user_id");
+$stmt = $db->prepare("
+    SELECT s.*, 
+           COALESCE(r.avg_rating, 0) AS avg_rating, 
+           COALESCE(r.review_count, 0) AS review_count
+    FROM Services s
+    LEFT JOIN (
+        SELECT o.service_id, 
+               COUNT(*) AS review_count, 
+               AVG(r.rating * 1.0) AS avg_rating
+        FROM Reviews r
+        JOIN Orders o ON r.order_id = o.id
+        GROUP BY o.service_id
+    ) r ON s.id = r.service_id
+    WHERE s.user_id = :user_id
+");
 $stmt->execute(['user_id' => $user_id]);
 $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -124,7 +138,7 @@ $ongoing_orders = $stmt_orders->fetchAll(PDO::FETCH_ASSOC);
                                 <div class="service-title">
                                     <span class="title-text"><?= htmlspecialchars($order['title']) ?></span>
                                 </div>
-                                <p class="rating">⭐ 5.0 (499)</p>
+                                <p class="rating">⭐ <?= htmlspecialchars(number_format($service['avg_rating'], 1)) ?> (<?= htmlspecialchars($service['review_count']) ?>)</p>
                             </div>
                             <div class="service-card-middle">
                                 <img src="../images/<?= htmlspecialchars($order['media_url']) ?>" alt="<?= htmlspecialchars($order['title']) ?>">

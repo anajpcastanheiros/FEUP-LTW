@@ -11,18 +11,29 @@
       include("../includes/header.php");
   }
 
-  $min_price = $_GET['min_price'] ?? 0;
-  $max_price = $_GET['max_price'] ?? 10000;
-  $rating = $_GET['rating'] ?? null;
-  $category = $_GET['category'] ?? null;
-  $search = $_GET['search'] ?? null;
+  $min_price = isset($_GET['min_price']) && $_GET['min_price'] !== '' ? $_GET['min_price'] : 0;
+$max_price = isset($_GET['max_price']) && $_GET['max_price'] !== '' ? $_GET['max_price'] : 10000;
+$rating = isset($_GET['rating']) && is_numeric($_GET['rating']) ? floatval($_GET['rating']) : null;
+$category = isset($_GET['category']) && $_GET['category'] !== '' ? $_GET['category'] : null;
 
-  $query = "
-  SELECT s.* FROM Services s
-  JOIN Users u ON s.user_id = u.id
-  WHERE u.role != 'banned'
-  AND s.price BETWEEN :min_price AND :max_price
-  ";
+
+$query = "
+    SELECT s.*, 
+           COALESCE(r.avg_rating, 0) AS avg_rating, 
+           COALESCE(r.review_count, 0) AS review_count
+    FROM Services s
+    JOIN Users u ON s.user_id = u.id
+    LEFT JOIN (
+        SELECT o.service_id, 
+               COUNT(*) AS review_count, 
+               AVG(r.rating * 1.0) AS avg_rating
+        FROM Reviews r
+        JOIN Orders o ON r.order_id = o.id
+        GROUP BY o.service_id
+    ) r ON s.id = r.service_id
+    WHERE u.role != 'banned'
+    AND s.price BETWEEN :min_price AND :max_price
+";
 
   $params = [
       ':min_price' => $min_price,
@@ -48,26 +59,6 @@
 
   $stmt = $db->prepare($query);
   $stmt->execute($params);
-
-
-  if ($category) {
-      $stmt = $db->prepare("SELECT s.*, c.name AS category_name FROM Services s
-                            JOIN Users u ON s.user_id = u.id
-                            LEFT JOIN Categories c ON s.category_id = c.id
-                            WHERE u.role != 'banned' AND s.category_id = :category");
-      $stmt->execute(['category' => $category]);
-  } elseif ($search) {
-      $stmt = $db->prepare("SELECT s.*, c.name AS category_name FROM Services s
-                            JOIN Users u ON s.user_id = u.id
-                            LEFT JOIN Categories c ON s.category_id = c.id
-                            WHERE u.role != 'banned' AND s.title LIKE :search");
-      $stmt->execute(['search' => "%$search%"]);
-  } else {
-      $stmt = $db->query("SELECT s.*, c.name AS category_name FROM Services s
-                          JOIN Users u ON s.user_id = u.id
-                          LEFT JOIN Categories c ON s.category_id = c.id
-                          WHERE u.role != 'banned'");
-  }
 
   $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
