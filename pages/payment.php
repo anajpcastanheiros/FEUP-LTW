@@ -1,8 +1,9 @@
 <?php
 session_start();
 
-// ✅ FIXED PATH TO DB CONNECTION
-include(__DIR__ . '/db_connection.php'); // assumes the file is one level up from /pages
+$step = 3;
+
+include(__DIR__ . '/db_connection.php'); 
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../authentication/login.php");
@@ -10,6 +11,9 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        die('Invalid CSRF token');
+    }
     header("Location: ../services.php");
     exit();
 }
